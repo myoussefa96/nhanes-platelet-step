@@ -11,3 +11,6 @@ __pycache__/
 *.swo
 *.swn
 .venv/
+
+# Research notebook: kept local until final commit
+NHANES_research_findings.md
