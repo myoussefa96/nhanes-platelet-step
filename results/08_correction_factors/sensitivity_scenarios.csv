@@ -3,10 +3,10 @@ none,0.0,1.0,1.0,2009,No bias assumed
 adult_fraction_25,2.7941133962338327,1.028744281790498,0.9720588660376617,2009,Fraction of adult estimated proportional decline attributed to bias
 adult_fraction_50,5.588226792467665,1.0591899357740464,0.9441177320753233,2009,Fraction of adult estimated proportional decline attributed to bias
 adult_fraction_75,8.382340188701498,1.0914926249586192,0.916176598112985,2009,Fraction of adult estimated proportional decline attributed to bias
-adult_fraction_100,11.17645358493533,1.1258275990547455,0.8882354641506467,2009,Fraction of adult estimated proportional decline attributed to bias
-fixed_5pct,5.000000000000004,1.0526315789473684,0.95,2009,Prespecified sensitivity assumption
-fixed_8pct,7.9999999999999964,1.0869565217391304,0.92,2009,Prespecified sensitivity assumption
-fixed_15pct,15.000000000000002,1.1764705882352942,0.85,2009,Prespecified sensitivity assumption
+adult_fraction_100,11.17645358493533,1.1258275990547455,0.8882354641506467,2009,"Estimated correction, assuming the 2009–10 step is entirely non-biological"
+fixed_5pct,5.000000000000004,1.0526315789473684,0.95,2009,Illustrative sensitivity values
+fixed_8pct,7.9999999999999964,1.0869565217391304,0.92,2009,Illustrative sensitivity values
+fixed_15pct,15.000000000000002,1.1764705882352942,0.85,2009,Illustrative sensitivity values
 child_full,10.729228927947453,1.120187479049415,0.8927077107205255,2009,Pediatric age-sex contrast
 adult_ci_lower_decline,10.400835969116063,1.1160818416289129,0.8959916403088394,2009,Adult regression upper ratio confidence limit; conditional on full bias
 adult_ci_upper_decline,11.94535704563413,1.1356584575764481,0.8805464295436587,2009,Adult regression lower ratio confidence limit; conditional on full bias

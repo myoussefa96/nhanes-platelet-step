@@ -1,0 +1,4 @@
+scenario,lookup,rule
+adult_age_specific,age_specific_factors.csv,Adult age band; inclusive bounds; pre-2009 unchanged
+percentile_age20plus,percentile_factors.csv,Adult anchors: interpolate corrected platelet values linearly between observed anchors; constant endpoint multiplier outside P5-P95; pre-2009 unchanged
+child_cycle_specific,cycle_specific_factors.csv,Apply pediatric cycle multiplier to adults in matching survey cycle; pre-2009 unchanged
