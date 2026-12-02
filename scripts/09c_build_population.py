@@ -26,8 +26,11 @@ def main():
     d['smoking']=np.where(d.smoke100.eq(2),0,np.where(d.smoke100.eq(1)&d.smokenow.isin([1,2]),1,np.where(d.smoke100.eq(1)&d.smokenow.eq(3),0,np.nan)))
     components=pd.DataFrame({'waist':flag(d.waist,lambda x:x>np.where(male,102,88)).where(sexok),'hdl':flag(d.hdl,lambda x:x<np.where(male,40,50)).where(sexok),'trig':flag(d.trig,lambda x:x>=150),'bp':either(flag(d.bpsy,lambda x:x>=130),flag(d.bpdi,lambda x:x>=85),med(d.bpmed,d.bp_history)),'glucose':either(flag(d.glucose,lambda x:x>=100),med(d.diabpill,d.diabetes_history),med(d.insulin,d.diabetes_history))})
     d['mets']=np.select([components.eq(1).sum(axis=1)>=3,components.eq(0).sum(axis=1)>=3],['yes','no'],default='unknown')
-    # Candidate hepatitis rule requires negative HBsAg and negative HCV antibody; RNA not substituted without review.
-    hepatitis_free=d.hbv.eq(2)&d.hcv_antibody.eq(2)
+    # Candidate hepatitis rule: negative HBsAg and no current HCV infection. HCV RNA is used where
+    # measured (1999-2012: only in antibody-positive people; 2013-2018: code 3 = negative antibody
+    # screen, so RNA not tested); where RNA is missing, a negative HCV antibody counts.
+    hcv_free=d.hcv_rna.isin([2,3])|(d.hcv_rna.isna()&d.hcv_antibody.eq(2))
+    hepatitis_free=d.hbv.eq(2)&hcv_free
     d['period']=(1999+4*((d.year-1999)//4)).astype(str)+'-'+(2002+4*((d.year-1999)//4)).astype(str)
     d['weight']=np.where(d.year<2003,d.fastw4,d.fastw2/2); d['stratum']=d.SDMVSTRA; d['psu']=d.SDMVPSU
     valid=d[['RIDAGEYR','ast','alt','platelets']].notna().all(axis=1)&d.alt.gt(0)&d.platelets.gt(0)&d.ast.ge(0)
