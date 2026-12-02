@@ -1,0 +1,74 @@
+metric,alcohol,mets,period,estimate,ci_lower,ci_upper,unit,tolerance,status,source
+count,all,all,1999-2018,42224,,,persons,0,text_reported,Methods and Findings
+count,none,no,1999-2018,7204,,,persons,0,text_reported,Methods and Findings
+count,nonheavy,no,1999-2018,17475,,,persons,0,text_reported,Methods and Findings
+count,heavy,no,1999-2018,805,,,persons,0,text_reported,Methods and Findings
+count,none,yes,1999-2018,6818,,,persons,0,text_reported,Methods and Findings
+count,nonheavy,yes,1999-2018,9516,,,persons,0,text_reported,Methods and Findings
+count,heavy,yes,1999-2018,406,,,persons,0,text_reported,Methods and Findings
+figure1,none,no,1999-2002,,,,percent,,pending_digitisation,figure1
+figure1,none,no,2003-2006,,,,percent,,pending_digitisation,figure1
+figure1,none,no,2007-2010,,,,percent,,pending_digitisation,figure1
+figure1,none,no,2011-2014,,,,percent,,pending_digitisation,figure1
+figure1,none,no,2015-2018,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,no,1999-2002,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,no,2003-2006,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,no,2007-2010,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,no,2011-2014,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,no,2015-2018,,,,percent,,pending_digitisation,figure1
+figure1,heavy,no,1999-2002,,,,percent,,pending_digitisation,figure1
+figure1,heavy,no,2003-2006,,,,percent,,pending_digitisation,figure1
+figure1,heavy,no,2007-2010,,,,percent,,pending_digitisation,figure1
+figure1,heavy,no,2011-2014,,,,percent,,pending_digitisation,figure1
+figure1,heavy,no,2015-2018,,,,percent,,pending_digitisation,figure1
+figure1,none,yes,1999-2002,,,,percent,,pending_digitisation,figure1
+figure1,none,yes,2003-2006,,,,percent,,pending_digitisation,figure1
+figure1,none,yes,2007-2010,,,,percent,,pending_digitisation,figure1
+figure1,none,yes,2011-2014,,,,percent,,pending_digitisation,figure1
+figure1,none,yes,2015-2018,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,yes,1999-2002,18.7,17.1,20.3,percent,0.2,text_reported,Methods and Findings
+figure1,nonheavy,yes,2003-2006,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,yes,2007-2010,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,yes,2011-2014,,,,percent,,pending_digitisation,figure1
+figure1,nonheavy,yes,2015-2018,27.5,25.9,29.2,percent,0.2,text_reported,Methods and Findings
+figure1,heavy,yes,1999-2002,,,,percent,,pending_digitisation,figure1
+figure1,heavy,yes,2003-2006,,,,percent,,pending_digitisation,figure1
+figure1,heavy,yes,2007-2010,,,,percent,,pending_digitisation,figure1
+figure1,heavy,yes,2011-2014,,,,percent,,pending_digitisation,figure1
+figure1,heavy,yes,2015-2018,,,,percent,,pending_digitisation,figure1
+figure2,none,no,1999-2002,,,,percent,,pending_digitisation,figure2
+figure2,none,no,2003-2006,,,,percent,,pending_digitisation,figure2
+figure2,none,no,2007-2010,,,,percent,,pending_digitisation,figure2
+figure2,none,no,2011-2014,,,,percent,,pending_digitisation,figure2
+figure2,none,no,2015-2018,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,no,1999-2002,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,no,2003-2006,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,no,2007-2010,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,no,2011-2014,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,no,2015-2018,,,,percent,,pending_digitisation,figure2
+figure2,heavy,no,1999-2002,2.4,0,5.4,percent,0.2,text_reported,Methods and Findings
+figure2,heavy,no,2003-2006,,,,percent,,pending_digitisation,figure2
+figure2,heavy,no,2007-2010,,,,percent,,pending_digitisation,figure2
+figure2,heavy,no,2011-2014,,,,percent,,pending_digitisation,figure2
+figure2,heavy,no,2015-2018,5.2,0,11.3,percent,0.2,text_reported,Methods and Findings
+figure2,none,yes,1999-2002,,,,percent,,pending_digitisation,figure2
+figure2,none,yes,2003-2006,,,,percent,,pending_digitisation,figure2
+figure2,none,yes,2007-2010,,,,percent,,pending_digitisation,figure2
+figure2,none,yes,2011-2014,,,,percent,,pending_digitisation,figure2
+figure2,none,yes,2015-2018,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,yes,1999-2002,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,yes,2003-2006,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,yes,2007-2010,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,yes,2011-2014,,,,percent,,pending_digitisation,figure2
+figure2,nonheavy,yes,2015-2018,,,,percent,,pending_digitisation,figure2
+figure2,heavy,yes,1999-2002,3,0,7,percent,0.2,text_reported,Methods and Findings
+figure2,heavy,yes,2003-2006,,,,percent,,pending_digitisation,figure2
+figure2,heavy,yes,2007-2010,,,,percent,,pending_digitisation,figure2
+figure2,heavy,yes,2011-2014,,,,percent,,pending_digitisation,figure2
+figure2,heavy,yes,2015-2018,10.8,2.4,19.1,percent,0.2,text_reported,Methods and Findings
+figure2_change,none,no,2015-2018 minus 1999-2002,,,,percentage_points,,pending_digitisation,Figure 2
+figure2_change,nonheavy,no,2015-2018 minus 1999-2002,,,,percentage_points,,pending_digitisation,Figure 2
+figure2_change,heavy,no,2015-2018 minus 1999-2002,2.8,-3.7,9.2,percentage_points,0.2,text_reported,Methods and Findings
+figure2_change,none,yes,2015-2018 minus 1999-2002,,,,percentage_points,,pending_digitisation,Figure 2
+figure2_change,nonheavy,yes,2015-2018 minus 1999-2002,,,,percentage_points,,pending_digitisation,Figure 2
+figure2_change,heavy,yes,2015-2018 minus 1999-2002,7.8,-1.4,17.1,percentage_points,0.2,text_reported,Methods and Findings
