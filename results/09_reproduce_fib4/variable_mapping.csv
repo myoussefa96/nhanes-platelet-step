@@ -6,6 +6,8 @@ year,field,file,variable,status
 1999,hdl,LAB13,LBDHDL,candidate
 1999,trig,LAB13AM,LBXTR,candidate
 1999,glucose,LAB10AM,LBXGLU,candidate
+1999,glucose_serum,LAB18,LBXSGL,candidate
+1999,trig_serum,LAB18,LBXSTR,candidate
 1999,smoke100,SMQ,SMQ020,candidate
 1999,smokenow,SMQ,SMQ040,candidate
 1999,alc_lifetime,ALQ,ALQ110,candidate
@@ -40,6 +42,8 @@ year,field,file,variable,status
 2001,hdl,L13_B,LBDHDL,candidate
 2001,trig,L13AM_B,LBXTR,candidate
 2001,glucose,L10AM_B,LBXGLU,candidate
+2001,glucose_serum,L40_B,LBXSGL,candidate
+2001,trig_serum,L40_B,LBXSTR,candidate
 2001,smoke100,SMQ_B,SMQ020,candidate
 2001,smokenow,SMQ_B,SMQ040,candidate
 2001,alc_lifetime,ALQ_B,ALQ110,candidate
@@ -74,6 +78,8 @@ year,field,file,variable,status
 2003,hdl,L13_C,LBXHDD,candidate
 2003,trig,L13AM_C,LBXTR,candidate
 2003,glucose,L10AM_C,LBXGLU,candidate
+2003,glucose_serum,L40_C,LBXSGL,candidate
+2003,trig_serum,L40_C,LBXSTR,candidate
 2003,smoke100,SMQ_C,SMQ020,candidate
 2003,smokenow,SMQ_C,SMQ040,candidate
 2003,alc_lifetime,ALQ_C,ALQ110,candidate
@@ -108,6 +114,8 @@ year,field,file,variable,status
 2005,hdl,HDL_D,LBDHDD,candidate
 2005,trig,TRIGLY_D,LBXTR,candidate
 2005,glucose,GLU_D,LBXGLU,candidate
+2005,glucose_serum,BIOPRO_D,LBXSGL,candidate
+2005,trig_serum,BIOPRO_D,LBXSTR,candidate
 2005,smoke100,SMQ_D,SMQ020,candidate
 2005,smokenow,SMQ_D,SMQ040,candidate
 2005,alc_lifetime,ALQ_D,ALQ110,candidate
@@ -142,6 +150,8 @@ year,field,file,variable,status
 2007,hdl,HDL_E,LBDHDD,candidate
 2007,trig,TRIGLY_E,LBXTR,candidate
 2007,glucose,GLU_E,LBXGLU,candidate
+2007,glucose_serum,BIOPRO_E,LBXSGL,candidate
+2007,trig_serum,BIOPRO_E,LBXSTR,candidate
 2007,smoke100,SMQ_E,SMQ020,candidate
 2007,smokenow,SMQ_E,SMQ040,candidate
 2007,alc_lifetime,ALQ_E,ALQ110,candidate
@@ -176,6 +186,8 @@ year,field,file,variable,status
 2009,hdl,HDL_F,LBDHDD,candidate
 2009,trig,TRIGLY_F,LBXTR,candidate
 2009,glucose,GLU_F,LBXGLU,candidate
+2009,glucose_serum,BIOPRO_F,LBXSGL,candidate
+2009,trig_serum,BIOPRO_F,LBXSTR,candidate
 2009,smoke100,SMQ_F,SMQ020,candidate
 2009,smokenow,SMQ_F,SMQ040,candidate
 2009,alc_lifetime,ALQ_F,ALQ110,candidate
@@ -210,6 +222,8 @@ year,field,file,variable,status
 2011,hdl,HDL_G,LBDHDD,candidate
 2011,trig,TRIGLY_G,LBXTR,candidate
 2011,glucose,GLU_G,LBXGLU,candidate
+2011,glucose_serum,BIOPRO_G,LBXSGL,candidate
+2011,trig_serum,BIOPRO_G,LBXSTR,candidate
 2011,smoke100,SMQ_G,SMQ020,candidate
 2011,smokenow,SMQ_G,SMQ040,candidate
 2011,alc_lifetime,ALQ_G,ALQ110,candidate
@@ -244,6 +258,8 @@ year,field,file,variable,status
 2013,hdl,HDL_H,LBDHDD,candidate
 2013,trig,TRIGLY_H,LBXTR,candidate
 2013,glucose,GLU_H,LBXGLU,candidate
+2013,glucose_serum,BIOPRO_H,LBXSGL,candidate
+2013,trig_serum,BIOPRO_H,LBXSTR,candidate
 2013,smoke100,SMQ_H,SMQ020,candidate
 2013,smokenow,SMQ_H,SMQ040,candidate
 2013,alc_lifetime,ALQ_H,ALQ110,candidate
@@ -278,6 +294,8 @@ year,field,file,variable,status
 2015,hdl,HDL_I,LBDHDD,candidate
 2015,trig,TRIGLY_I,LBXTR,candidate
 2015,glucose,GLU_I,LBXGLU,candidate
+2015,glucose_serum,BIOPRO_I,LBXSGL,candidate
+2015,trig_serum,BIOPRO_I,LBXSTR,candidate
 2015,smoke100,SMQ_I,SMQ020,candidate
 2015,smokenow,SMQ_I,SMQ040,candidate
 2015,alc_lifetime,ALQ_I,ALQ110,candidate
@@ -312,6 +330,8 @@ year,field,file,variable,status
 2017,hdl,HDL_J,LBDHDD,candidate
 2017,trig,TRIGLY_J,LBXTR,candidate
 2017,glucose,GLU_J,LBXGLU,candidate
+2017,glucose_serum,BIOPRO_J,LBXSGL,candidate
+2017,trig_serum,BIOPRO_J,LBXSTR,candidate
 2017,smoke100,SMQ_J,SMQ020,candidate
 2017,smokenow,SMQ_J,SMQ040,candidate
 2017,alc_lifetime,,,missing

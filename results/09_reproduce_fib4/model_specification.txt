@@ -1,4 +1,4 @@
-Candidate: fasting weights; subgroup-specific pooled logistic models; fixed subgroup weighted covariate distribution; delta-method covariance conditional on reference distribution; normal CI clipped for probabilities; lonely PSU adjust.
+Candidate: MEC weights (WTMEC4YR 1999-2002, WTMEC2YR/2 later); one logistic model per period with six alcohol x MetS groups, age45, sex, smoking; predictive margins over each period's eligible sample; delta-method SEs conditional on that distribution; change SE from independent periods; normal CI clipped for probabilities; lonely PSU adjust.
 R version 4.3.3 (2024-02-29)
 Platform: x86_64-pc-linux-gnu (64-bit)
 Running under: Ubuntu 24.04.5 LTS
