@@ -1,0 +1,94 @@
+age_group,model,cell,share
+age20plus,crude,(),1.0
+age20plus,age,"(np.int64(0),)",0.3835865314928351
+age20plus,age,"(np.int64(1),)",0.38626026830290533
+age20plus,age,"(np.int64(2),)",0.1870648630617109
+age20plus,age,"(np.int64(3),)",0.04308833714254883
+age20plus,age_sex,"(np.float64(0.0), np.float64(1.0))",0.19064664037599227
+age20plus,age_sex,"(np.float64(0.0), np.float64(2.0))",0.19293989111684282
+age20plus,age_sex,"(np.float64(1.0), np.float64(1.0))",0.18860113449309662
+age20plus,age_sex,"(np.float64(1.0), np.float64(2.0))",0.19765913380980865
+age20plus,age_sex,"(np.float64(2.0), np.float64(1.0))",0.08523410347478079
+age20plus,age_sex,"(np.float64(2.0), np.float64(2.0))",0.10183075958693011
+age20plus,age_sex,"(np.float64(3.0), np.float64(1.0))",0.01586465378514725
+age20plus,age_sex,"(np.float64(3.0), np.float64(2.0))",0.027223683357401586
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(1.0))",0.025791156024897552
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(2.0))",0.010782376054252616
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(3.0))",0.11954551548117824
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(4.0))",0.02195333439417231
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(5.0))",0.012574258421491551
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(1.0))",0.020914336767540342
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(2.0))",0.011223993351294766
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(3.0))",0.12218361238096997
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(4.0))",0.02686977806861589
+age20plus,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(5.0))",0.011748170548421826
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(1.0))",0.012419234823767432
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(2.0))",0.006805388560355905
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(3.0))",0.13959847856170624
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(4.0))",0.020088063985156935
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(5.0))",0.009689968562110112
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(1.0))",0.011601847196447515
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(2.0))",0.008671876143880267
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(3.0))",0.14195746260861425
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(4.0))",0.023845329124514005
+age20plus,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(5.0))",0.011582618736352635
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(1.0))",0.003286363825508316
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(2.0))",0.002288343248001602
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(3.0))",0.06909262110110842
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(4.0))",0.007035595569201455
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(5.0))",0.0035311797309609946
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(1.0))",0.004027773304988426
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(2.0))",0.0028924283190621047
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(3.0))",0.08099641713772548
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(4.0))",0.00974147753764065
+age20plus,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(5.0))",0.004172663287513448
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(1.0), np.float64(1.0))",0.00038465488020825454
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(1.0), np.float64(2.0))",0.0003025216123436401
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(1.0), np.float64(3.0))",0.014055691087521667
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(1.0), np.float64(4.0))",0.0008558295667584724
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(1.0), np.float64(5.0))",0.00026595663831521625
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(2.0), np.float64(1.0))",0.0005625305273745943
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(2.0), np.float64(2.0))",0.0005614696995631354
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(2.0), np.float64(3.0))",0.023251707379621078
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(2.0), np.float64(4.0))",0.0020843127913409754
+age20plus,age_sex_race,"(np.float64(3.0), np.float64(2.0), np.float64(5.0))",0.0007636629595018041
+age6to19,crude,(),1.0
+age6to19,age,"(np.int64(0),)",0.27714081309607347
+age6to19,age,"(np.int64(1),)",0.363512021121476
+age6to19,age,"(np.int64(2),)",0.3593471657824505
+age6to19,age_sex,"(np.float64(0.0), np.float64(1.0))",0.14065379259456126
+age6to19,age_sex,"(np.float64(0.0), np.float64(2.0))",0.13648702050151226
+age6to19,age_sex,"(np.float64(1.0), np.float64(1.0))",0.18789297627229024
+age6to19,age_sex,"(np.float64(1.0), np.float64(2.0))",0.17561904484918578
+age6to19,age_sex,"(np.float64(2.0), np.float64(1.0))",0.18211173452742116
+age6to19,age_sex,"(np.float64(2.0), np.float64(2.0))",0.17723543125502936
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(1.0))",0.020669064546697355
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(2.0))",0.008627560812320679
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(3.0))",0.08173400576901688
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(4.0))",0.020615504680016317
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(1.0), np.float64(5.0))",0.009007656786510025
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(1.0))",0.018367275536487135
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(2.0))",0.007577647611958212
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(3.0))",0.0775931497706449
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(4.0))",0.020616095269210436
+age6to19,age_sex_race,"(np.float64(0.0), np.float64(2.0), np.float64(5.0))",0.012332852313211603
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(1.0))",0.021765986662759043
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(2.0))",0.009788337775350804
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(3.0))",0.11327867634738693
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(4.0))",0.02773835007410665
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(1.0), np.float64(5.0))",0.015321625412686807
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(1.0))",0.02299056341063156
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(2.0))",0.009078845784651185
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(3.0))",0.1052218894257294
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(4.0))",0.027173110868592462
+age6to19,age_sex_race,"(np.float64(1.0), np.float64(2.0), np.float64(5.0))",0.011154635359581184
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(1.0))",0.0203400920171939
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(2.0))",0.009298887039843627
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(3.0))",0.11613593297026988
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(4.0))",0.02698419715903354
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(1.0), np.float64(5.0))",0.00935262534108022
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(1.0))",0.018207416382866243
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(2.0))",0.011287800627823363
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(3.0))",0.11225737175927099
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(4.0))",0.02593946420262456
+age6to19,age_sex_race,"(np.float64(2.0), np.float64(2.0), np.float64(5.0))",0.009543378282444222
