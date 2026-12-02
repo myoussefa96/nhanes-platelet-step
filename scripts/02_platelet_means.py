@@ -14,9 +14,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "nhanes_data"
-OUTPUT_DIR = ROOT / "results"
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data" / "raw"
+OUTPUT_DIR = ROOT / "results" / "02_platelet_means"
 
 PLATELET = "LBXPLTSI"
 WEIGHT = "WTMEC2YR"
