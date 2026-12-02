@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data" / "raw"
+DATA_DIR = ROOT / "nhanes_data" / "raw"
 OUTPUT_DIR = ROOT / "results" / "02_platelet_means"
 
 PLATELET = "LBXPLTSI"

@@ -13,16 +13,16 @@ import requests
 
 
 BASE_URL = "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public"
-OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "nhanes_data" / "raw"
 
 MAX_WORKERS = 4
 MAX_RETRIES = 3
 TIMEOUT = 120
 
 FILES = {
-    1999: ["DEMO",   "LAB18",    "LAB25"],
-    2001: ["DEMO_B", "L40_B",    "L25_B"],
-    2003: ["DEMO_C", "L40_C",    "L25_C"],
+    1999: ["DEMO", "LAB18", "LAB25"],
+    2001: ["DEMO_B", "L40_B", "L25_B"],
+    2003: ["DEMO_C", "L40_C", "L25_C"],
     2005: ["DEMO_D", "BIOPRO_D", "CBC_D"],
     2007: ["DEMO_E", "BIOPRO_E", "CBC_E"],
     2009: ["DEMO_F", "BIOPRO_F", "CBC_F"],
@@ -67,9 +67,7 @@ def download_file(year: int, filename: str) -> str:
                 response.raise_for_status()
 
                 with temp_file.open("wb") as file:
-                    for chunk in response.iter_content(
-                        chunk_size=1024 * 1024
-                    ):
+                    for chunk in response.iter_content(chunk_size=1024 * 1024):
                         if chunk:
                             file.write(chunk)
 
@@ -78,12 +76,9 @@ def download_file(year: int, filename: str) -> str:
 
             temp_file.replace(destination)
 
-            size_mb = destination.stat().st_size / (1024 ** 2)
+            size_mb = destination.stat().st_size / (1024**2)
 
-            print(
-                f"[OK] {year}/{filename}.xpt "
-                f"({size_mb:.2f} MB)"
-            )
+            print(f"[OK] {year}/{filename}.xpt ({size_mb:.2f} MB)")
 
             return "downloaded"
 
@@ -102,16 +97,14 @@ def download_file(year: int, filename: str) -> str:
             )
 
             if attempt < MAX_RETRIES:
-                sleep(2 ** attempt)
+                sleep(2**attempt)
 
     return "failed"
 
 
 def main() -> None:
     tasks = [
-        (year, filename)
-        for year, filenames in FILES.items()
-        for filename in filenames
+        (year, filename) for year, filenames in FILES.items() for filename in filenames
     ]
 
     print("=" * 60)
