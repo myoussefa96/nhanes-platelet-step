@@ -28,7 +28,7 @@ AGE_GROUPS = {
 }
 
 FILES = {
-    1999: ("DEMO",   "LAB25"),
+    1999: ("DEMO", "LAB25"),
     2001: ("DEMO_B", "L25_B"),
     2003: ("DEMO_C", "L25_C"),
     2005: ("DEMO_D", "CBC_D"),
@@ -60,6 +60,7 @@ def load_cycle(year, demo_file, cbc_file):
             "RIDAGEYR",
             "RIAGENDR",
             "RIDRETH1",
+            "RIDSTATR",
             "SDMVSTRA",
             "SDMVPSU",
             WEIGHT,
@@ -78,10 +79,7 @@ def load_cycle(year, demo_file, cbc_file):
 
 
 def filter_age_group(df, min_age, max_age):
-    mask = (
-        (df["RIDAGEYR"] >= min_age)
-        & (df[WEIGHT] > 0)
-    )
+    mask = (df["RIDAGEYR"] >= min_age) & (df["RIDSTATR"] == 2) & (df[WEIGHT] > 1)
 
     if max_age is not None:
         mask &= df["RIDAGEYR"] <= max_age
@@ -121,7 +119,6 @@ def summarize(df, year, group, min_age, max_age):
         "median": x.median(),
         "min": x.min(),
         "max": x.max(),
-
         # Quality-control indicators.
         # Flag extreme values but do not exclude them.
         "n_below_20": int((x < 20).sum()),
@@ -176,11 +173,7 @@ def plot_comparison(all_results, relative=False):
         "age6to19": "Children (6–19)",
     }
 
-    column = (
-        "pct_change_from_baseline"
-        if relative
-        else "weighted_mean"
-    )
+    column = "pct_change_from_baseline" if relative else "weighted_mean"
 
     for group, results in all_results.items():
         ax.plot(
@@ -264,12 +257,10 @@ def main():
 
         baseline = results["weighted_mean"].iloc[0]
 
-        results["change_from_baseline"] = (
-            results["weighted_mean"] - baseline
-        )
+        results["change_from_baseline"] = results["weighted_mean"] - baseline
 
-        results["pct_change_from_baseline"] = (
-            100 * (results["weighted_mean"] / baseline - 1)
+        results["pct_change_from_baseline"] = 100 * (
+            results["weighted_mean"] / baseline - 1
         )
 
         results.to_csv(
