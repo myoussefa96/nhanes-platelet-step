@@ -1,0 +1,3 @@
+Supplementary only: unadjusted survey-weighted FIB-4 >2.67 prevalence.
+Paired scenario endpoint contrasts use within-person indicator differences and independent-period Taylor variances.
+These CIs DO NOT apply to adjusted predictive margins or their percent share removed.

@@ -1,0 +1,5 @@
+Joint period-specific svyglm(high ~ group + age45 + sex + smoking), one model per period and scenario.
+Each group standardized to the FULL period sample, using survey weights.
+Delta-method model variance conditions on the empirical reference covariate distribution.
+Endpoint-change CI combines disjoint period variances; share-removed CI not estimated.
+Mandatory exact 30-point identity check against Step 09 passed (tolerance 1e-8 pp).
