@@ -1,0 +1,13 @@
+PRIMARY ESTIMAND: Lee et al. Figure 2, six alcohol x MetS groups; period-specific
+joint survey logistic regression, age45 + sex + smoking, full-period predictive margins.
+Endpoint change: 2015-2018 minus 1999-2002, percentage points.
+Share removed is reported only when the uncorrected endpoint-change 95% CI excludes zero.
+A share above 100% is not mathematically impossible: it indicates a reversal of the
+estimated trend under the sensitivity scenario. Such values are NOT capped at 100%.
+Paired CIs are available only if Step 12b produced adjusted_paired_replicate_ci.csv.
+SECONDARY ESTIMAND (not yet implemented here): whole-population adults 20+,
+age-standardized FIB-4 prevalence. Step 11b unadjusted results are NOT that estimand.
+Platelet adjustments are hypothetical, not CDC-calibrated laboratory corrections.
+2017-2018 AST/ALT backward conversion follows CDC BIOPRO_J equations.
+2007-2008 vs 2009-2010 breakpoint remains the unadjusted Step 11b analysis.
+No duplicated Step 11 margin or breakpoint data are written by Step 12.
