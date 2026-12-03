@@ -1,0 +1,13 @@
+Population: MEC-examined US adults age >=20 with complete valid AST, ALT, platelets and survey design fields.
+Unlike Lee et al. subgroup analysis, does NOT exclude viral hepatitis or require alcohol/MetS/smoking classification.
+FIB-4 uses uncapped age; pregnancy retained. These decisions may differ from the course-project population.
+Fixed age reference: pooled_1999_2018_lab_complete_MEC_adults
+Age bands: 20-39, 40-59, 60-79, 80+; direct standardization within each period.
+If a standard age distribution was supplied, it was read from age_standard_weights.csv.
+Otherwise fixed pooled NHANES 1999-2018 weighted reference is used; NOT the 2000 US census standard.
+Scenario definitions follow Step 8/11a; CDC BIOPRO_J AST/ALT backward conversion only for 2017-2018.
+Stratified PSU JKn within period, joint vector of all scenarios, paired covariance retained.
+Endpoint 95% CIs use normal approximation; ratio CIs use joint-covariance delta method.
+Share removed suppressed when uncorrected endpoint-change 95% CI includes zero.
+Platelet corrections are hypothetical measurement-bias sensitivities, NOT CDC calibrations.
+The course-project +1.20 to +0.19 pp benchmark is external; no estimates are forced to match.
