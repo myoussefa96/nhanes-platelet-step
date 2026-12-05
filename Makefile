@@ -20,7 +20,7 @@ GOP    := results/16_gopalkrishnan/participants.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17
+         step10 step11 step12 step13 step14 step15 step16 step17 step18
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -122,3 +122,7 @@ step17: $(HARM)
 	$(PY) scripts/17a_gopalkrishnan_main_prepare.py
 	$(R) scripts/17b_gopalkrishnan_main_survey.R
 	$(R) scripts/16c_gopalkrishnan_platelet_impact.R 17_gopalkrishnan_main 2013-2020
+
+# Table 1: Step 13/14 adult population, reads Step 14a score inputs
+step18: $(SCORES)
+	$(R) scripts/18_study_population_table1.R

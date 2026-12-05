@@ -1,0 +1,52 @@
+"period","characteristic","n_population","n_available","n_missing"
+"1999-2008","Age, years",22937,22937,0
+"1999-2008","Female, %",22937,22937,0
+"1999-2008","Race/ethnicity: Mexican American, %",22937,22937,0
+"1999-2008","Race/ethnicity: Other Hispanic, %",22937,22937,0
+"1999-2008","Race/ethnicity: Non-Hispanic White, %",22937,22937,0
+"1999-2008","Race/ethnicity: Non-Hispanic Black, %",22937,22937,0
+"1999-2008","Race/ethnicity: Other race/multiracial, %",22937,22937,0
+"1999-2008","BMI, kg/m2",22937,22413,524
+"1999-2008","Diagnosed diabetes, %",22937,22919,18
+"1999-2008","High FIB-4 (>2.67), %",22937,22937,0
+"1999-2008","AST, U/L",22937,22937,0
+"1999-2008","ALT, U/L",22937,22937,0
+"1999-2008","Platelets, 10^9/L",22937,22937,0
+"1999-2008","FIB-4 (uncorrected)",22937,22937,0
+"1999-2008","APRI (uncorrected)",22937,22937,0
+"1999-2008","NFS (diabetes proxy; uncorrected)",22937,22396,541
+"1999-2008","Forns index (uncorrected)",22937,22917,20
+"2009-2018","Age, years",25883,25883,0
+"2009-2018","Female, %",25883,25883,0
+"2009-2018","Race/ethnicity: Mexican American, %",25883,25883,0
+"2009-2018","Race/ethnicity: Other Hispanic, %",25883,25883,0
+"2009-2018","Race/ethnicity: Non-Hispanic White, %",25883,25883,0
+"2009-2018","Race/ethnicity: Non-Hispanic Black, %",25883,25883,0
+"2009-2018","Race/ethnicity: Other race/multiracial, %",25883,25883,0
+"2009-2018","BMI, kg/m2",25883,25570,313
+"2009-2018","Diagnosed diabetes, %",25883,25866,17
+"2009-2018","High FIB-4 (>2.67), %",25883,25883,0
+"2009-2018","AST, U/L",25883,25883,0
+"2009-2018","ALT, U/L",25883,25883,0
+"2009-2018","Platelets, 10^9/L",25883,25883,0
+"2009-2018","FIB-4 (uncorrected)",25883,25883,0
+"2009-2018","APRI (uncorrected)",25883,25883,0
+"2009-2018","NFS (diabetes proxy; uncorrected)",25883,25552,331
+"2009-2018","Forns index (uncorrected)",25883,25877,6
+"Overall","Age, years",48820,48820,0
+"Overall","Female, %",48820,48820,0
+"Overall","Race/ethnicity: Mexican American, %",48820,48820,0
+"Overall","Race/ethnicity: Other Hispanic, %",48820,48820,0
+"Overall","Race/ethnicity: Non-Hispanic White, %",48820,48820,0
+"Overall","Race/ethnicity: Non-Hispanic Black, %",48820,48820,0
+"Overall","Race/ethnicity: Other race/multiracial, %",48820,48820,0
+"Overall","BMI, kg/m2",48820,47983,837
+"Overall","Diagnosed diabetes, %",48820,48785,35
+"Overall","High FIB-4 (>2.67), %",48820,48820,0
+"Overall","AST, U/L",48820,48820,0
+"Overall","ALT, U/L",48820,48820,0
+"Overall","Platelets, 10^9/L",48820,48820,0
+"Overall","FIB-4 (uncorrected)",48820,48820,0
+"Overall","APRI (uncorrected)",48820,48820,0
+"Overall","NFS (diabetes proxy; uncorrected)",48820,47948,872
+"Overall","Forns index (uncorrected)",48820,48794,26

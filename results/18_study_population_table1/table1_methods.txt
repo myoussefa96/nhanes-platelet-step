@@ -1,0 +1,20 @@
+Step 18 - NHANES platelet-discontinuity study Table 1 (1999-2018).
+Source: /home/youssef/work/nhanes-platelet-artefact/results/14_four_scores/adult_score_inputs.csv
+Population: adults age >=20, examined in MEC, valid positive platelets and ALT, nonnegative AST, and usable survey design/weight; as retained by Step 14a.
+Not the Gopalkrishnan alcohol/hepatitis-restricted population.
+Period columns: 1999-2008 (5 two-year cycles), 2009-2018 (5 two-year cycles), and Overall (10 cycles).
+Weights: Step 09c weight / 5; equivalent to WTMEC4YR/5 in 1999-2002 and WTMEC2YR/10 in 2003-2018.
+Survey design: cycle-specific strata and PSU; Taylor linearization for estimation precision (not shown as SD).
+Table cells: n unweighted; means survey-weighted mean (weighted SD from sqrt(svyvar)); percentages survey-weighted %; medians survey-weighted median (IQR).
+High FIB-4 outcome is FIB-4 >2.67 at all ages (not the age-dependent Gopalkrishnan cutoff).
+Diagnosed diabetes: code 1=yes; codes 2=no and 3=borderline are counted as no; other codes missing.
+Weighted population (millions): each five-cycle era uses Step 09c weight / 2.5; Overall (ten cycles) uses Step 09c weight / 5. The common design weights remain / 5 for all other estimates.
+Continuous-score medians are from measured, uncorrected laboratory values.
+APRI uses AST upper limit of normal 40 U/L.
+NFS uses the existing diabetes_proxy from Step 14a, which may have a different borderline coding from the descriptive diagnosed-diabetes row.
+Race/ethnicity only shown if original RIDRETH1 is present; categories are historical RIDRETH1 codes.
+Variable availability is recorded separately; per-variable available-case estimates do not share identical denominators.
+Table 1 and manuscript legend must use the two eras 1999-2008 and 2009-2018 (plus overall), not five four-year periods.
+This is a descriptive table; differences between broad eras do not identify a discontinuity at the 2009 boundary.
+R version: R version 4.5.2 (2025-10-31)
+survey version: 4.4.8
