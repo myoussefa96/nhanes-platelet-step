@@ -9,6 +9,10 @@ r09 <- file.path(root,'results','09_reproduce_fib4')
 periods <- c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018')
 alcohols <- c('none','nonheavy','heavy'); mets <- c('no','yes')
 options(survey.lonely.psu='adjust',survey.adjust.domain.lonely=TRUE)
+# 95% CIs use t on design degrees of freedom (NCHS analytic guidelines): df = PSUs - strata;
+# for a change between two independent periods, the two periods' df are added.
+design_df <- function(stratum,psu) length(unique(paste(stratum,psu,sep='#')))-length(unique(stratum))
+tq <- function(df) qt(0.975,df)
 
 # IMPORTANT: Step 09d on the researcher's machine must use the SAME joint
 # group+covariates period model and full-period standardization as below.
@@ -66,6 +70,7 @@ for(i in seq_len(nrow(keys))) for(preg in c('retained','excluded')) {
   x$stratum_id <- interaction(x$period,x$stratum,drop=TRUE)
   s <- svydesign(ids=~psu,strata=~stratum_id,weights=~weight,data=x,nest=TRUE)
   margins <- list()
+  pdf <- sapply(periods,function(p) design_df(paste(p,x$stratum[x$period==p]),x$psu[x$period==p]))
   for(p in periods) {
     z <- subset(s,period==p)
     val <- tryCatch(fit_period(z,p),error=function(e)e)
@@ -78,7 +83,7 @@ for(i in seq_len(nrow(keys))) for(preg in c('retained','excluded')) {
       v <- val[[paste(a,m,sep='__')]]; se <- sqrt(v$var)
       add(metric='figure2',platelet_scenario=ps,chemistry=chem,age_rule=ar,pregnancy=preg,
           alcohol=a,mets=m,period=p,estimate_pp=100*v$est,
-          ci_lower_pp=100*max(0,v$est-1.96*se),ci_upper_pp=100*min(1,v$est+1.96*se),n=v$n)
+          ci_lower_pp=100*max(0,v$est-tq(pdf[[p]])*se),ci_upper_pp=100*min(1,v$est+tq(pdf[[p]])*se),n=v$n,df=pdf[[p]])
     }
   }
   if (all(c(periods[1],periods[5]) %in% names(margins))) for(a in alcohols) for(m in mets) {
@@ -86,7 +91,7 @@ for(i in seq_len(nrow(keys))) for(preg in c('retained','excluded')) {
     change <- last$est-first$est; se <- sqrt(last$var+first$var)
     add(metric='figure2_change',platelet_scenario=ps,chemistry=chem,age_rule=ar,pregnancy=preg,
         alcohol=a,mets=m,period='2015-2018 minus 1999-2002',estimate_pp=100*change,
-        ci_lower_pp=100*(change-1.96*se),ci_upper_pp=100*(change+1.96*se),n=NA_integer_)
+        ci_lower_pp=100*(change-tq(pdf[[1]]+pdf[[5]])*se),ci_upper_pp=100*(change+tq(pdf[[1]]+pdf[[5]])*se),n=NA_integer_,df=pdf[[1]]+pdf[[5]])
   }
 }
 res <- if(length(rows)) do.call(rbind,rows) else data.frame()

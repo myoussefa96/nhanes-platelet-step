@@ -11,6 +11,10 @@ in_dir <- file.path(root, 'results', '11_fib4_sensitivity')
 out_dir <- file.path(root, 'results', '12_fib4_impact')
 dir.create(out_dir, recursive=TRUE, showWarnings=FALSE)
 options(survey.lonely.psu='adjust', survey.adjust.domain.lonely=TRUE)
+# 95% CIs use t on design degrees of freedom (NCHS analytic guidelines): df = PSUs - strata;
+# for a change between two independent periods, the two periods' df are added.
+design_df <- function(stratum,psu) length(unique(paste(stratum,psu,sep='#')))-length(unique(stratum))
+tq <- function(df) qt(0.975,df)
 
 source_csv <- file.path(in_dir, 'participants_scenarios_mec.csv')
 if (!file.exists(source_csv)) stop('Missing Step 11a scenario participants')
@@ -58,6 +62,7 @@ fit_one_period <- function(p) {
   }
   # Period-specific survey design; stratified jackknife replicate weights.
   design <- svydesign(ids=~psu,strata=~stratum,weights=~weight,data=base,nest=TRUE)
+  pdf <- design_df(base$stratum,base$psu)
   repdesign <- as.svrepdesign(design,type='JKn',mse=TRUE)
   call_index <- 0L
   theta <- function(w,data) {
@@ -99,7 +104,7 @@ fit_one_period <- function(p) {
   # withReplicates evaluates the joint vector on all jackknife replicates,
   # returning its FULL covariance matrix, including scenario covariance.
   est <- withReplicates(repdesign,theta,return.replicates=FALSE)
-  list(mean=as.numeric(coef(est)), cov=as.matrix(vcov(est)))
+  list(mean=as.numeric(coef(est)), cov=as.matrix(vcov(est)), df=pdf)
 }
 message('Fitting 1999-2002 JKn replicate models...')
 first <- fit_one_period('1999-2002')
@@ -107,6 +112,7 @@ message('Fitting 2015-2018 JKn replicate models...')
 last <- fit_one_period('2015-2018')
 change <- last$mean-first$mean
 V <- last$cov+first$cov  # independent disjoint NHANES survey periods
+edf <- first$df+last$df; tt <- tq(edf)
 if (length(change)!=length(labels) || !all(dim(V)==length(labels)))
   stop('Replicate covariance dimension mismatch')
 
@@ -144,15 +150,18 @@ for(j in seq_len(nrow(scenario))) for(k in seq_along(groups)) {
     grad <- c(100*b/a^2,-100/a)
     vr <- grad[1]^2*V[ir,ir]+grad[2]^2*V[ix,ix]+2*grad[1]*grad[2]*V[ir,ix]
     sr <- sqrt(max(0,vr))
-    share_lo <- share-1.96*sr; share_hi <- share+1.96*sr
+    share_lo <- share-tt*sr; share_hi <- share+tt*sr
   }
   n <- n+1L
   output[[n]] <- data.frame(platelet_scenario=scenario$platelet_scenario[j],
     chemistry=scenario$chemistry[j],alcohol=alcohol,mets=mets,
-    removed_pp=removed,removed_ci_lower_pp=removed-1.96*se_removed,
-    removed_ci_upper_pp=removed+1.96*se_removed,
+    removed_pp=removed,removed_ci_lower_pp=removed-tt*se_removed,
+    removed_ci_upper_pp=removed+tt*se_removed,
+    raw_change_pp=a,raw_ci_lower_pp=a-tt*sqrt(max(0,V[ir,ir])),raw_ci_upper_pp=a+tt*sqrt(max(0,V[ir,ir])),
+    corrected_change_pp=b,corrected_ci_lower_pp=b-tt*sqrt(max(0,V[ix,ix])),corrected_ci_upper_pp=b+tt*sqrt(max(0,V[ix,ix])),
+    df=edf,
     share_removed_pct=share,share_removed_ci_lower_pct=share_lo,
-    share_removed_ci_upper_pct=share_hi,ci_method='paired JKn covariance; normal/delta 95%')
+    share_removed_ci_upper_pct=share_hi,ci_method='paired JKn covariance; t(design df)/delta 95%')
 }
 ans <- do.call(rbind,output)
 write.csv(ans,file.path(out_dir,'adjusted_paired_replicate_ci.csv'),row.names=FALSE)

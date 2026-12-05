@@ -1,0 +1,117 @@
+# Rerun the analysis pipeline.
+#
+#   make            run steps 02-16 in order (raw data must already be in nhanes_data/raw)
+#   make step16     rerun one step; assumes earlier steps' results are current,
+#                   but rebuilds missing participant-level files (git-ignored) first
+#   make download   fetch the raw CDC files (network)
+#   make check      list result files that changed compared with git
+#
+# Run without -j: `make` relies on the order of the steps listed in `all`.
+
+PY := uv run
+R  := Rscript
+
+R09    := results/09_reproduce_fib4
+HARM   := $(R09)/participants_harmonised.csv
+POP    := $(R09)/participants_analysis_population.csv
+SCEN   := results/11_fib4_sensitivity/participants_scenarios_mec.csv
+SCORES := results/14_four_scores/adult_score_inputs.csv
+GOP    := results/16_gopalkrishnan/participants.csv
+SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
+
+STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
+         step10 step11 step12 step13 step14 step15 step16
+
+.PHONY: all download check $(STEPS)
+.NOTPARALLEL:
+
+all: $(STEPS)
+
+download:
+	$(PY) scripts/01_download_nhanes.py
+	$(PY) scripts/09a_download_additional_data.py
+
+check:
+	git status --short results
+
+# --- participant-level files (git-ignored): built only when missing or out of date
+
+$(HARM):
+	$(PY) scripts/09b_harmonise_variables.py
+
+$(POP): $(HARM)
+	$(PY) scripts/09c_build_population.py
+
+$(SCEN): $(POP) $(SCENARIOS)
+	$(PY) scripts/11a_prepare_fib4_scenarios.py
+
+$(SCORES): $(POP)
+	$(PY) scripts/14a_prepare_four_scores.py
+
+$(GOP): $(HARM)
+	$(PY) scripts/16a_gopalkrishnan_prepare.py
+
+# --- steps
+
+step02:
+	$(PY) scripts/02_platelet_means.py
+
+step03:
+	$(PY) scripts/03_validate.py
+
+step04:
+	$(PY) scripts/04_percentiles.py
+
+step05:
+	$(PY) scripts/05_breakpoint.py
+
+step05b:
+	$(R) scripts/05b_validate_survey.R
+
+step06:
+	$(PY) scripts/06_standarisation.py
+
+step07:
+	$(PY) scripts/07_cbc_controls.py
+
+# reads Steps 4, 5 and 6
+step08:
+	$(PY) scripts/08_correction_factors.py
+
+step09:
+	$(PY) scripts/09b_harmonise_variables.py
+	$(PY) scripts/09c_build_population.py
+	$(R) scripts/09d_reproduce_fib4.R
+	$(PY) scripts/09e_replication_report.py
+
+step10:
+	$(PY) scripts/10_ast_alt.py
+
+# reads Step 8 scenarios and the Step 9 population
+step11: $(POP)
+	$(PY) scripts/11a_prepare_fib4_scenarios.py
+	$(R) scripts/11b_fib4_unadjusted.R
+	$(R) scripts/11c_fib4_adjusted_margins.R
+
+# 12b reads Step 11; 12 summarises 11c and 12b
+step12: $(SCEN)
+	$(R) scripts/12b_adjusted_replicate_ci_diagnostic.R
+	$(PY) scripts/12_summarize_fib4_impact.py
+
+step13: $(POP)
+	$(R) scripts/13_whole_population_age_standardized.R
+	$(PY) scripts/13_validate_course_project.py
+
+# 14b reads Step 13 age weights and Step 8 scenarios
+step14: $(POP)
+	$(PY) scripts/14a_prepare_four_scores.py
+	$(R) scripts/14b_four_score_paired_ci.R
+
+step15:
+	$(R) scripts/15_cycle_boundaries.R
+
+# 16c reads Step 8 scenarios and Step 13 age weights
+step16: $(HARM)
+	$(PY) scripts/16a_gopalkrishnan_prepare.py
+	$(R) scripts/16b_gopalkrishnan_survey.R
+	$(R) scripts/16c_gopalkrishnan_platelet_impact.R

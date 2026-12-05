@@ -14,6 +14,10 @@ r08 <- file.path(root,'results','08_correction_factors')
 out <- file.path(root,'results','13_whole_population')
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 options(survey.lonely.psu='adjust',survey.adjust.domain.lonely=TRUE)
+# 95% CIs use t on design degrees of freedom (NCHS analytic guidelines): df = PSUs - strata;
+# for a change between two independent periods, the two periods' df are added.
+design_df <- function(stratum,psu) length(unique(paste(stratum,psu,sep='#')))-length(unique(stratum))
+tq <- function(df) qt(0.975,df)
 source <- file.path(r09,'participants_analysis_population_mec.csv')
 if (!file.exists(source)) source <- file.path(r09,'participants_analysis_population.csv')
 if (!file.exists(source)) stop('Missing Step 09 full design-population CSV')
@@ -108,6 +112,7 @@ for(p in periods) {
   yy <- Y[ii,,drop=FALSE]
   if (any(table(z$age_band)==0)) stop('Empty age band in ',p)
   design <- svydesign(ids=~psu,strata=~stratum,weights=~weight,data=z,nest=TRUE)
+  pdf <- design_df(z$stratum,z$psu); tt <- tq(pdf)
   repdesign <- as.svrepdesign(design,type='JKn',mse=TRUE)
   theta <- function(w,data) {
     w <- as.numeric(w)
@@ -125,19 +130,20 @@ for(p in periods) {
   est <- withReplicates(repdesign,theta,return.replicates=FALSE)
   means <- as.numeric(coef(est)); V <- as.matrix(vcov(est))
   if (length(means)!=nrow(scenario) || any(dim(V)!=nrow(scenario))) stop('Covariance mismatch')
-  period_result[[p]] <- list(mean=means,cov=V)
+  period_result[[p]] <- list(mean=means,cov=V,df=pdf)
   for(j in seq_len(nrow(scenario))) {
     k <- k+1L; se <- sqrt(max(0,V[j,j]))
     rows[[k]] <- data.frame(period=p,platelet_scenario=scenario$platelet_scenario[j],
       chemistry=scenario$chemistry[j],prevalence_pp=means[j],
-      ci_lower_pp=max(0,means[j]-1.96*se),ci_upper_pp=min(100,means[j]+1.96*se),
-      n=nrow(z),age_standard=reference)
+      ci_lower_pp=max(0,means[j]-tt*se),ci_upper_pp=min(100,means[j]+tt*se),
+      n=nrow(z),age_standard=reference,df=pdf)
   }
 }
 write.csv(do.call(rbind,rows),file.path(out,'age_standardized_prevalence.csv'),row.names=FALSE)
 first <- period_result[[periods[1]]]; last <- period_result[[periods[5]]]
 change <- last$mean-first$mean
 V <- last$cov+first$cov # independent disjoint NHANES survey periods
+edf <- first$df+last$df; tt <- tq(edf)
 endpoint <- list()
 for(j in seq_len(nrow(scenario))) {
   raw_j <- match(paste('none',scenario$chemistry[j],sep='|||'),scenario$key)
@@ -145,7 +151,7 @@ for(j in seq_len(nrow(scenario))) {
   a <- change[raw_j]; b <- change[j]; removed <- a-b
   se_a <- sqrt(max(0,V[raw_j,raw_j])); se_b <- sqrt(max(0,V[j,j]))
   se_removed <- sqrt(max(0,V[raw_j,raw_j]+V[j,j]-2*V[raw_j,j]))
-  valid <- (a-1.96*se_a>0 || a+1.96*se_a<0) && abs(a)>1e-10 &&
+  valid <- (a-tt*se_a>0 || a+tt*se_a<0) && abs(a)>1e-10 &&
     scenario$platelet_scenario[j]!='none'  # no share for the uncorrected comparator itself
   share <- share_lo <- share_hi <- NA_real_
   if (valid) {
@@ -153,17 +159,17 @@ for(j in seq_len(nrow(scenario))) {
     grad <- c(100*b/a^2,-100/a)
     var_share <- grad[1]^2*V[raw_j,raw_j]+grad[2]^2*V[j,j]+2*grad[1]*grad[2]*V[raw_j,j]
     se_share <- sqrt(max(0,var_share))
-    share_lo <- share-1.96*se_share; share_hi <- share+1.96*se_share
+    share_lo <- share-tt*se_share; share_hi <- share+tt*se_share
   }
   endpoint[[j]] <- data.frame(platelet_scenario=scenario$platelet_scenario[j],
     chemistry=scenario$chemistry[j],raw_change_pp=a,
-    raw_ci_lower_pp=a-1.96*se_a,raw_ci_upper_pp=a+1.96*se_a,
-    corrected_change_pp=b,corrected_ci_lower_pp=b-1.96*se_b,
-    corrected_ci_upper_pp=b+1.96*se_b,removed_pp=removed,
-    removed_ci_lower_pp=removed-1.96*se_removed,
-    removed_ci_upper_pp=removed+1.96*se_removed,
+    raw_ci_lower_pp=a-tt*se_a,raw_ci_upper_pp=a+tt*se_a,
+    corrected_change_pp=b,corrected_ci_lower_pp=b-tt*se_b,
+    corrected_ci_upper_pp=b+tt*se_b,removed_pp=removed,
+    removed_ci_lower_pp=removed-tt*se_removed,
+    removed_ci_upper_pp=removed+tt*se_removed,
     share_removed_pct=share,share_ci_lower_pct=share_lo,share_ci_upper_pct=share_hi,
-    age_standard=reference,ci_method='paired JKn covariance; normal/delta 95%')
+    age_standard=reference,df=edf,ci_method='paired JKn covariance; t(design df)/delta 95%')
 }
 write.csv(do.call(rbind,endpoint),file.path(out,'age_standardized_endpoint_impact.csv'),row.names=FALSE)
 write.csv(data.frame(period=periods,n=vapply(periods,function(p) sum(d$period==p),integer(1)),

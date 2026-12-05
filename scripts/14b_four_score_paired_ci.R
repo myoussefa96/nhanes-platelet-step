@@ -9,6 +9,10 @@ out <- file.path(root,'results','14_four_scores')
 d <- read.csv(file.path(out,'adult_score_inputs.csv'),stringsAsFactors=FALSE)
 std <- read.csv(file.path(root,'results','13_whole_population','age_standard_used.csv'))
 options(survey.lonely.psu='adjust',survey.adjust.domain.lonely=TRUE)
+# 95% CIs use t on design degrees of freedom (NCHS analytic guidelines): df = PSUs - strata;
+# for a change between two independent periods, the two periods' df are added.
+design_df <- function(stratum,psu) length(unique(paste(stratum,psu,sep='#')))-length(unique(stratum))
+tq <- function(df) qt(0.975,df)
 periods <- c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018')
 ages <- c('20-39','40-59','60-79','80+')
 if (!setequal(std$age_band,ages) || abs(sum(std$share)-1)>1e-8) stop('Invalid Step 13 standard')
@@ -111,7 +115,7 @@ for(nm in unique(meta$score)) {
       names(ans) <- mm$key; 100*ans
     }
     est <- withReplicates(rep,theta,return.replicates=FALSE)
-    rr[[p]] <- list(mean=as.numeric(coef(est)),cov=as.matrix(vcov(est)))
+    rr[[p]] <- list(mean=as.numeric(coef(est)),cov=as.matrix(vcov(est)),df=design_df(z$stratum,z$psu))
     for(j in seq_len(nrow(mm))) {
       pi <- pi+1L; prevalence[[pi]] <- data.frame(score=nm,period=p,
         chemistry=mm$chemistry[j],platelet_scenario=mm$platelet_scenario[j],
@@ -120,29 +124,30 @@ for(nm in unique(meta$score)) {
   }
   delta <- rr[[periods[5]]]$mean-rr[[periods[1]]]$mean
   V <- rr[[periods[5]]]$cov+rr[[periods[1]]]$cov
+  edf <- rr[[periods[5]]]$df+rr[[periods[1]]]$df; tt <- tq(edf)
   for(j in seq_len(nrow(mm))) {
     raw <- which(mm$chemistry==mm$chemistry[j] & mm$platelet_scenario=='none')
     if(length(raw)!=1) stop('Missing baseline')
     aa <- delta[raw]; bb <- delta[j]; red <- aa-bb
     sa <- sqrt(max(0,V[raw,raw])); sb <- sqrt(max(0,V[j,j]))
     sr <- sqrt(max(0,V[raw,raw]+V[j,j]-2*V[raw,j]))
-    stable <- abs(aa)>1e-10 && (aa-1.96*sa>0 || aa+1.96*sa<0)
+    stable <- abs(aa)>1e-10 && (aa-tt*sa>0 || aa+tt*sa<0)
     share <- sl <- su <- NA_real_
     if(stable) {
       share <- 100*red/aa
       grad <- c(100*bb/aa^2,-100/aa)
       vs <- grad[1]^2*V[raw,raw]+grad[2]^2*V[j,j]+2*grad[1]*grad[2]*V[raw,j]
-      ss <- sqrt(max(0,vs)); sl <- share-1.96*ss; su <- share+1.96*ss
+      ss <- sqrt(max(0,vs)); sl <- share-tt*ss; su <- share+tt*ss
     }
     ri <- ri+1L; results[[ri]] <- data.frame(score=nm,chemistry=mm$chemistry[j],
       platelet_scenario=mm$platelet_scenario[j],n_first=sum(dd$period==periods[1]),
       n_last=sum(dd$period==periods[5]),
-      raw_change_pp=aa,raw_ci_lower_pp=aa-1.96*sa,raw_ci_upper_pp=aa+1.96*sa,
-      corrected_change_pp=bb,corrected_ci_lower_pp=bb-1.96*sb,
-      corrected_ci_upper_pp=bb+1.96*sb,removed_pp=red,
-      removed_ci_lower_pp=red-1.96*sr,removed_ci_upper_pp=red+1.96*sr,
+      raw_change_pp=aa,raw_ci_lower_pp=aa-tt*sa,raw_ci_upper_pp=aa+tt*sa,
+      corrected_change_pp=bb,corrected_ci_lower_pp=bb-tt*sb,
+      corrected_ci_upper_pp=bb+tt*sb,removed_pp=red,
+      removed_ci_lower_pp=red-tt*sr,removed_ci_upper_pp=red+tt*sr,df=edf,
       share_removed_pct=share,share_ci_lower_pct=sl,share_ci_upper_pct=su,
-      ci_method='paired JKn covariance; normal/delta 95%')
+      ci_method='paired JKn covariance; t(design df)/delta 95%')
   }
   message('Finished ',nm,': n=',nrow(dd))
 }
