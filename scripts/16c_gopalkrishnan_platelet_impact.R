@@ -6,7 +6,12 @@ suppressPackageStartupMessages(library(survey))
 args <- commandArgs(FALSE)
 script <- sub('^--file=', '', grep('^--file=',args,value=TRUE)[1])
 root <- dirname(dirname(normalizePath(script)))
-out <- file.path(root,'results','16_gopalkrishnan')
+# Optional arguments: output folder under results/ and last era (Step 17 reuses this script):
+#   Rscript scripts/16c_gopalkrishnan_platelet_impact.R 17_gopalkrishnan_main 2013-2020
+cli <- commandArgs(trailingOnly=TRUE)
+out_name <- if(length(cli)>=1) cli[1] else '16_gopalkrishnan'
+last_period <- if(length(cli)>=2) cli[2] else '2013-2018'
+out <- file.path(root,'results',out_name)
 d <- read.csv(file.path(out,'participants.csv'),stringsAsFactors=FALSE)
 sc <- read.csv(file.path(root,'results','08_correction_factors','sensitivity_scenarios.csv'))
 scenario_name <- 'boundary_86'
@@ -27,7 +32,7 @@ if(any(d$year<2009 & d$high_raw!=d$high_corrected,na.rm=TRUE))
 if(any(d$high_corrected>d$high_raw,na.rm=TRUE))
   stop('Upward platelet correction cannot increase high FIB-4')
 options(survey.lonely.psu='adjust',survey.adjust.domain.lonely=TRUE)
-periods <- c('1999-2004','2005-2012','2013-2018')
+periods <- c('1999-2004','2005-2012',last_period)
 groups <- c('increased','not_increased')
 variants <- c('exclude_unknown','exclude_positive_only')
 ages <- c('all_adults','age_gt45','std_all_adults')
@@ -147,14 +152,14 @@ for(v in variants) {
 write.csv(do.call(rbind,prev),file.path(out,'platelet_era_prevalence.csv'),row.names=FALSE)
 write.csv(do.call(rbind,changes),file.path(out,'platelet_endpoint_impact.csv'),row.names=FALSE)
 writeLines(c(
- 'Step 16c: 1999-2018 Gopalkrishnan sensitivity cohort.',
+ paste0('Step 16c: Gopalkrishnan cohort in results/',out_name,', eras 1999-2004, 2005-2012, ',last_period,'.'),
  paste('Step 8 hypothetical',scenario_name,'platelet multiplier, applied only from 2009.'),
  paste('Platelet multiplier:',format(fac$platelet_multiplier,digits=12)),
  'Raw and corrected outcomes use the same cohort and survey replicate weights.',
  'Age >45 is strictly greater than 45; this is a diagnostic subgroup, not the published 35-65 sensitivity cohort.',
  'std_all_adults: direct standardization within each drinking group and era, using fixed Step 13 age-standard weights (20-39, 40-59, 60-79, 80+).',
  paste('Step 13 reference weights:',paste(paste(std$age_band,format(std$share,digits=9),sep='='),collapse='; ')),
- 'Three eras are shown; endpoint contrast 1999-2004 to 2013-2018 is primary.',
+ paste0('Three eras are shown; endpoint contrast 1999-2004 to ',last_period,' is primary.'),
  'Middle era 2005-2012 includes pre- and post-2009 observations.',
  'JKn covariance calculated jointly within each era; disjoint era covariances added.',
  '95% two-sided t CIs using survey design degrees of freedom (per era: degf(JKn); endpoint: sum of independent first/last era design df); delta method for share removed.',

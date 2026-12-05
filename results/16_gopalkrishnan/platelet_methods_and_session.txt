@@ -1,4 +1,4 @@
-Step 16c: 1999-2018 Gopalkrishnan sensitivity cohort.
+Step 16c: Gopalkrishnan cohort in results/16_gopalkrishnan, eras 1999-2004, 2005-2012, 2013-2018.
 Step 8 hypothetical boundary_86 platelet multiplier, applied only from 2009.
 Platelet multiplier: 1.10627
 Raw and corrected outcomes use the same cohort and survey replicate weights.

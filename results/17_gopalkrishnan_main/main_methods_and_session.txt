@@ -1,0 +1,36 @@
+Step 17 main-analysis reproduction: 1999-2004, 2005-2012, 2013-March 2020.
+2017-March 2020 P_ combined files replace 2017-18 J files.
+2013-2020 weights scaled by 2/7.2,2/7.2,3.2/7.2.
+Raw FIB-4; age >65 threshold 3.25, otherwise 2.67.
+Two hepatitis missingness conventions; not selected post hoc.
+Survey lonely PSU: adjust. svyciprop logit CI; author CI method may differ.
+P_ALQ and hepatitis variable mapping must be reviewed before publication.
+R version 4.5.2 (2025-10-31)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Europe/Berlin
+tzcode source: system (glibc)
+
+attached base packages:
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+[1] survey_4.4-8   survival_3.8-6 Matrix_1.7-4  
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.2 tools_4.5.2    DBI_1.2.3      Rcpp_1.1.1     splines_4.5.2 
+[6] lattice_0.22-9 mitools_2.4   

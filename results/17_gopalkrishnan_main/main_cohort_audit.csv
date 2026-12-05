@@ -1,0 +1,13 @@
+variant,period,alcohol_group,n,high_fib4_cases,sum_survey_weights
+exclude_unknown,1999-2004,increased,622,15,10648967.315665666
+exclude_unknown,1999-2004,not_increased,11453,161,162934032.07601798
+exclude_unknown,2005-2012,increased,1041,43,12148068.47874
+exclude_unknown,2005-2012,not_increased,16980,318,171279753.158166
+exclude_unknown,2013-2020,increased,845,34,12371181.391463444
+exclude_unknown,2013-2020,not_increased,15568,299,192000646.42547652
+exclude_positive_only,1999-2004,increased,637,17,10881696.211903
+exclude_positive_only,1999-2004,not_increased,11580,172,164622106.3513797
+exclude_positive_only,2005-2012,increased,1045,45,12191931.42533275
+exclude_positive_only,2005-2012,not_increased,17008,321,171528754.3136505
+exclude_positive_only,2013-2020,increased,859,36,12526196.231295113
+exclude_positive_only,2013-2020,not_increased,15787,313,194027834.90047187

@@ -15,3 +15,4 @@ __pycache__/
 
 # Research notebook: kept local until final commit
 NHANES_research_findings.md
+results/17_gopalkrishnan_main/main_harmonised.csv

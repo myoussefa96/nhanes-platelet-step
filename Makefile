@@ -20,7 +20,7 @@ GOP    := results/16_gopalkrishnan/participants.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16
+         step10 step11 step12 step13 step14 step15 step16 step17
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -115,3 +115,10 @@ step16: $(HARM)
 	$(PY) scripts/16a_gopalkrishnan_prepare.py
 	$(R) scripts/16b_gopalkrishnan_survey.R
 	$(R) scripts/16c_gopalkrishnan_platelet_impact.R
+
+# Gopalkrishnan main analysis 1999-March 2020 (P_ files in nhanes_data/raw/2017P);
+# 16c applies the Step 8 correction to the Step 17 cohort
+step17: $(HARM)
+	$(PY) scripts/17a_gopalkrishnan_main_prepare.py
+	$(R) scripts/17b_gopalkrishnan_main_survey.R
+	$(R) scripts/16c_gopalkrishnan_platelet_impact.R 17_gopalkrishnan_main 2013-2020
