@@ -3,6 +3,9 @@
 # Requires survey package and Step 11c's validated adjusted_margins_mec.csv.
 # Uses the SAME replicate weights for every platelet/chemistry scenario, so
 # cross-scenario covariance is retained. Only the two endpoint periods are fit.
+cli <- commandArgs(trailingOnly=TRUE)
+age_rule <- if (length(cli)) cli[1] else 'uncapped'
+if (!age_rule %in% c('uncapped', 'cap80')) stop('age_rule must be uncapped or cap80')
 suppressPackageStartupMessages(library(survey))
 args <- commandArgs(trailingOnly=FALSE)
 script <- sub('^--file=', '', grep('^--file=', args, value=TRUE)[1])
@@ -24,7 +27,7 @@ if (nrow(identity)!=30 || max(abs(identity$estimate_pp-identity$estimate))>1e-8)
 
 message('Reading scenario records (may require substantial RAM)...')
 d <- read.csv(source_csv, stringsAsFactors=FALSE)
-d <- d[d$age_rule=='uncapped' & d$period %in% c('1999-2002','2015-2018'), ]
+d <- d[d$age_rule==age_rule & d$period %in% c('1999-2002','2015-2018'), ]
 if (anyDuplicated(d[c('period','SEQN','platelet_scenario','chemistry')]))
   stop('Duplicate participant/scenario rows')
 scenario <- unique(d[c('platelet_scenario','chemistry')])
@@ -118,7 +121,7 @@ if (length(change)!=length(labels) || !all(dim(V)==length(labels)))
 
 # Verify central estimates against Step 11c before writing any CI.
 margins <- read.csv(file.path(in_dir,'adjusted_margins_mec.csv'))
-changes <- margins[margins$metric=='figure2_change' & margins$age_rule=='uncapped' &
+changes <- margins[margins$metric=='figure2_change' & margins$age_rule==age_rule &
                    margins$pregnancy=='retained',]
 output <- list(); n <- 0L
 for(j in seq_len(nrow(scenario))) for(k in seq_along(groups)) {
@@ -164,5 +167,7 @@ for(j in seq_len(nrow(scenario))) for(k in seq_along(groups)) {
     share_removed_ci_upper_pct=share_hi,ci_method='paired JKn covariance; t(design df)/delta 95%')
 }
 ans <- do.call(rbind,output)
-write.csv(ans,file.path(out_dir,'adjusted_paired_replicate_ci.csv'),row.names=FALSE)
+ans$age_rule <- age_rule
+output_name <- if (age_rule == 'uncapped') 'adjusted_paired_replicate_ci.csv' else 'adjusted_paired_replicate_ci_cap80.csv'
+write.csv(ans,file.path(out_dir,output_name),row.names=FALSE)
 message('Wrote paired adjusted JKn confidence intervals: ',nrow(ans),' rows')

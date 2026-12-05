@@ -105,6 +105,7 @@ step11: $(POP)
 # 12b reads Step 11; 12 summarises 11c and 12b
 step12: $(SCEN)
 	$(R) scripts/12b_adjusted_replicate_ci_diagnostic.R
+	$(R) scripts/12b_adjusted_replicate_ci_diagnostic.R cap80
 	$(PY) scripts/12_summarize_fib4_impact.py
 
 step13: $(POP)
