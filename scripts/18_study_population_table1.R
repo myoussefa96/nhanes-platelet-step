@@ -28,8 +28,9 @@ d <- subset(d, RIDAGEYR >= 20 & is.finite(RIDAGEYR) &
               is.finite(weight) & weight > 0 &
               !is.na(stratum) & !is.na(psu))
 if (!nrow(d)) stop('Empty analytic population')
-d$era <- factor(ifelse(d$year < 2009,'1999-2008','2009-2018'),
-                levels=c('1999-2008','2009-2018'))
+# Columns: the five four-year analysis periods of Steps 11-13 (as Lee et al.).
+d$era <- factor(d$period,levels=c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018'))
+if (anyNA(d$era)) stop('Unexpected period values')
 # Step 09c defines weight = WTMEC4YR (1999-2002) or WTMEC2YR/2
 # (2003 onward). Dividing by 5 pools the ten 2-year cycles into 20 years:
 # WTMEC4YR/5 for 1999-2002 and WTMEC2YR/10 for 2003-2018.
@@ -66,7 +67,7 @@ options(survey.lonely.psu='adjust',survey.adjust.domain.lonely=TRUE)
 design <- svydesign(ids=~survey_psu,strata=~survey_stratum,weights=~pooled_weight,
                     data=d,nest=TRUE)
 # Estimate within each domain using the full survey design.
-periods <- c('1999-2008','2009-2018','Overall')
+periods <- c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018','Overall')
 get_design <- function(p) if (p=='Overall') design else subset(design,era==p)
 metrics <- list(
   list(label='Age, years',field='RIDAGEYR',kind='mean'),
@@ -98,9 +99,9 @@ for (p in periods) {
                              period=p,n_available=nrow(dd),estimate=nrow(dd),
                              se=NA_real_,q25=NA_real_,q75=NA_real_,display=format(nrow(dd),big.mark=','))
   # pooled_weight = Step 09c weight / 5 is normalized over all 10 cycles.
-  # Each five-cycle era needs /2.5 instead, so rescale its weight sum by 2.
+  # Each four-year period (two cycles) needs the Step 09c weight itself, so rescale its weight sum by 5.
   # This affects population totals only, not the survey-weighted estimates.
-  pop_factor <- if (p == 'Overall') 1 else 2
+  pop_factor <- if (p == 'Overall') 1 else 5
   pop_millions <- sum(weights(des),na.rm=TRUE) * pop_factor / 1e6
   k <- k+1L
   result[[k]] <- data.frame(characteristic='Weighted population (millions)',period=p,
@@ -183,20 +184,20 @@ notes <- c(
   paste('Source:',src),
   'Population: adults age >=20, examined in MEC, valid positive platelets and ALT, nonnegative AST, and usable survey design/weight; as retained by Step 14a.',
   'Not the Gopalkrishnan alcohol/hepatitis-restricted population.',
-  'Period columns: 1999-2008 (5 two-year cycles), 2009-2018 (5 two-year cycles), and Overall (10 cycles).',
+  'Period columns: 1999-2002, 2003-2006, 2007-2010, 2011-2014, 2015-2018 (the Step 11-13 analysis periods) and Overall (10 cycles).',
   'Weights: Step 09c weight / 5; equivalent to WTMEC4YR/5 in 1999-2002 and WTMEC2YR/10 in 2003-2018.',
   'Survey design: cycle-specific strata and PSU; Taylor linearization for estimation precision (not shown as SD).',
   'Table cells: n unweighted; means survey-weighted mean (weighted SD from sqrt(svyvar)); percentages survey-weighted %; medians survey-weighted median (IQR).',
   'High FIB-4 outcome is FIB-4 >2.67 at all ages (not the age-dependent Gopalkrishnan cutoff).',
   'Diagnosed diabetes: code 1=yes; codes 2=no and 3=borderline are counted as no; other codes missing.',
-  'Weighted population (millions): each five-cycle era uses Step 09c weight / 2.5; Overall (ten cycles) uses Step 09c weight / 5. The common design weights remain / 5 for all other estimates.',
+  'Weighted population (millions): each four-year period uses the Step 09c weight; Overall (ten cycles) uses Step 09c weight / 5. The common design weights remain / 5 for all other estimates.',
   'Continuous-score medians are from measured, uncorrected laboratory values.',
   'APRI uses AST upper limit of normal 40 U/L.',
   'NFS uses the existing diabetes_proxy from Step 14a, which may have a different borderline coding from the descriptive diagnosed-diabetes row.',
   'Race/ethnicity only shown if original RIDRETH1 is present; categories are historical RIDRETH1 codes.',
   'Variable availability is recorded separately; per-variable available-case estimates do not share identical denominators.',
-  'Table 1 and manuscript legend must use the two eras 1999-2008 and 2009-2018 (plus overall), not five four-year periods.',
-  'This is a descriptive table; differences between broad eras do not identify a discontinuity at the 2009 boundary.',
+  'The 2007-2010 period combines a pre-step (2007-08) and a post-step (2009-10) cycle.',
+  'This is a descriptive table; differences between periods do not identify a discontinuity at the 2009 boundary.',
   paste('R version:',R.version.string),
   paste('survey version:',as.character(packageVersion('survey')))
 )
