@@ -20,7 +20,7 @@ GOP    := results/16_gopalkrishnan/participants.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19
+         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -133,3 +133,8 @@ step18: $(SCORES)
 step19:
 	$(R) scripts/19_platelet_discontinuity_extras.R
 	$(R) scripts/19b_platelet_random_effects.R
+
+# FIB-4 sensitivity analyses (P2c single boundary, P5 age cap, P15 finer standardisation, P16 endpoints; Table S8A);
+# reads the Step 9 population, Step 8 scenarios and Step 13 results
+step20: $(POP)
+	$(R) scripts/20_fib4_sensitivity_analysis.R

@@ -1,0 +1,12 @@
+Step 20. Same laboratory-complete MEC adults and correction definitions as Step 13.
+Scenarios: none, boundary_86 (headline), adult_fraction_75, adult_fraction_100.
+P2c: 2007-08 to 2009-10 single-cycle crude and four-band-standardized comparisons, measured chemistry.
+Step13_bridged: Step 13 jointly estimated chemistry bridge, 2017 AST=1.018*AST+3.762; ALT=1.013*ALT+2.688.
+P5: FIB-4 age capped at 80; four-band standard; measured and bridged chemistry.
+P15 five-year: direct standardization to pooled fixed weighted age distribution; measured and bridged chemistry.
+P15 spline: FIB-4 original age; model spline of age capped at 80, knots 35,50,65, boundaries 20,80; no sex term; measured and bridged chemistry.
+P15 spline: weighted logistic regression with weights divided by their mean; fixed pooled capped-age reference.
+P16: original four-band standard; both 1999-2002 to 2011-2014 and 2011-2014 to 2015-2018; latter measured and bridged chemistry.
+Paired JKn within period; independent-period covariance addition; t CIs with summed survey design df.
+Platelet corrections are hypothetical measurement-bias sensitivities, not validated laboratory calibrations.
+Benchmark numbers are never imposed; numerical agreement requires running against local data.
