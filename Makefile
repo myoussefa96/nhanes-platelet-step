@@ -123,6 +123,8 @@ step17: $(HARM)
 	$(R) scripts/17b_gopalkrishnan_main_survey.R
 	$(R) scripts/16c_gopalkrishnan_platelet_impact.R 17_gopalkrishnan_main 2013-2020
 
-# Table 1: Step 13/14 adult population, reads Step 14a score inputs
+# Table 1 (all adults) and Tables S6A (lee) and S6B (gop); reads Step 14a and 16a outputs
 step18: $(SCORES)
 	$(R) scripts/18_study_population_table1.R
+	$(R) scripts/18_study_population_table1.R lee
+	$(R) scripts/18_study_population_table1.R gop

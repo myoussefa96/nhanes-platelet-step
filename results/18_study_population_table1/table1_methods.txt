@@ -1,14 +1,14 @@
 Step 18 - NHANES platelet-discontinuity study Table 1 (1999-2018).
 Source: /home/youssef/work/nhanes-platelet-artefact/results/14_four_scores/adult_score_inputs.csv
 Population: adults age >=20, examined in MEC, valid positive platelets and ALT, nonnegative AST, and usable survey design/weight; as retained by Step 14a.
-Not the Gopalkrishnan alcohol/hepatitis-restricted population.
-Period columns: 1999-2002, 2003-2006, 2007-2010, 2011-2014, 2015-2018 (the Step 11-13 analysis periods) and Overall (10 cycles).
-Weights: Step 09c weight / 5; equivalent to WTMEC4YR/5 in 1999-2002 and WTMEC2YR/10 in 2003-2018.
+Cohort: all adults (Table 1)
+Period columns: 1999-2002, 2003-2006, 2007-2010, 2011-2014, 2015-2018 and Overall (10 cycles).
+Weights: Step 09c weight / 5 for estimates; the weight itself for each period population total.
 Survey design: cycle-specific strata and PSU; Taylor linearization for estimation precision (not shown as SD).
 Table cells: n unweighted; means survey-weighted mean (weighted SD from sqrt(svyvar)); percentages survey-weighted %; medians survey-weighted median (IQR).
 High FIB-4 outcome is FIB-4 >2.67 at all ages (not the age-dependent Gopalkrishnan cutoff).
 Diagnosed diabetes: code 1=yes; codes 2=no and 3=borderline are counted as no; other codes missing.
-Weighted population (millions): each four-year period uses the Step 09c weight; Overall (ten cycles) uses Step 09c weight / 5. The common design weights remain / 5 for all other estimates.
+Weighted population (millions): each period uses its own weight; Overall uses weight / number of periods, as for all other estimates.
 Continuous-score medians are from measured, uncorrected laboratory values.
 APRI uses AST upper limit of normal 40 U/L.
 NFS uses the existing diabetes_proxy from Step 14a, which may have a different borderline coding from the descriptive diagnosed-diabetes row.

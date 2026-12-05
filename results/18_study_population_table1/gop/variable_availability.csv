@@ -1,0 +1,81 @@
+"period","characteristic","n_population","n_available","n_missing"
+"1999-2004","Age, years",12217,12217,0
+"1999-2004","Female, %",12217,12217,0
+"1999-2004","Race/ethnicity: Mexican American, %",12217,12217,0
+"1999-2004","Race/ethnicity: Other Hispanic, %",12217,12217,0
+"1999-2004","Race/ethnicity: Non-Hispanic White, %",12217,12217,0
+"1999-2004","Race/ethnicity: Non-Hispanic Black, %",12217,12217,0
+"1999-2004","Race/ethnicity: Other race/multiracial, %",12217,12217,0
+"1999-2004","BMI, kg/m2",12217,11954,263
+"1999-2004","Diagnosed diabetes, %",12217,12215,2
+"1999-2004","High FIB-4 (>2.67), %",12217,12217,0
+"1999-2004","FIB-4 above age-specific cut-off (>2.67; >3.25 if age >65), %",12217,12217,0
+"1999-2004","Increased drinking (>=30 g/d men, >=20 g/d women), %",12217,12217,0
+"1999-2004","Hepatitis B/C status unknown (retained), %",12217,12217,0
+"1999-2004","AST, U/L",12217,12217,0
+"1999-2004","ALT, U/L",12217,12217,0
+"1999-2004","Platelets, 10^9/L",12217,12217,0
+"1999-2004","FIB-4 (uncorrected)",12217,12217,0
+"1999-2004","APRI (uncorrected)",12217,12217,0
+"1999-2004","NFS (diabetes proxy; uncorrected)",12217,11952,265
+"1999-2004","Forns index (uncorrected)",12217,12202,15
+"2005-2012","Age, years",18053,18053,0
+"2005-2012","Female, %",18053,18053,0
+"2005-2012","Race/ethnicity: Mexican American, %",18053,18053,0
+"2005-2012","Race/ethnicity: Other Hispanic, %",18053,18053,0
+"2005-2012","Race/ethnicity: Non-Hispanic White, %",18053,18053,0
+"2005-2012","Race/ethnicity: Non-Hispanic Black, %",18053,18053,0
+"2005-2012","Race/ethnicity: Other race/multiracial, %",18053,18053,0
+"2005-2012","BMI, kg/m2",18053,17874,179
+"2005-2012","Diagnosed diabetes, %",18053,18039,14
+"2005-2012","High FIB-4 (>2.67), %",18053,18053,0
+"2005-2012","FIB-4 above age-specific cut-off (>2.67; >3.25 if age >65), %",18053,18053,0
+"2005-2012","Increased drinking (>=30 g/d men, >=20 g/d women), %",18053,18053,0
+"2005-2012","Hepatitis B/C status unknown (retained), %",18053,18053,0
+"2005-2012","AST, U/L",18053,18053,0
+"2005-2012","ALT, U/L",18053,18053,0
+"2005-2012","Platelets, 10^9/L",18053,18053,0
+"2005-2012","FIB-4 (uncorrected)",18053,18053,0
+"2005-2012","APRI (uncorrected)",18053,18053,0
+"2005-2012","NFS (diabetes proxy; uncorrected)",18053,17860,193
+"2005-2012","Forns index (uncorrected)",18053,18051,2
+"2013-2018","Age, years",13896,13896,0
+"2013-2018","Female, %",13896,13896,0
+"2013-2018","Race/ethnicity: Mexican American, %",13896,13896,0
+"2013-2018","Race/ethnicity: Other Hispanic, %",13896,13896,0
+"2013-2018","Race/ethnicity: Non-Hispanic White, %",13896,13896,0
+"2013-2018","Race/ethnicity: Non-Hispanic Black, %",13896,13896,0
+"2013-2018","Race/ethnicity: Other race/multiracial, %",13896,13896,0
+"2013-2018","BMI, kg/m2",13896,13758,138
+"2013-2018","Diagnosed diabetes, %",13896,13887,9
+"2013-2018","High FIB-4 (>2.67), %",13896,13896,0
+"2013-2018","FIB-4 above age-specific cut-off (>2.67; >3.25 if age >65), %",13896,13896,0
+"2013-2018","Increased drinking (>=30 g/d men, >=20 g/d women), %",13896,13896,0
+"2013-2018","Hepatitis B/C status unknown (retained), %",13896,13896,0
+"2013-2018","AST, U/L",13896,13896,0
+"2013-2018","ALT, U/L",13896,13896,0
+"2013-2018","Platelets, 10^9/L",13896,13896,0
+"2013-2018","FIB-4 (uncorrected)",13896,13896,0
+"2013-2018","APRI (uncorrected)",13896,13896,0
+"2013-2018","NFS (diabetes proxy; uncorrected)",13896,13748,148
+"2013-2018","Forns index (uncorrected)",13896,13890,6
+"Overall","Age, years",44166,44166,0
+"Overall","Female, %",44166,44166,0
+"Overall","Race/ethnicity: Mexican American, %",44166,44166,0
+"Overall","Race/ethnicity: Other Hispanic, %",44166,44166,0
+"Overall","Race/ethnicity: Non-Hispanic White, %",44166,44166,0
+"Overall","Race/ethnicity: Non-Hispanic Black, %",44166,44166,0
+"Overall","Race/ethnicity: Other race/multiracial, %",44166,44166,0
+"Overall","BMI, kg/m2",44166,43586,580
+"Overall","Diagnosed diabetes, %",44166,44141,25
+"Overall","High FIB-4 (>2.67), %",44166,44166,0
+"Overall","FIB-4 above age-specific cut-off (>2.67; >3.25 if age >65), %",44166,44166,0
+"Overall","Increased drinking (>=30 g/d men, >=20 g/d women), %",44166,44166,0
+"Overall","Hepatitis B/C status unknown (retained), %",44166,44166,0
+"Overall","AST, U/L",44166,44166,0
+"Overall","ALT, U/L",44166,44166,0
+"Overall","Platelets, 10^9/L",44166,44166,0
+"Overall","FIB-4 (uncorrected)",44166,44166,0
+"Overall","APRI (uncorrected)",44166,44166,0
+"Overall","NFS (diabetes proxy; uncorrected)",44166,43560,606
+"Overall","Forns index (uncorrected)",44166,44143,23

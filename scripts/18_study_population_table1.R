@@ -9,7 +9,13 @@ args <- grep('^--file=', commandArgs(FALSE), value=TRUE)
 if (!length(args)) stop('Run with Rscript scripts/18_study_population_table1.R')
 root <- dirname(dirname(normalizePath(sub('^--file=', '', args[1]))))
 src <- file.path(root, 'results/14_four_scores/adult_score_inputs.csv')
+# Optional cohort: all (Table 1, default), lee (Lee et al. cohort, Table S6A) or
+# gop (Gopalkrishnan et al. 1999-2018 cohort, Table S6B). Both are subsets of 'all'.
+cli <- commandArgs(trailingOnly=TRUE)
+cohort <- if (length(cli)) cli[1] else 'all'
+if (!cohort %in% c('all','lee','gop')) stop('Cohort must be all, lee or gop')
 out <- file.path(root, 'results/18_study_population_table1')
+if (cohort != 'all') out <- file.path(out, cohort)
 dir.create(out, recursive=TRUE, showWarnings=FALSE)
 if (!file.exists(src)) stop('Missing Step 14a input: ', src, '\nRun uv run scripts/14a_prepare_four_scores.py first.')
 d <- read.csv(src, stringsAsFactors=FALSE, check.names=FALSE)
@@ -28,14 +34,27 @@ d <- subset(d, RIDAGEYR >= 20 & is.finite(RIDAGEYR) &
               is.finite(weight) & weight > 0 &
               !is.na(stratum) & !is.na(psu))
 if (!nrow(d)) stop('Empty analytic population')
-# Columns: the five four-year analysis periods of Steps 11-13 (as Lee et al.).
-d$era <- factor(d$period,levels=c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018'))
+# Lee et al. cohort: Step 09c eligibility flag. Gopalkrishnan 1999-2018 cohort:
+# Step 16a exclude-positive-only flag, with Step 16a's three eras and era weights.
+if (cohort == 'lee') d <- d[d$eligible %in% 1, ]
+if (cohort == 'gop') {
+  g <- read.csv(file.path(root,'results/16_gopalkrishnan/participants.csv'),stringsAsFactors=FALSE)
+  g <- g[g$eligible_exclude_positive_only %in% 1,
+         c('SEQN','period','weight','high_fib4','alcohol_group','hepatitis_status')]
+  if (anyDuplicated(g$SEQN) || !all(g$SEQN %in% d$SEQN)) stop('Step 16 cohort is not within the Step 18 population')
+  d <- merge(d[, setdiff(names(d), c('period','weight'))], g, by='SEQN')
+}
+if (!nrow(d)) stop('Empty cohort: ', cohort)
+# Columns: the five four-year analysis periods of Steps 11-13 (as Lee et al.),
+# or the three Gopalkrishnan eras.
+period_levels <- if (cohort == 'gop') c('1999-2004','2005-2012','2013-2018') else c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018')
+d$era <- factor(d$period,levels=period_levels)
 if (anyNA(d$era)) stop('Unexpected period values')
 # Step 09c defines weight = WTMEC4YR (1999-2002) or WTMEC2YR/2
 # (2003 onward). Dividing by 5 pools the ten 2-year cycles into 20 years:
 # WTMEC4YR/5 for 1999-2002 and WTMEC2YR/10 for 2003-2018.
 # Constant scaling does not change means/quantiles but documents pooled weights.
-d$pooled_weight <- d$weight/5
+d$pooled_weight <- d$weight/length(period_levels)
 # Strata/PSU identifiers must be cycle-specific across the pooled survey.
 d$survey_stratum <- interaction(d$year,d$stratum,drop=TRUE)
 d$survey_psu <- interaction(d$survey_stratum,d$psu,drop=TRUE)
@@ -63,11 +82,25 @@ if ('RIDRETH1' %in% names(d)) {
 if ('diabetes' %in% names(d)) {
   d$diagnosed_diabetes <- ifelse(d$diabetes %in% c(1,2,3),as.numeric(d$diabetes==1),NA_real_)
 }
+# Cohort-specific rows (Tables S6A and S6B).
+if (cohort == 'lee') {
+  d$mets_yes <- ifelse(d$mets %in% c('yes','no'), as.numeric(d$mets=='yes'), NA_real_)
+  d$smoker <- as.numeric(d$smoking)
+  for (al in c('none','nonheavy','heavy')) d[[paste0('alc_',al)]] <- ifelse(d$alcohol %in% c('none','nonheavy','heavy'), as.numeric(d$alcohol==al), NA_real_)
+  for (al in c('none','nonheavy','heavy')) for (ms in c('no','yes'))
+    d[[paste0('grp_',al,'_',ms)]] <- ifelse(d$alcohol %in% c('none','nonheavy','heavy') & d$mets %in% c('yes','no'),
+                                         as.numeric(d$alcohol==al & d$mets==ms), NA_real_)
+}
+if (cohort == 'gop') {
+  d$high_agespec <- as.numeric(d$high_fib4)
+  d$increased <- ifelse(d$alcohol_group %in% c('increased','not_increased'), as.numeric(d$alcohol_group=='increased'), NA_real_)
+  d$hep_unknown <- as.numeric(d$hepatitis_status=='unknown')
+}
 options(survey.lonely.psu='adjust',survey.adjust.domain.lonely=TRUE)
 design <- svydesign(ids=~survey_psu,strata=~survey_stratum,weights=~pooled_weight,
                     data=d,nest=TRUE)
 # Estimate within each domain using the full survey design.
-periods <- c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018','Overall')
+periods <- c(period_levels,'Overall')
 get_design <- function(p) if (p=='Overall') design else subset(design,era==p)
 metrics <- list(
   list(label='Age, years',field='RIDAGEYR',kind='mean'),
@@ -90,6 +123,17 @@ if ('RIDRETH1' %in% names(d)) {
                                       field=paste0('race_',k),kind='percent'))
   metrics <- append(metrics,extra,after=2)
 }
+pct <- function(label,field) list(label=paste0(label,', %'),field=field,kind='percent')
+cohort_rows <- switch(cohort, all=list(),
+  lee=c(list(pct('Metabolic syndrome (NCEP ATP III)','mets_yes'), pct('Current smoker','smoker')),
+        lapply(c('none','nonheavy','heavy'), function(al) pct(paste0('Alcohol use: ',al),paste0('alc_',al))),
+        unlist(lapply(c('no','yes'), function(ms) lapply(c('none','nonheavy','heavy'), function(al)
+          pct(paste0('Alcohol / MetS group: ',al,' / ',if (ms=='yes') 'MetS' else 'no MetS'),paste0('grp_',al,'_',ms)))),recursive=FALSE)),
+  gop=list(pct('FIB-4 above age-specific cut-off (>2.67; >3.25 if age >65)','high_agespec'),
+           pct('Increased drinking (>=30 g/d men, >=20 g/d women)','increased'),
+           pct('Hepatitis B/C status unknown (retained)','hep_unknown')))
+if (length(cohort_rows)) metrics <- append(metrics, cohort_rows,
+  after=which(vapply(metrics, function(m) m$field, '')=='high_fib4_267'))
 result <- list(); availability <- list(); k <- 0L; a <- 0L
 for (p in periods) {
   des <- get_design(p)
@@ -98,10 +142,10 @@ for (p in periods) {
   result[[k]] <- data.frame(characteristic='Participants, n (unweighted)',
                              period=p,n_available=nrow(dd),estimate=nrow(dd),
                              se=NA_real_,q25=NA_real_,q75=NA_real_,display=format(nrow(dd),big.mark=','))
-  # pooled_weight = Step 09c weight / 5 is normalized over all 10 cycles.
-  # Each four-year period (two cycles) needs the Step 09c weight itself, so rescale its weight sum by 5.
+  # pooled_weight = weight / number of periods is normalised over all 10 cycles;
+  # a single period's population total needs the weight itself, so rescale its sum.
   # This affects population totals only, not the survey-weighted estimates.
-  pop_factor <- if (p == 'Overall') 1 else 5
+  pop_factor <- if (p == 'Overall') 1 else length(period_levels)
   pop_millions <- sum(weights(des),na.rm=TRUE) * pop_factor / 1e6
   k <- k+1L
   result[[k]] <- data.frame(characteristic='Weighted population (millions)',period=p,
@@ -183,14 +227,15 @@ notes <- c(
   'Step 18 - NHANES platelet-discontinuity study Table 1 (1999-2018).',
   paste('Source:',src),
   'Population: adults age >=20, examined in MEC, valid positive platelets and ALT, nonnegative AST, and usable survey design/weight; as retained by Step 14a.',
-  'Not the Gopalkrishnan alcohol/hepatitis-restricted population.',
-  'Period columns: 1999-2002, 2003-2006, 2007-2010, 2011-2014, 2015-2018 (the Step 11-13 analysis periods) and Overall (10 cycles).',
-  'Weights: Step 09c weight / 5; equivalent to WTMEC4YR/5 in 1999-2002 and WTMEC2YR/10 in 2003-2018.',
+  paste('Cohort:', switch(cohort, all='all adults (Table 1)', lee='Lee et al. reproduction cohort, Step 09c eligible == 1 (Table S6A)',
+        gop='Gopalkrishnan et al. 1999-2018 cohort, Step 16a eligible_exclude_positive_only == 1, with Step 16a eras and weights (Table S6B)')),
+  paste('Period columns:', paste(period_levels, collapse=', '), 'and Overall (10 cycles).'),
+  paste0('Weights: ', if (cohort == 'gop') 'Step 16a era weight' else 'Step 09c weight', ' / ', length(period_levels), ' for estimates; the weight itself for each period population total.'),
   'Survey design: cycle-specific strata and PSU; Taylor linearization for estimation precision (not shown as SD).',
   'Table cells: n unweighted; means survey-weighted mean (weighted SD from sqrt(svyvar)); percentages survey-weighted %; medians survey-weighted median (IQR).',
   'High FIB-4 outcome is FIB-4 >2.67 at all ages (not the age-dependent Gopalkrishnan cutoff).',
   'Diagnosed diabetes: code 1=yes; codes 2=no and 3=borderline are counted as no; other codes missing.',
-  'Weighted population (millions): each four-year period uses the Step 09c weight; Overall (ten cycles) uses Step 09c weight / 5. The common design weights remain / 5 for all other estimates.',
+  'Weighted population (millions): each period uses its own weight; Overall uses weight / number of periods, as for all other estimates.',
   'Continuous-score medians are from measured, uncorrected laboratory values.',
   'APRI uses AST upper limit of normal 40 U/L.',
   'NFS uses the existing diabetes_proxy from Step 14a, which may have a different borderline coding from the descriptive diagnosed-diabetes row.',

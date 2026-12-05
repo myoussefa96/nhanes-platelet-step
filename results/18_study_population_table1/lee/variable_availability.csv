@@ -1,0 +1,169 @@
+"period","characteristic","n_population","n_available","n_missing"
+"1999-2002","Age, years",7883,7883,0
+"1999-2002","Female, %",7883,7883,0
+"1999-2002","Race/ethnicity: Mexican American, %",7883,7883,0
+"1999-2002","Race/ethnicity: Other Hispanic, %",7883,7883,0
+"1999-2002","Race/ethnicity: Non-Hispanic White, %",7883,7883,0
+"1999-2002","Race/ethnicity: Non-Hispanic Black, %",7883,7883,0
+"1999-2002","Race/ethnicity: Other race/multiracial, %",7883,7883,0
+"1999-2002","BMI, kg/m2",7883,7725,158
+"1999-2002","Diagnosed diabetes, %",7883,7882,1
+"1999-2002","High FIB-4 (>2.67), %",7883,7883,0
+"1999-2002","Metabolic syndrome (NCEP ATP III), %",7883,7883,0
+"1999-2002","Current smoker, %",7883,7883,0
+"1999-2002","Alcohol use: none, %",7883,7883,0
+"1999-2002","Alcohol use: nonheavy, %",7883,7883,0
+"1999-2002","Alcohol use: heavy, %",7883,7883,0
+"1999-2002","Alcohol / MetS group: none / no MetS, %",7883,7883,0
+"1999-2002","Alcohol / MetS group: nonheavy / no MetS, %",7883,7883,0
+"1999-2002","Alcohol / MetS group: heavy / no MetS, %",7883,7883,0
+"1999-2002","Alcohol / MetS group: none / MetS, %",7883,7883,0
+"1999-2002","Alcohol / MetS group: nonheavy / MetS, %",7883,7883,0
+"1999-2002","Alcohol / MetS group: heavy / MetS, %",7883,7883,0
+"1999-2002","AST, U/L",7883,7883,0
+"1999-2002","ALT, U/L",7883,7883,0
+"1999-2002","Platelets, 10^9/L",7883,7883,0
+"1999-2002","FIB-4 (uncorrected)",7883,7883,0
+"1999-2002","APRI (uncorrected)",7883,7883,0
+"1999-2002","NFS (diabetes proxy; uncorrected)",7883,7724,159
+"1999-2002","Forns index (uncorrected)",7883,7873,10
+"2003-2006","Age, years",7774,7774,0
+"2003-2006","Female, %",7774,7774,0
+"2003-2006","Race/ethnicity: Mexican American, %",7774,7774,0
+"2003-2006","Race/ethnicity: Other Hispanic, %",7774,7774,0
+"2003-2006","Race/ethnicity: Non-Hispanic White, %",7774,7774,0
+"2003-2006","Race/ethnicity: Non-Hispanic Black, %",7774,7774,0
+"2003-2006","Race/ethnicity: Other race/multiracial, %",7774,7774,0
+"2003-2006","BMI, kg/m2",7774,7696,78
+"2003-2006","Diagnosed diabetes, %",7774,7771,3
+"2003-2006","High FIB-4 (>2.67), %",7774,7774,0
+"2003-2006","Metabolic syndrome (NCEP ATP III), %",7774,7774,0
+"2003-2006","Current smoker, %",7774,7774,0
+"2003-2006","Alcohol use: none, %",7774,7774,0
+"2003-2006","Alcohol use: nonheavy, %",7774,7774,0
+"2003-2006","Alcohol use: heavy, %",7774,7774,0
+"2003-2006","Alcohol / MetS group: none / no MetS, %",7774,7774,0
+"2003-2006","Alcohol / MetS group: nonheavy / no MetS, %",7774,7774,0
+"2003-2006","Alcohol / MetS group: heavy / no MetS, %",7774,7774,0
+"2003-2006","Alcohol / MetS group: none / MetS, %",7774,7774,0
+"2003-2006","Alcohol / MetS group: nonheavy / MetS, %",7774,7774,0
+"2003-2006","Alcohol / MetS group: heavy / MetS, %",7774,7774,0
+"2003-2006","AST, U/L",7774,7774,0
+"2003-2006","ALT, U/L",7774,7774,0
+"2003-2006","Platelets, 10^9/L",7774,7774,0
+"2003-2006","FIB-4 (uncorrected)",7774,7774,0
+"2003-2006","APRI (uncorrected)",7774,7774,0
+"2003-2006","NFS (diabetes proxy; uncorrected)",7774,7693,81
+"2003-2006","Forns index (uncorrected)",7774,7772,2
+"2007-2010","Age, years",9612,9612,0
+"2007-2010","Female, %",9612,9612,0
+"2007-2010","Race/ethnicity: Mexican American, %",9612,9612,0
+"2007-2010","Race/ethnicity: Other Hispanic, %",9612,9612,0
+"2007-2010","Race/ethnicity: Non-Hispanic White, %",9612,9612,0
+"2007-2010","Race/ethnicity: Non-Hispanic Black, %",9612,9612,0
+"2007-2010","Race/ethnicity: Other race/multiracial, %",9612,9612,0
+"2007-2010","BMI, kg/m2",9612,9547,65
+"2007-2010","Diagnosed diabetes, %",9612,9604,8
+"2007-2010","High FIB-4 (>2.67), %",9612,9612,0
+"2007-2010","Metabolic syndrome (NCEP ATP III), %",9612,9612,0
+"2007-2010","Current smoker, %",9612,9612,0
+"2007-2010","Alcohol use: none, %",9612,9612,0
+"2007-2010","Alcohol use: nonheavy, %",9612,9612,0
+"2007-2010","Alcohol use: heavy, %",9612,9612,0
+"2007-2010","Alcohol / MetS group: none / no MetS, %",9612,9612,0
+"2007-2010","Alcohol / MetS group: nonheavy / no MetS, %",9612,9612,0
+"2007-2010","Alcohol / MetS group: heavy / no MetS, %",9612,9612,0
+"2007-2010","Alcohol / MetS group: none / MetS, %",9612,9612,0
+"2007-2010","Alcohol / MetS group: nonheavy / MetS, %",9612,9612,0
+"2007-2010","Alcohol / MetS group: heavy / MetS, %",9612,9612,0
+"2007-2010","AST, U/L",9612,9612,0
+"2007-2010","ALT, U/L",9612,9612,0
+"2007-2010","Platelets, 10^9/L",9612,9612,0
+"2007-2010","FIB-4 (uncorrected)",9612,9612,0
+"2007-2010","APRI (uncorrected)",9612,9612,0
+"2007-2010","NFS (diabetes proxy; uncorrected)",9612,9539,73
+"2007-2010","Forns index (uncorrected)",9612,9611,1
+"2011-2014","Age, years",8810,8810,0
+"2011-2014","Female, %",8810,8810,0
+"2011-2014","Race/ethnicity: Mexican American, %",8810,8810,0
+"2011-2014","Race/ethnicity: Other Hispanic, %",8810,8810,0
+"2011-2014","Race/ethnicity: Non-Hispanic White, %",8810,8810,0
+"2011-2014","Race/ethnicity: Non-Hispanic Black, %",8810,8810,0
+"2011-2014","Race/ethnicity: Other race/multiracial, %",8810,8810,0
+"2011-2014","BMI, kg/m2",8810,8741,69
+"2011-2014","Diagnosed diabetes, %",8810,8806,4
+"2011-2014","High FIB-4 (>2.67), %",8810,8810,0
+"2011-2014","Metabolic syndrome (NCEP ATP III), %",8810,8810,0
+"2011-2014","Current smoker, %",8810,8810,0
+"2011-2014","Alcohol use: none, %",8810,8810,0
+"2011-2014","Alcohol use: nonheavy, %",8810,8810,0
+"2011-2014","Alcohol use: heavy, %",8810,8810,0
+"2011-2014","Alcohol / MetS group: none / no MetS, %",8810,8810,0
+"2011-2014","Alcohol / MetS group: nonheavy / no MetS, %",8810,8810,0
+"2011-2014","Alcohol / MetS group: heavy / no MetS, %",8810,8810,0
+"2011-2014","Alcohol / MetS group: none / MetS, %",8810,8810,0
+"2011-2014","Alcohol / MetS group: nonheavy / MetS, %",8810,8810,0
+"2011-2014","Alcohol / MetS group: heavy / MetS, %",8810,8810,0
+"2011-2014","AST, U/L",8810,8810,0
+"2011-2014","ALT, U/L",8810,8810,0
+"2011-2014","Platelets, 10^9/L",8810,8810,0
+"2011-2014","FIB-4 (uncorrected)",8810,8810,0
+"2011-2014","APRI (uncorrected)",8810,8810,0
+"2011-2014","NFS (diabetes proxy; uncorrected)",8810,8737,73
+"2011-2014","Forns index (uncorrected)",8810,8810,0
+"2015-2018","Age, years",8677,8677,0
+"2015-2018","Female, %",8677,8677,0
+"2015-2018","Race/ethnicity: Mexican American, %",8677,8677,0
+"2015-2018","Race/ethnicity: Other Hispanic, %",8677,8677,0
+"2015-2018","Race/ethnicity: Non-Hispanic White, %",8677,8677,0
+"2015-2018","Race/ethnicity: Non-Hispanic Black, %",8677,8677,0
+"2015-2018","Race/ethnicity: Other race/multiracial, %",8677,8677,0
+"2015-2018","BMI, kg/m2",8677,8622,55
+"2015-2018","Diagnosed diabetes, %",8677,8671,6
+"2015-2018","High FIB-4 (>2.67), %",8677,8677,0
+"2015-2018","Metabolic syndrome (NCEP ATP III), %",8677,8677,0
+"2015-2018","Current smoker, %",8677,8677,0
+"2015-2018","Alcohol use: none, %",8677,8677,0
+"2015-2018","Alcohol use: nonheavy, %",8677,8677,0
+"2015-2018","Alcohol use: heavy, %",8677,8677,0
+"2015-2018","Alcohol / MetS group: none / no MetS, %",8677,8677,0
+"2015-2018","Alcohol / MetS group: nonheavy / no MetS, %",8677,8677,0
+"2015-2018","Alcohol / MetS group: heavy / no MetS, %",8677,8677,0
+"2015-2018","Alcohol / MetS group: none / MetS, %",8677,8677,0
+"2015-2018","Alcohol / MetS group: nonheavy / MetS, %",8677,8677,0
+"2015-2018","Alcohol / MetS group: heavy / MetS, %",8677,8677,0
+"2015-2018","AST, U/L",8677,8677,0
+"2015-2018","ALT, U/L",8677,8677,0
+"2015-2018","Platelets, 10^9/L",8677,8677,0
+"2015-2018","FIB-4 (uncorrected)",8677,8677,0
+"2015-2018","APRI (uncorrected)",8677,8677,0
+"2015-2018","NFS (diabetes proxy; uncorrected)",8677,8616,61
+"2015-2018","Forns index (uncorrected)",8677,8671,6
+"Overall","Age, years",42756,42756,0
+"Overall","Female, %",42756,42756,0
+"Overall","Race/ethnicity: Mexican American, %",42756,42756,0
+"Overall","Race/ethnicity: Other Hispanic, %",42756,42756,0
+"Overall","Race/ethnicity: Non-Hispanic White, %",42756,42756,0
+"Overall","Race/ethnicity: Non-Hispanic Black, %",42756,42756,0
+"Overall","Race/ethnicity: Other race/multiracial, %",42756,42756,0
+"Overall","BMI, kg/m2",42756,42331,425
+"Overall","Diagnosed diabetes, %",42756,42734,22
+"Overall","High FIB-4 (>2.67), %",42756,42756,0
+"Overall","Metabolic syndrome (NCEP ATP III), %",42756,42756,0
+"Overall","Current smoker, %",42756,42756,0
+"Overall","Alcohol use: none, %",42756,42756,0
+"Overall","Alcohol use: nonheavy, %",42756,42756,0
+"Overall","Alcohol use: heavy, %",42756,42756,0
+"Overall","Alcohol / MetS group: none / no MetS, %",42756,42756,0
+"Overall","Alcohol / MetS group: nonheavy / no MetS, %",42756,42756,0
+"Overall","Alcohol / MetS group: heavy / no MetS, %",42756,42756,0
+"Overall","Alcohol / MetS group: none / MetS, %",42756,42756,0
+"Overall","Alcohol / MetS group: nonheavy / MetS, %",42756,42756,0
+"Overall","Alcohol / MetS group: heavy / MetS, %",42756,42756,0
+"Overall","AST, U/L",42756,42756,0
+"Overall","ALT, U/L",42756,42756,0
+"Overall","Platelets, 10^9/L",42756,42756,0
+"Overall","FIB-4 (uncorrected)",42756,42756,0
+"Overall","APRI (uncorrected)",42756,42756,0
+"Overall","NFS (diabetes proxy; uncorrected)",42756,42309,447
+"Overall","Forns index (uncorrected)",42756,42737,19
