@@ -243,7 +243,7 @@ def main():
     pd.DataFrame(rows).to_csv(OUT/'population_flow_counts.csv',index=False)
     # Paper Table S4 reference totals are annotations, NOT used to overwrite calculated counts.
     pd.DataFrame([{'population':'All adults','published_reference_n':48820},
-                  {'population':'Lee','published_reference_n':42765},
+                  {'population':'Lee','published_reference_n':43057},
                   {'population':'Gopalkrishnan sensitivity','published_reference_n':44109},
                   {'population':'Gopalkrishnan main','published_reference_n':46859}]).to_csv(OUT/'published_reference_totals_to_verify.csv',index=False)
     s4 = s4_period_counts(); s4.to_csv(OUT/'s4_period_counts_long.csv', index=False)

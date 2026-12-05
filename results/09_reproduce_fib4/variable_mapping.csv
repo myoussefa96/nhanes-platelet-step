@@ -18,6 +18,7 @@ year,field,file,variable,status
 1999,alc_category,,,missing
 1999,alc_ever2017,,,missing
 1999,bpmed,BPQ,BPQ050A,candidate
+1999,bp_rx_told,BPQ,BPQ040A,candidate
 1999,bp_history,BPQ,BPQ020,candidate
 1999,diabetes_history,DIQ,DIQ010,candidate
 1999,diabpill,DIQ,DIQ070,candidate
@@ -54,6 +55,7 @@ year,field,file,variable,status
 2001,alc_category,,,missing
 2001,alc_ever2017,,,missing
 2001,bpmed,BPQ_B,BPQ050A,candidate
+2001,bp_rx_told,BPQ_B,BPQ040A,candidate
 2001,bp_history,BPQ_B,BPQ020,candidate
 2001,diabetes_history,DIQ_B,DIQ010,candidate
 2001,diabpill,DIQ_B,DIQ070,candidate
@@ -90,6 +92,7 @@ year,field,file,variable,status
 2003,alc_category,,,missing
 2003,alc_ever2017,,,missing
 2003,bpmed,BPQ_C,BPQ050A,candidate
+2003,bp_rx_told,BPQ_C,BPQ040A,candidate
 2003,bp_history,BPQ_C,BPQ020,candidate
 2003,diabetes_history,DIQ_C,DIQ010,candidate
 2003,diabpill,DIQ_C,DIQ070,candidate
@@ -126,6 +129,7 @@ year,field,file,variable,status
 2005,alc_category,,,missing
 2005,alc_ever2017,,,missing
 2005,bpmed,BPQ_D,BPQ050A,candidate
+2005,bp_rx_told,BPQ_D,BPQ040A,candidate
 2005,bp_history,BPQ_D,BPQ020,candidate
 2005,diabetes_history,DIQ_D,DIQ010,candidate
 2005,diabpill,DIQ_D,DID070,candidate
@@ -162,6 +166,7 @@ year,field,file,variable,status
 2007,alc_category,,,missing
 2007,alc_ever2017,,,missing
 2007,bpmed,BPQ_E,BPQ050A,candidate
+2007,bp_rx_told,BPQ_E,BPQ040A,candidate
 2007,bp_history,BPQ_E,BPQ020,candidate
 2007,diabetes_history,DIQ_E,DIQ010,candidate
 2007,diabpill,DIQ_E,DID070,candidate
@@ -198,6 +203,7 @@ year,field,file,variable,status
 2009,alc_category,,,missing
 2009,alc_ever2017,,,missing
 2009,bpmed,BPQ_F,BPQ050A,candidate
+2009,bp_rx_told,BPQ_F,BPQ040A,candidate
 2009,bp_history,BPQ_F,BPQ020,candidate
 2009,diabetes_history,DIQ_F,DIQ010,candidate
 2009,diabpill,DIQ_F,DIQ070,candidate
@@ -234,6 +240,7 @@ year,field,file,variable,status
 2011,alc_category,,,missing
 2011,alc_ever2017,,,missing
 2011,bpmed,BPQ_G,BPQ050A,candidate
+2011,bp_rx_told,BPQ_G,BPQ040A,candidate
 2011,bp_history,BPQ_G,BPQ020,candidate
 2011,diabetes_history,DIQ_G,DIQ010,candidate
 2011,diabpill,DIQ_G,DIQ070,candidate
@@ -270,6 +277,7 @@ year,field,file,variable,status
 2013,alc_category,,,missing
 2013,alc_ever2017,,,missing
 2013,bpmed,BPQ_H,BPQ050A,candidate
+2013,bp_rx_told,BPQ_H,BPQ040A,candidate
 2013,bp_history,BPQ_H,BPQ020,candidate
 2013,diabetes_history,DIQ_H,DIQ010,candidate
 2013,diabpill,DIQ_H,DIQ070,candidate
@@ -306,6 +314,7 @@ year,field,file,variable,status
 2015,alc_category,,,missing
 2015,alc_ever2017,,,missing
 2015,bpmed,BPQ_I,BPQ050A,candidate
+2015,bp_rx_told,BPQ_I,BPQ040A,candidate
 2015,bp_history,BPQ_I,BPQ020,candidate
 2015,diabetes_history,DIQ_I,DIQ010,candidate
 2015,diabpill,DIQ_I,DIQ070,candidate
@@ -342,6 +351,7 @@ year,field,file,variable,status
 2017,alc_category,ALQ_J,ALQ121,candidate
 2017,alc_ever2017,ALQ_J,ALQ111,candidate
 2017,bpmed,BPQ_J,BPQ050A,candidate
+2017,bp_rx_told,BPQ_J,BPQ040A,candidate
 2017,bp_history,BPQ_J,BPQ020,candidate
 2017,diabetes_history,DIQ_J,DIQ010,candidate
 2017,diabpill,DIQ_J,DIQ070,candidate

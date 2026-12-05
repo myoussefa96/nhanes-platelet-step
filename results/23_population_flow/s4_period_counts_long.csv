@@ -64,21 +64,21 @@ lee,5,Alcohol group classifiable,2003-2006,8124
 lee,5,Alcohol group classifiable,2007-2010,9882
 lee,5,Alcohol group classifiable,2011-2014,9112
 lee,5,Alcohol group classifiable,2015-2018,9001
-lee,6,Metabolic syndrome status classifiable,1999-2002,7915
-lee,6,Metabolic syndrome status classifiable,2003-2006,7890
-lee,6,Metabolic syndrome status classifiable,2007-2010,9678
-lee,6,Metabolic syndrome status classifiable,2011-2014,8870
-lee,6,Metabolic syndrome status classifiable,2015-2018,8754
-lee,7,Smoking status known,1999-2002,7902
-lee,7,Smoking status known,2003-2006,7887
-lee,7,Smoking status known,2007-2010,9674
-lee,7,Smoking status known,2011-2014,8864
-lee,7,Smoking status known,2015-2018,8746
-lee,8,"AST, ALT, platelets valid = analytic sample",1999-2002,7883
-lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7783
-lee,8,"AST, ALT, platelets valid = analytic sample",2007-2010,9612
-lee,8,"AST, ALT, platelets valid = analytic sample",2011-2014,8810
-lee,8,"AST, ALT, platelets valid = analytic sample",2015-2018,8677
+lee,6,Metabolic syndrome status classifiable,1999-2002,7970
+lee,6,Metabolic syndrome status classifiable,2003-2006,7944
+lee,6,Metabolic syndrome status classifiable,2007-2010,9744
+lee,6,Metabolic syndrome status classifiable,2011-2014,8940
+lee,6,Metabolic syndrome status classifiable,2015-2018,8806
+lee,7,Smoking status known,1999-2002,7957
+lee,7,Smoking status known,2003-2006,7941
+lee,7,Smoking status known,2007-2010,9740
+lee,7,Smoking status known,2011-2014,8934
+lee,7,Smoking status known,2015-2018,8798
+lee,8,"AST, ALT, platelets valid = analytic sample",1999-2002,7937
+lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7836
+lee,8,"AST, ALT, platelets valid = analytic sample",2007-2010,9676
+lee,8,"AST, ALT, platelets valid = analytic sample",2011-2014,8880
+lee,8,"AST, ALT, platelets valid = analytic sample",2015-2018,8728
 gopalkrishnan,0,All NHANES participants (interviewed),1999-2004,31126
 gopalkrishnan,0,All NHANES participants (interviewed),2005-2012,40790
 gopalkrishnan,0,All NHANES participants (interviewed),2013-2018,29400

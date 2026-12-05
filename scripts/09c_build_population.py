@@ -15,6 +15,7 @@ def main():
     def flag(x,yes): return pd.Series(np.where(x.notna(),yes(x).astype(float),np.nan),index=d.index)
     def med(x,history):
         return x.map({1:1,2:0}).mask(x.isna() & history.eq(2),0)
+    # BPQ050A (taking BP medicine now) is skipped when BPQ040A = 2 (never told to take it): not on treatment.
     def either(*xs):
         z=pd.concat(xs,axis=1); return pd.Series(np.where(z.eq(1).any(axis=1),1,np.where(z.eq(0).all(axis=1),0,np.nan)),index=d.index)
     freq=d.alc_freq.where(d.alc_freq.between(0,365))*d.alc_unit.map({1:52,2:12,3:1}); qty=d.alc_qty.where(d.alc_qty.between(1,95)); grams=freq*qty*14/365
@@ -28,7 +29,7 @@ def main():
     # MEC candidate uses routine chemistry when fasting measurements are absent; not confirmed author method.
     trig=d.trig.combine_first(d.trig_serum) if a.scenario=='mec' else d.trig
     glucose=d.glucose.combine_first(d.glucose_serum) if a.scenario=='mec' else d.glucose
-    components=pd.DataFrame({'waist':flag(d.waist,lambda x:x>np.where(male,102,88)).where(sexok),'hdl':flag(d.hdl,lambda x:x<np.where(male,40,50)).where(sexok),'trig':flag(trig,lambda x:x>=150),'bp':either(flag(d.bpsy,lambda x:x>=130),flag(d.bpdi,lambda x:x>=85),med(d.bpmed,d.bp_history)),'glucose':either(flag(glucose,lambda x:x>=100),med(d.diabpill,d.diabetes_history),med(d.insulin,d.diabetes_history))})
+    components=pd.DataFrame({'waist':flag(d.waist,lambda x:x>np.where(male,102,88)).where(sexok),'hdl':flag(d.hdl,lambda x:x<np.where(male,40,50)).where(sexok),'trig':flag(trig,lambda x:x>=150),'bp':either(flag(d.bpsy,lambda x:x>=130),flag(d.bpdi,lambda x:x>=85),med(d.bpmed,d.bp_history).mask(d.bpmed.isna()&d.bp_rx_told.eq(2),0)),'glucose':either(flag(glucose,lambda x:x>=100),med(d.diabpill,d.diabetes_history),med(d.insulin,d.diabetes_history))})
     d['mets']=np.select([components.eq(1).sum(axis=1)>=3,components.eq(0).sum(axis=1)>=3],['yes','no'],default='unknown')
     # Candidate RNA-first rule; antibody fallback when RNA absent. Codes require cycle-specific review.
     hcv=np.select([d.hcv_rna.eq(1),d.hcv_rna.isin([2,3]),d.hcv_rna.isna()&d.hcv_antibody.eq(2),d.year.eq(2003)&d.hcv_antibody.eq(1)],['positive','negative','negative','positive'],default='unknown')

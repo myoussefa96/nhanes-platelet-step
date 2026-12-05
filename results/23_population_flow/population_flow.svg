@@ -50,16 +50,16 @@
 <text x="700" y="502" text-anchor="middle" font-size="11">Excluded since prior stage: 3,837</text>
 <rect x="495" y="600" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
 <text x="700" y="626" text-anchor="middle" font-size="13">Metabolic syndrome status classifiable</text>
-<text x="700" y="652" text-anchor="middle" font-size="19" font-weight="bold">n = 43,107</text>
-<text x="700" y="594" text-anchor="middle" font-size="11">Excluded since prior stage: 1,144</text>
+<text x="700" y="652" text-anchor="middle" font-size="19" font-weight="bold">n = 43,404</text>
+<text x="700" y="594" text-anchor="middle" font-size="11">Excluded since prior stage: 847</text>
 <rect x="495" y="692" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
 <text x="700" y="718" text-anchor="middle" font-size="13">Smoking status known</text>
-<text x="700" y="744" text-anchor="middle" font-size="19" font-weight="bold">n = 43,073</text>
+<text x="700" y="744" text-anchor="middle" font-size="19" font-weight="bold">n = 43,370</text>
 <text x="700" y="686" text-anchor="middle" font-size="11">Excluded since prior stage: 34</text>
 <rect x="495" y="784" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
 <text x="700" y="810" text-anchor="middle" font-size="13">AST, ALT, platelets valid = analytic sample</text>
-<text x="700" y="836" text-anchor="middle" font-size="19" font-weight="bold">n = 42,765</text>
-<text x="700" y="778" text-anchor="middle" font-size="11">Excluded since prior stage: 308</text>
+<text x="700" y="836" text-anchor="middle" font-size="19" font-weight="bold">n = 43,057</text>
+<text x="700" y="778" text-anchor="middle" font-size="11">Excluded since prior stage: 313</text>
 <text x="700" y="884" text-anchor="middle" font-size="11">Exclusion rules inferred where not reported by Lee et al.</text>
 <text x="1165" y="110" text-anchor="middle" font-size="21" font-weight="bold">Gopalkrishnan (1999–2018 sensitivity cohort)</text>
 <rect x="960" y="140" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>

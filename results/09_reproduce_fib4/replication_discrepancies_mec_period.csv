@@ -1,1 +1,2 @@
 metric,alcohol,mets,period,estimate_published,ci_lower_published,ci_upper_published,unit,tolerance,status,source,estimate_reproduced,ci_lower_reproduced,ci_upper_reproduced,estimate_difference,ci_lower_difference,ci_upper_difference,absolute_difference,estimate_status,ci_boundary_distance,count_difference_pct
+figure1,nonheavy,yes,2015-2018,27.5,25.9,29.2,percent,,text_reported,Methods and Findings,25.6411888612144,23.9478093878251,27.3345683346037,-1.858811138785601,-1.952190612174899,-1.8654316653963008,1.858811138785601,outside_ci,-0.1654316653963015,

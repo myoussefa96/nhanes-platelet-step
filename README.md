@@ -1,6 +1,6 @@
 # NHANES platelet artefact
 
-Analysis code for the paper *An unexplained 10% fall in NHANES platelet counts in 2009–2010 inflates trends in platelet-based fibrosis scores*.
+Analysis code for the paper *An unexplained 10% fall in NHANES platelet counts in 2009–2010 can inflate trends in platelet-based fibrosis scores*.
 
 Mean platelet counts in NHANES fall by about 10% between the 2007–2008 and 2009–2010 cycles. The fall is seen in adults and children and at every age, and it is not explained by the other blood counts. FIB-4 and other fibrosis scores divide by the platelet count, so the fall raises the share of people with high scores. This repository measures the fall, corrects for it under several assumptions, and shows how much of the published rise in high FIB-4 it explains. It also reproduces two published NHANES trend analyses (Lee et al.; Gopalkrishnan et al.) and applies the same correction to them.
 
@@ -21,7 +21,7 @@ All data are public NHANES files from the CDC, years 1999–2018, plus the 2017�
 make download
 ```
 
-This fetches the 1999–2018 files into `nhanes_data/raw/<year>/`. The pre-pandemic files (`P_DEMO`, `P_ALQ`, `P_BIOPRO`, `P_CBC`, `P_HEPBD`, `P_HEPC`) are used only by Step 17. Download them from the CDC's 2017–March 2020 page into `nhanes_data/raw/2017P/`.
+This fetches the 1999–2018 files into `nhanes_data/raw/<year>/`. The pre-pandemic files (`P_DEMO`, `P_ALQ`, `P_BIOPRO`, `P_CBC`, `P_HEPBD`, `P_HEPC`) are used only by Steps 17 and 25. Download them from the CDC's 2017–March 2020 page into `nhanes_data/raw/2017P/`.
 
 The raw data and the participant-level files that the scripts make are not tracked by git. Everything under `results/` that is tracked is aggregated output.
 
@@ -70,6 +70,7 @@ The Makefile does not pass this flag for you.
 | 22 | Lee et al. fasting subsample | Table S8C |
 | 23 | Participant flow for every cohort, by period | Table S4 |
 | 24 | Gopalkrishnan et al., age > 45, with logit CIs | Table S6C |
+| 25 | Adult platelets in the 2017–March 2020 files against 2015–2016 | |
 
 Each step writes to `results/<step>_<name>/`. Most folders contain a methods or notes file that describes the design choices.
 
