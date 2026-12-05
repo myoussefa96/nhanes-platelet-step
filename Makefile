@@ -20,7 +20,7 @@ GOP    := results/16_gopalkrishnan/participants.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20
+         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -138,3 +138,7 @@ step19:
 # reads the Step 9 population, Step 8 scenarios and Step 13 results
 step20: $(POP)
 	$(R) scripts/20_fib4_sensitivity_analysis.R
+
+# P8: logit CIs for the Lee et al. Figure 2 / Figure S1 margins; reads Step 11c (needs se_pp)
+step21:
+	$(R) scripts/21_p8_logit_figure2_CIs.R

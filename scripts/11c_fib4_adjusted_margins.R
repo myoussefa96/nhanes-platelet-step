@@ -83,7 +83,7 @@ for(i in seq_len(nrow(keys))) for(preg in c('retained','excluded')) {
       v <- val[[paste(a,m,sep='__')]]; se <- sqrt(v$var)
       add(metric='figure2',platelet_scenario=ps,chemistry=chem,age_rule=ar,pregnancy=preg,
           alcohol=a,mets=m,period=p,estimate_pp=100*v$est,
-          ci_lower_pp=100*max(0,v$est-tq(pdf[[p]])*se),ci_upper_pp=100*min(1,v$est+tq(pdf[[p]])*se),n=v$n,df=pdf[[p]])
+          ci_lower_pp=100*max(0,v$est-tq(pdf[[p]])*se),ci_upper_pp=100*min(1,v$est+tq(pdf[[p]])*se),n=v$n,se_pp=100*se,df=pdf[[p]])
     }
   }
   if (all(c(periods[1],periods[5]) %in% names(margins))) for(a in alcohols) for(m in mets) {
@@ -91,7 +91,7 @@ for(i in seq_len(nrow(keys))) for(preg in c('retained','excluded')) {
     change <- last$est-first$est; se <- sqrt(last$var+first$var)
     add(metric='figure2_change',platelet_scenario=ps,chemistry=chem,age_rule=ar,pregnancy=preg,
         alcohol=a,mets=m,period='2015-2018 minus 1999-2002',estimate_pp=100*change,
-        ci_lower_pp=100*(change-tq(pdf[[1]]+pdf[[5]])*se),ci_upper_pp=100*(change+tq(pdf[[1]]+pdf[[5]])*se),n=NA_integer_,df=pdf[[1]]+pdf[[5]])
+        ci_lower_pp=100*(change-tq(pdf[[1]]+pdf[[5]])*se),ci_upper_pp=100*(change+tq(pdf[[1]]+pdf[[5]])*se),n=NA_integer_,se_pp=100*se,df=pdf[[1]]+pdf[[5]])
   }
 }
 res <- if(length(rows)) do.call(rbind,rows) else data.frame()
