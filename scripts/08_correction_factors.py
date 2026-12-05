@@ -60,6 +60,7 @@ def main():
         if not np.isfinite(r) or r<=0: return
         scenarios.append(dict(scenario=name,assumed_artificial_decline_pct=100*(1-r),platelet_multiplier=1/r,fib4_multiplier=r,first_post_year=2009,source=source))
     scenario('none',1,'No bias assumed')
+    scenario('boundary_86',1/1.10627,'Fixed boundary-based sensitivity: platelet multiplier 1.10627 from 2009; hypothetical, not validated calibration')
     for p in [.25,.5,.75,1]: scenario(f'adult_fraction_{int(p*100)}',1-p*(1-adult.observed_ratio),primary_label if p==1 else 'Fraction of adult estimated proportional decline attributed to bias')
     for p in [.05,.08,.15]: scenario(f'fixed_{int(p*100)}pct',1-p,'Illustrative sensitivity values')
     scenario('child_full',child.observed_ratio,'Pediatric age-sex contrast')
@@ -136,4 +137,3 @@ def main():
         +sc.to_string(index=False)+'\n\n'+manifest.to_string(index=False)+'\n\n'+ages[['age_band','platelet_multiplier','multiplier_ci_lower','multiplier_ci_upper']].to_string(index=False)+'\n',encoding='utf-8')
     print(sc.to_string(index=False)); print('Results:',OUT)
 if __name__=='__main__': main()
-

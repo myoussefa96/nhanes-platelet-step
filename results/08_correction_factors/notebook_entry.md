@@ -8,18 +8,19 @@ Cycle-specific scenario uses the pediatric mean in each cycle relative to the eq
 
 Supplementary constant-scaling plots illustrate arithmetic consequences, not independent validation. No raw measurements modified. Residual discontinuity output discontinued. Existing outputs from older runs may remain on disk.
 
-              scenario  assumed_artificial_decline_pct  platelet_multiplier  fib4_multiplier  first_post_year                                                                     source
-                  none                        0.000000             1.000000         1.000000             2009                                                            No bias assumed
-     adult_fraction_25                        2.794113             1.028744         0.972059             2009        Fraction of adult estimated proportional decline attributed to bias
-     adult_fraction_50                        5.588227             1.059190         0.944118             2009        Fraction of adult estimated proportional decline attributed to bias
-     adult_fraction_75                        8.382340             1.091493         0.916177             2009        Fraction of adult estimated proportional decline attributed to bias
-    adult_fraction_100                       11.176454             1.125828         0.888235             2009 Estimated correction, assuming the 2009–10 step is entirely non-biological
-            fixed_5pct                        5.000000             1.052632         0.950000             2009                                            Illustrative sensitivity values
-            fixed_8pct                        8.000000             1.086957         0.920000             2009                                            Illustrative sensitivity values
-           fixed_15pct                       15.000000             1.176471         0.850000             2009                                            Illustrative sensitivity values
-            child_full                       10.729229             1.120187         0.892708             2009                                                 Pediatric age-sex contrast
-adult_ci_lower_decline                       10.400836             1.116082         0.895992             2009    Adult regression upper ratio confidence limit; conditional on full bias
-adult_ci_upper_decline                       11.945357             1.135658         0.880546             2009    Adult regression lower ratio confidence limit; conditional on full bias
+              scenario  assumed_artificial_decline_pct  platelet_multiplier  fib4_multiplier  first_post_year                                                                                                           source
+                  none                        0.000000             1.000000         1.000000             2009                                                                                                  No bias assumed
+           boundary_86                        9.606154             1.106270         0.903938             2009 Fixed boundary-based sensitivity: platelet multiplier 1.10627 from 2009; hypothetical, not validated calibration
+     adult_fraction_25                        2.794113             1.028744         0.972059             2009                                              Fraction of adult estimated proportional decline attributed to bias
+     adult_fraction_50                        5.588227             1.059190         0.944118             2009                                              Fraction of adult estimated proportional decline attributed to bias
+     adult_fraction_75                        8.382340             1.091493         0.916177             2009                                              Fraction of adult estimated proportional decline attributed to bias
+    adult_fraction_100                       11.176454             1.125828         0.888235             2009                                       Estimated correction, assuming the 2009–10 step is entirely non-biological
+            fixed_5pct                        5.000000             1.052632         0.950000             2009                                                                                  Illustrative sensitivity values
+            fixed_8pct                        8.000000             1.086957         0.920000             2009                                                                                  Illustrative sensitivity values
+           fixed_15pct                       15.000000             1.176471         0.850000             2009                                                                                  Illustrative sensitivity values
+            child_full                       10.729229             1.120187         0.892708             2009                                                                                       Pediatric age-sex contrast
+adult_ci_lower_decline                       10.400836             1.116082         0.895992             2009                                          Adult regression upper ratio confidence limit; conditional on full bias
+adult_ci_upper_decline                       11.945357             1.135658         0.880546             2009                                          Adult regression lower ratio confidence limit; conditional on full bias
 
             scenario                     lookup                                                                                                                                                    rule
   adult_age_specific   age_specific_factors.csv                                                                                                    Adult age band; inclusive bounds; pre-2009 unchanged

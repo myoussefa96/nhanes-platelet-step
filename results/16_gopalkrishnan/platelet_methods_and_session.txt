@@ -1,22 +1,24 @@
 Step 16c: 1999-2018 Gopalkrishnan sensitivity cohort.
-Step 8 hypothetical adult_fraction_100 platelet multiplier, applied only from 2009.
-Platelet multiplier: 1.12582759905
+Step 8 hypothetical boundary_86 platelet multiplier, applied only from 2009.
+Platelet multiplier: 1.10627
 Raw and corrected outcomes use the same cohort and survey replicate weights.
 Age >45 is strictly greater than 45; this is a diagnostic subgroup, not the published 35-65 sensitivity cohort.
+std_all_adults: direct standardization within each drinking group and era, using fixed Step 13 age-standard weights (20-39, 40-59, 60-79, 80+).
+Step 13 reference weights: 20-39=0.3718391718; 40-59=0.3785248158; 60-79=0.2069019580; 80+=0.0427340544
 Three eras are shown; endpoint contrast 1999-2004 to 2013-2018 is primary.
 Middle era 2005-2012 includes pre- and post-2009 observations.
 JKn covariance calculated jointly within each era; disjoint era covariances added.
-95% normal CIs for differences; delta method for share removed.
+95% two-sided t CIs using survey design degrees of freedom (per era: degf(JKn); endpoint: sum of independent first/last era design df); delta method for share removed.
 Share removed suppressed if uncorrected 95% CI includes zero.
-survey.lonely.psu=fail; errors stop execution, never silently change estimator.
+survey.lonely.psu=adjust; survey.adjust.domain.lonely=TRUE. JKn replicate design uses adjustment for lonely design strata; domain adjustment is not generally applied to replicate designs.
 This correction is hypothetical and is not a validated CDC calibration.
-R version 4.3.3 (2024-02-29)
-Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 24.04.5 LTS
+R version 4.5.2 (2025-10-31)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
 
 Matrix products: default
-BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -34,7 +36,8 @@ attached base packages:
 [8] base     
 
 other attached packages:
-[1] survey_4.2-1   survival_3.5-8 Matrix_1.6-5  
+[1] survey_4.4-8   survival_3.8-6 Matrix_1.7-4  
 
 loaded via a namespace (and not attached):
-[1] compiler_4.3.3 DBI_1.2.2      splines_4.3.3  lattice_0.22-5 mitools_2.4   
+[1] compiler_4.5.2 tools_4.5.2    DBI_1.2.3      Rcpp_1.1.1     splines_4.5.2 
+[6] lattice_0.22-9 mitools_2.4   

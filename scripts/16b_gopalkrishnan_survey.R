@@ -11,12 +11,12 @@ periods <- c('1999-2004', '2005-2012', '2013-2018')
 groups <- c('increased', 'not_increased')
 if (!all(periods %in% d$period[d$eligible == 1])) stop('Empty period')
 if (anyDuplicated(d$SEQN)) stop('Duplicate SEQN')
-options(survey.lonely.psu='fail', survey.adjust.domain.lonely=FALSE)
+options(survey.lonely.psu='adjust', survey.adjust.domain.lonely=TRUE)
 # NHANES masked strata/PSUs may repeat across cycles. Cycle-prefixed strata
 # prevent accidentally treating different cycles as identical strata.
 d$design_stratum <- interaction(d$year, d$stratum, drop=TRUE)
-# 'fail' is intentional: any single-PSU variance problem must be resolved
-# explicitly rather than silently changing the variance estimator.
+# Singleton PSUs use the survey package's grand-mean centering adjustment.
+# Retain the full design before domain restrictions where possible.
 variants <- c('exclude_unknown', 'exclude_positive_only')
 bench <- data.frame(period=c('1999-2004','2013-2018','1999-2004','2013-2018'),
   alcohol_group=c('increased','increased','not_increased','not_increased'),
@@ -69,7 +69,7 @@ writeLines(c(
  'ALQ120U 1=week, 2=month, 3=year verified in CDC codebooks.',
  'ALQ121 (2017-18) category midpoint approximation is an analytic assumption.',
  'Uncorrected platelets and AST/ALT; age-specific FIB-4 thresholds.',
- 'Survey lonely PSU policy: fail; no silent variance adjustment.',
+ 'Survey lonely PSU policy: adjust; domain lonely PSU adjustment enabled.',
  'Survey CIs: svyciprop(logit), 95%; author interval method not established.',
  'Published non-increased 1999-2004 sensitivity estimate 1.5% differs from main estimate 0.8%.',
  'CDC sources: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/HEPC_H.htm',

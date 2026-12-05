@@ -1,5 +1,6 @@
 scenario,assumed_artificial_decline_pct,platelet_multiplier,fib4_multiplier,first_post_year,source
 none,0.0,1.0,1.0,2009,No bias assumed
+boundary_86,9.606154013034796,1.10627,0.903938459869652,2009,"Fixed boundary-based sensitivity: platelet multiplier 1.10627 from 2009; hypothetical, not validated calibration"
 adult_fraction_25,2.7941133962338327,1.028744281790498,0.9720588660376617,2009,Fraction of adult estimated proportional decline attributed to bias
 adult_fraction_50,5.588226792467665,1.0591899357740464,0.9441177320753233,2009,Fraction of adult estimated proportional decline attributed to bias
 adult_fraction_75,8.382340188701498,1.0914926249586192,0.916176598112985,2009,Fraction of adult estimated proportional decline attributed to bias
