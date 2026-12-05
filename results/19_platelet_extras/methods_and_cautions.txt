@@ -1,0 +1,13 @@
+Step 19: platelet-discontinuity corroboration; NHANES 1999-2018.
+Population: MEC-examined participants age >=6, adults >=20 and children 6-19 analyzed separately for P4, P11 and P14.
+Weighting: P4 uses 1999-2002 WTMEC4YR*2/10 and 2003-2018 WTMEC2YR/10; P7/P11/P14 use cycle-specific WTMEC2YR.
+Design: cycle-specific strata and PSU identifiers, Taylor-linearized survey variance, t confidence limits using subset-design degrees of freedom.
+P4: weighted arithmetic means by era and their percent difference; log-regression contrasts are GEOMETRIC ratios and are labeled separately.
+P7: 2007-to-2009 step for age bands 6-19, 20-39, 40-59, 60-79, 80+; no age slope for capped 80+; adult-only Wald test with band-specific age and sex effects and explicit subset design degrees of freedom.
+P11: all nine adjacent-cycle boundaries for platelet + nine other CBC variables, separately in adults (Table S3A) and children (Table S3B); age/sex-adjusted geometric percent changes, 95% CIs, raw and BH-adjusted p-values (within group and boundary).
+P14: adjacent-cycle age/sex-adjusted and unadjusted geometric percent changes; rank within group and model. Predictive interval and two-sided t-test from eight non-2009 adjusted PERCENT steps: mean +/- t(7)*SD*sqrt(1+1/8).
+IMPORTANT: 2009 step is an observed association, not proof of an instrument artifact or exclusive platelet change.
+IMPORTANT: CBC analyzer changes and CDC analytic notes require discussion; raw variables must be reviewed for cross-cycle equivalence.
+IMPORTANT: pooled era comparisons reflect secular trends as well as a possible boundary discontinuity.
+P4 adult and child samples differ from Step 18 chemistry-complete sample; do not directly compare their denominators.
+Outputs are computed only when this script runs locally against the original NHANES XPT files.

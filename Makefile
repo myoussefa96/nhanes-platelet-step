@@ -20,7 +20,7 @@ GOP    := results/16_gopalkrishnan/participants.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17 step18
+         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -128,3 +128,7 @@ step18: $(SCORES)
 	$(R) scripts/18_study_population_table1.R
 	$(R) scripts/18_study_population_table1.R lee
 	$(R) scripts/18_study_population_table1.R gop
+
+# Platelet-step corroboration (P4, P7, P11 = Tables S3A/S3B, P14 prediction interval); raw DEMO and CBC files
+step19:
+	$(R) scripts/19_platelet_discontinuity_extras.R

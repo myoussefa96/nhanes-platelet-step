@@ -1,0 +1,4 @@
+Wald test for later:age_band
+ in svyglm(formula = log(LBXPLTSI) ~ later * age_band + age_band:age_within + 
+    age_band:female, design = boundary)
+F =  0.5021298  on  3  and  32  df: p= 0.68351 
