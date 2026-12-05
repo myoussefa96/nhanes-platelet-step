@@ -1,0 +1,7 @@
+"alcohol","mets","raw_change_pp","raw_ci_lower_pp","raw_ci_upper_pp","corrected_change_pp","share_removed_pct","share_removed_ci_lower_pct","share_removed_ci_upper_pct","share_removed_display","df","ci_method"
+"none","no",3.62099867771551,0.771639066810963,6.47035828862005,1.71133593427194,52.7385650593049,12.5882498409848,92.8888802776251,"53% (13 to 93)",59,"paired JKn covariance; t/delta 95%"
+"nonheavy","no",-0.33042446219771,-1.13334057966087,0.47249165526545,-0.744290330502286,,,,"—",59,"paired JKn covariance; t/delta 95%"
+"heavy","no",-0.477521079267816,-7.21899028613817,6.26394812760254,-1.45330962979222,,,,"—",59,"paired JKn covariance; t/delta 95%"
+"none","yes",1.37413619230478,-0.197112872227437,2.94538525683699,0.863356306237551,,,,"—",59,"paired JKn covariance; t/delta 95%"
+"nonheavy","yes",1.17787874570981,0.00810174566150068,2.34765574575812,0.371216917652077,68.4842842266948,7.93536953450521,129.033198918884,"68% (8 to 129)",59,"paired JKn covariance; t/delta 95%"
+"heavy","yes",6.53256978261633,-4.57283841096327,17.6379779761959,4.17878169338995,,,,"—",59,"paired JKn covariance; t/delta 95%"

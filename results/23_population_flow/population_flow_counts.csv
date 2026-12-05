@@ -1,0 +1,27 @@
+population,stage_order,stage,n_remaining,count_source
+All adults (1999–2018),0,All NHANES participants 1999–2018,101316,calculated
+All adults (1999–2018),1,MEC-examined (RIDSTATR = 2),96766,calculated
+All adults (1999–2018),2,Age ≥ 20 years,52398,calculated
+All adults (1999–2018),3,AST available,48909,calculated
+All adults (1999–2018),4,ALT available (> 0),48909,calculated
+All adults (1999–2018),5,Platelet count available (> 0) = analytic sample,48820,calculated
+Lee et al. cohort (1999–2018),0,All NHANES participants 1999–2018,101316,calculated
+Lee et al. cohort (1999–2018),1,"MEC-examined, valid survey weight and design",96766,calculated
+Lee et al. cohort (1999–2018),2,"Age ≥ 20 years, sex recorded",52398,calculated
+Lee et al. cohort (1999–2018),3,"HBsAg negative, no current HCV infection",48076,calculated
+Lee et al. cohort (1999–2018),4,Alcohol group classifiable,44242,calculated
+Lee et al. cohort (1999–2018),5,Metabolic syndrome status classifiable,43098,calculated
+Lee et al. cohort (1999–2018),6,Smoking status known,43064,calculated
+Lee et al. cohort (1999–2018),7,"AST, ALT, platelets valid = analytic sample",42756,calculated
+Gopalkrishnan (1999–2018 sensitivity cohort),0,All NHANES participants 1999–2018,101316,calculated
+Gopalkrishnan (1999–2018 sensitivity cohort),1,"MEC-examined, valid survey weight and design",96766,calculated
+Gopalkrishnan (1999–2018 sensitivity cohort),2,"Age ≥ 20 years, sex recorded",52398,calculated
+Gopalkrishnan (1999–2018 sensitivity cohort),3,Not hepatitis-positive,51585,calculated
+Gopalkrishnan (1999–2018 sensitivity cohort),4,Alcohol group classifiable,46799,calculated
+Gopalkrishnan (1999–2018 sensitivity cohort),5,"AST, ALT, platelets valid = analytic sample",44166,calculated
+Gopalkrishnan main (1999–March 2020),0,All NHANES participants 1999–March 2020,107622,calculated
+Gopalkrishnan main (1999–March 2020),1,"MEC-examined, valid survey weight and design",102362,calculated
+Gopalkrishnan main (1999–March 2020),2,"Age ≥ 20 years, sex recorded",55677,calculated
+Gopalkrishnan main (1999–March 2020),3,Not hepatitis-positive,54812,calculated
+Gopalkrishnan main (1999–March 2020),4,Alcohol group classifiable,49841,calculated
+Gopalkrishnan main (1999–March 2020),5,"AST, ALT, platelets valid = analytic sample",46916,calculated

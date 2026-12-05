@@ -17,10 +17,12 @@ POP    := $(R09)/participants_analysis_population.csv
 SCEN   := results/11_fib4_sensitivity/participants_scenarios_mec.csv
 SCORES := results/14_four_scores/adult_score_inputs.csv
 GOP    := results/16_gopalkrishnan/participants.csv
+FAST   := $(R09)/participants_analysis_population_fasting.csv
+GOP17  := results/17_gopalkrishnan_main/main_harmonised.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21
+         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -50,6 +52,13 @@ $(SCORES): $(POP)
 
 $(GOP): $(HARM)
 	$(PY) scripts/16a_gopalkrishnan_prepare.py
+
+# Lee et al. fasting-subsample cohort (P9); 09c also needs --approve-candidate-rules
+$(FAST): $(HARM)
+	$(PY) scripts/09c_build_population.py --scenario fasting
+
+$(GOP17): $(HARM)
+	$(PY) scripts/17a_gopalkrishnan_main_prepare.py
 
 # --- steps
 
@@ -142,3 +151,11 @@ step20: $(POP)
 # P8: logit CIs for the Lee et al. Figure 2 / Figure S1 margins; reads Step 11c (needs se_pp)
 step21:
 	$(R) scripts/21_p8_logit_figure2_CIs.R
+
+# P9: Lee et al. fasting subsample (fasting MetS and weights), paired JKn changes and share removed
+step22: $(FAST)
+	$(R) scripts/22_p9_fasting_paired_jkn.R
+
+# Population flow for all four cohorts (Table S4); reads raw DEMO, Steps 9, 16a and 17a
+step23: $(HARM) $(GOP17)
+	$(PY) scripts/23_population_flow.py

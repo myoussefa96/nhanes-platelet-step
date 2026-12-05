@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="901" viewBox="0 0 1880 901">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#17324b">
+<text x="940" y="42" text-anchor="middle" font-size="25" font-weight="bold">NHANES analytic population flow</text>
+<text x="940" y="70" text-anchor="middle" font-size="13">Unweighted counts; four distinct analysis populations</text>
+<text x="235" y="110" text-anchor="middle" font-size="21" font-weight="bold">All adults (1999–2018)</text>
+<rect x="30" y="140" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="235" y="166" text-anchor="middle" font-size="13">All NHANES participants 1999–2018</text>
+<text x="235" y="192" text-anchor="middle" font-size="19" font-weight="bold">n = 101,316</text>
+<rect x="30" y="232" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="235" y="258" text-anchor="middle" font-size="13">MEC-examined (RIDSTATR = 2)</text>
+<text x="235" y="284" text-anchor="middle" font-size="19" font-weight="bold">n = 96,766</text>
+<text x="235" y="226" text-anchor="middle" font-size="11">Excluded since prior stage: 4,550</text>
+<rect x="30" y="324" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="235" y="350" text-anchor="middle" font-size="13">Age ≥ 20 years</text>
+<text x="235" y="376" text-anchor="middle" font-size="19" font-weight="bold">n = 52,398</text>
+<text x="235" y="318" text-anchor="middle" font-size="11">Excluded since prior stage: 44,368</text>
+<rect x="30" y="416" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="235" y="442" text-anchor="middle" font-size="13">AST available</text>
+<text x="235" y="468" text-anchor="middle" font-size="19" font-weight="bold">n = 48,909</text>
+<text x="235" y="410" text-anchor="middle" font-size="11">Excluded since prior stage: 3,489</text>
+<rect x="30" y="508" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="235" y="534" text-anchor="middle" font-size="13">ALT available (&gt; 0)</text>
+<text x="235" y="560" text-anchor="middle" font-size="19" font-weight="bold">n = 48,909</text>
+<text x="235" y="502" text-anchor="middle" font-size="11">Excluded since prior stage: 0</text>
+<rect x="30" y="600" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="235" y="626" text-anchor="middle" font-size="13">Platelet count available (&gt; 0) = analytic sample</text>
+<text x="235" y="652" text-anchor="middle" font-size="19" font-weight="bold">n = 48,820</text>
+<text x="235" y="594" text-anchor="middle" font-size="11">Excluded since prior stage: 89</text>
+<text x="235" y="700" text-anchor="middle" font-size="11">Primary analysis population</text>
+<text x="700" y="110" text-anchor="middle" font-size="21" font-weight="bold">Lee et al. cohort (1999–2018)</text>
+<rect x="495" y="140" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="166" text-anchor="middle" font-size="13">All NHANES participants 1999–2018</text>
+<text x="700" y="192" text-anchor="middle" font-size="19" font-weight="bold">n = 101,316</text>
+<rect x="495" y="232" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="258" text-anchor="middle" font-size="13">MEC-examined, valid survey weight and design</text>
+<text x="700" y="284" text-anchor="middle" font-size="19" font-weight="bold">n = 96,766</text>
+<text x="700" y="226" text-anchor="middle" font-size="11">Excluded since prior stage: 4,550</text>
+<rect x="495" y="324" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="350" text-anchor="middle" font-size="13">Age ≥ 20 years, sex recorded</text>
+<text x="700" y="376" text-anchor="middle" font-size="19" font-weight="bold">n = 52,398</text>
+<text x="700" y="318" text-anchor="middle" font-size="11">Excluded since prior stage: 44,368</text>
+<rect x="495" y="416" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="442" text-anchor="middle" font-size="13">HBsAg negative, no current HCV infection</text>
+<text x="700" y="468" text-anchor="middle" font-size="19" font-weight="bold">n = 48,076</text>
+<text x="700" y="410" text-anchor="middle" font-size="11">Excluded since prior stage: 4,322</text>
+<rect x="495" y="508" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="534" text-anchor="middle" font-size="13">Alcohol group classifiable</text>
+<text x="700" y="560" text-anchor="middle" font-size="19" font-weight="bold">n = 44,242</text>
+<text x="700" y="502" text-anchor="middle" font-size="11">Excluded since prior stage: 3,834</text>
+<rect x="495" y="600" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="626" text-anchor="middle" font-size="13">Metabolic syndrome status classifiable</text>
+<text x="700" y="652" text-anchor="middle" font-size="19" font-weight="bold">n = 43,098</text>
+<text x="700" y="594" text-anchor="middle" font-size="11">Excluded since prior stage: 1,144</text>
+<rect x="495" y="692" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="718" text-anchor="middle" font-size="13">Smoking status known</text>
+<text x="700" y="744" text-anchor="middle" font-size="19" font-weight="bold">n = 43,064</text>
+<text x="700" y="686" text-anchor="middle" font-size="11">Excluded since prior stage: 34</text>
+<rect x="495" y="784" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="700" y="810" text-anchor="middle" font-size="13">AST, ALT, platelets valid = analytic sample</text>
+<text x="700" y="836" text-anchor="middle" font-size="19" font-weight="bold">n = 42,756</text>
+<text x="700" y="778" text-anchor="middle" font-size="11">Excluded since prior stage: 308</text>
+<text x="700" y="884" text-anchor="middle" font-size="11">Exclusion rules inferred where not reported by Lee et al.</text>
+<text x="1165" y="110" text-anchor="middle" font-size="21" font-weight="bold">Gopalkrishnan (1999–2018 sensitivity cohort)</text>
+<rect x="960" y="140" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1165" y="166" text-anchor="middle" font-size="13">All NHANES participants 1999–2018</text>
+<text x="1165" y="192" text-anchor="middle" font-size="19" font-weight="bold">n = 101,316</text>
+<rect x="960" y="232" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1165" y="258" text-anchor="middle" font-size="13">MEC-examined, valid survey weight and design</text>
+<text x="1165" y="284" text-anchor="middle" font-size="19" font-weight="bold">n = 96,766</text>
+<text x="1165" y="226" text-anchor="middle" font-size="11">Excluded since prior stage: 4,550</text>
+<rect x="960" y="324" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1165" y="350" text-anchor="middle" font-size="13">Age ≥ 20 years, sex recorded</text>
+<text x="1165" y="376" text-anchor="middle" font-size="19" font-weight="bold">n = 52,398</text>
+<text x="1165" y="318" text-anchor="middle" font-size="11">Excluded since prior stage: 44,368</text>
+<rect x="960" y="416" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1165" y="442" text-anchor="middle" font-size="13">Not hepatitis-positive</text>
+<text x="1165" y="468" text-anchor="middle" font-size="19" font-weight="bold">n = 51,585</text>
+<text x="1165" y="410" text-anchor="middle" font-size="11">Excluded since prior stage: 813</text>
+<rect x="960" y="508" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1165" y="534" text-anchor="middle" font-size="13">Alcohol group classifiable</text>
+<text x="1165" y="560" text-anchor="middle" font-size="19" font-weight="bold">n = 46,799</text>
+<text x="1165" y="502" text-anchor="middle" font-size="11">Excluded since prior stage: 4,786</text>
+<rect x="960" y="600" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1165" y="626" text-anchor="middle" font-size="13">AST, ALT, platelets valid = analytic sample</text>
+<text x="1165" y="652" text-anchor="middle" font-size="19" font-weight="bold">n = 44,166</text>
+<text x="1165" y="594" text-anchor="middle" font-size="11">Excluded since prior stage: 2,633</text>
+<text x="1165" y="700" text-anchor="middle" font-size="11">Hepatitis-positive excluded; unknown status retained</text>
+<text x="1630" y="110" text-anchor="middle" font-size="21" font-weight="bold">Gopalkrishnan main (1999–March 2020)</text>
+<rect x="1425" y="140" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1630" y="166" text-anchor="middle" font-size="13">All NHANES participants 1999–March 2020</text>
+<text x="1630" y="192" text-anchor="middle" font-size="19" font-weight="bold">n = 107,622</text>
+<rect x="1425" y="232" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1630" y="258" text-anchor="middle" font-size="13">MEC-examined, valid survey weight and design</text>
+<text x="1630" y="284" text-anchor="middle" font-size="19" font-weight="bold">n = 102,362</text>
+<text x="1630" y="226" text-anchor="middle" font-size="11">Excluded since prior stage: 5,260</text>
+<rect x="1425" y="324" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1630" y="350" text-anchor="middle" font-size="13">Age ≥ 20 years, sex recorded</text>
+<text x="1630" y="376" text-anchor="middle" font-size="19" font-weight="bold">n = 55,677</text>
+<text x="1630" y="318" text-anchor="middle" font-size="11">Excluded since prior stage: 46,685</text>
+<rect x="1425" y="416" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1630" y="442" text-anchor="middle" font-size="13">Not hepatitis-positive</text>
+<text x="1630" y="468" text-anchor="middle" font-size="19" font-weight="bold">n = 54,812</text>
+<text x="1630" y="410" text-anchor="middle" font-size="11">Excluded since prior stage: 865</text>
+<rect x="1425" y="508" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1630" y="534" text-anchor="middle" font-size="13">Alcohol group classifiable</text>
+<text x="1630" y="560" text-anchor="middle" font-size="19" font-weight="bold">n = 49,841</text>
+<text x="1630" y="502" text-anchor="middle" font-size="11">Excluded since prior stage: 4,971</text>
+<rect x="1425" y="600" width="410" height="72" rx="9" fill="#eef4fa" stroke="#587a96"/>
+<text x="1630" y="626" text-anchor="middle" font-size="13">AST, ALT, platelets valid = analytic sample</text>
+<text x="1630" y="652" text-anchor="middle" font-size="19" font-weight="bold">n = 46,916</text>
+<text x="1630" y="594" text-anchor="middle" font-size="11">Excluded since prior stage: 2,925</text>
+<text x="1630" y="700" text-anchor="middle" font-size="11">Hepatitis-positive excluded; unknown status retained</text>
+</g></svg>
