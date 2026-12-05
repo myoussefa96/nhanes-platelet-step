@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software."
+title: "NHANES platelet artefact: analysis code"
+type: software
+authors:
+  - family-names: Abdelhamid
+    given-names: Youssef
+license: MIT
+repository-code: "https://github.com/myoussefa96/nhanes-platelet-artefact"
+abstract: >-
+  Analysis code for the paper "An unexplained 10% fall in NHANES platelet
+  counts in 2009–2010 inflates trends in platelet-based fibrosis scores".
+keywords:
+  - NHANES
+  - platelet count
+  - FIB-4
+  - survey analysis
+preferred-citation:
+  type: article
+  title: "An unexplained 10% fall in NHANES platelet counts in 2009–2010 inflates trends in platelet-based fibrosis scores"
+  authors:
+    - family-names: Abdelhamid
+      given-names: Youssef
