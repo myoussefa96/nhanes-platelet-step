@@ -1,0 +1,102 @@
+cohort,stage_order,stage,period,n
+all_adults,0,All NHANES participants (interviewed),1999-2002,21004
+all_adults,0,All NHANES participants (interviewed),2003-2006,20470
+all_adults,0,All NHANES participants (interviewed),2007-2010,20686
+all_adults,0,All NHANES participants (interviewed),2011-2014,19931
+all_adults,0,All NHANES participants (interviewed),2015-2018,19225
+all_adults,1,MEC-examined,1999-2002,19759
+all_adults,1,MEC-examined,2003-2006,19593
+all_adults,1,MEC-examined,2007-2010,20015
+all_adults,1,MEC-examined,2011-2014,19151
+all_adults,1,MEC-examined,2015-2018,18248
+all_adults,2,Positive MEC weight and design identifiers,1999-2002,19759
+all_adults,2,Positive MEC weight and design identifiers,2003-2006,19593
+all_adults,2,Positive MEC weight and design identifiers,2007-2010,20015
+all_adults,2,Positive MEC weight and design identifiers,2011-2014,19151
+all_adults,2,Positive MEC weight and design identifiers,2015-2018,18248
+all_adults,3,Age ≥ 20 years,1999-2002,9471
+all_adults,3,Age ≥ 20 years,2003-2006,9515
+all_adults,3,Age ≥ 20 years,2007-2010,11766
+all_adults,3,Age ≥ 20 years,2011-2014,10907
+all_adults,3,Age ≥ 20 years,2015-2018,10739
+all_adults,4,AST available,1999-2002,8819
+all_adults,4,AST available,2003-2006,8840
+all_adults,4,AST available,2007-2010,10991
+all_adults,4,AST available,2011-2014,10208
+all_adults,4,AST available,2015-2018,10051
+all_adults,5,ALT available (> 0),1999-2002,8819
+all_adults,5,ALT available (> 0),2003-2006,8840
+all_adults,5,ALT available (> 0),2007-2010,10991
+all_adults,5,ALT available (> 0),2011-2014,10208
+all_adults,5,ALT available (> 0),2015-2018,10051
+all_adults,6,Platelet count available (> 0) = analytic sample,1999-2002,8813
+all_adults,6,Platelet count available (> 0) = analytic sample,2003-2006,8827
+all_adults,6,Platelet count available (> 0) = analytic sample,2007-2010,10959
+all_adults,6,Platelet count available (> 0) = analytic sample,2011-2014,10199
+all_adults,6,Platelet count available (> 0) = analytic sample,2015-2018,10022
+lee,0,All NHANES participants (interviewed),1999-2002,21004
+lee,0,All NHANES participants (interviewed),2003-2006,20470
+lee,0,All NHANES participants (interviewed),2007-2010,20686
+lee,0,All NHANES participants (interviewed),2011-2014,19931
+lee,0,All NHANES participants (interviewed),2015-2018,19225
+lee,1,MEC-examined,1999-2002,19759
+lee,1,MEC-examined,2003-2006,19593
+lee,1,MEC-examined,2007-2010,20015
+lee,1,MEC-examined,2011-2014,19151
+lee,1,MEC-examined,2015-2018,18248
+lee,2,Positive MEC weight and design identifiers,1999-2002,19759
+lee,2,Positive MEC weight and design identifiers,2003-2006,19593
+lee,2,Positive MEC weight and design identifiers,2007-2010,20015
+lee,2,Positive MEC weight and design identifiers,2011-2014,19151
+lee,2,Positive MEC weight and design identifiers,2015-2018,18248
+lee,3,"Age ≥ 20 years, sex recorded",1999-2002,9471
+lee,3,"Age ≥ 20 years, sex recorded",2003-2006,9515
+lee,3,"Age ≥ 20 years, sex recorded",2007-2010,11766
+lee,3,"Age ≥ 20 years, sex recorded",2011-2014,10907
+lee,3,"Age ≥ 20 years, sex recorded",2015-2018,10739
+lee,4,"HBsAg negative, no current HCV infection",1999-2002,8671
+lee,4,"HBsAg negative, no current HCV infection",2003-2006,8764
+lee,4,"HBsAg negative, no current HCV infection",2007-2010,10847
+lee,4,"HBsAg negative, no current HCV infection",2011-2014,10062
+lee,4,"HBsAg negative, no current HCV infection",2015-2018,9732
+lee,5,Alcohol group classifiable,1999-2002,8132
+lee,5,Alcohol group classifiable,2003-2006,8115
+lee,5,Alcohol group classifiable,2007-2010,9882
+lee,5,Alcohol group classifiable,2011-2014,9112
+lee,5,Alcohol group classifiable,2015-2018,9001
+lee,6,Metabolic syndrome status classifiable,1999-2002,7915
+lee,6,Metabolic syndrome status classifiable,2003-2006,7881
+lee,6,Metabolic syndrome status classifiable,2007-2010,9678
+lee,6,Metabolic syndrome status classifiable,2011-2014,8870
+lee,6,Metabolic syndrome status classifiable,2015-2018,8754
+lee,7,Smoking status known,1999-2002,7902
+lee,7,Smoking status known,2003-2006,7878
+lee,7,Smoking status known,2007-2010,9674
+lee,7,Smoking status known,2011-2014,8864
+lee,7,Smoking status known,2015-2018,8746
+lee,8,"AST, ALT, platelets valid = analytic sample",1999-2002,7883
+lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7774
+lee,8,"AST, ALT, platelets valid = analytic sample",2007-2010,9612
+lee,8,"AST, ALT, platelets valid = analytic sample",2011-2014,8810
+lee,8,"AST, ALT, platelets valid = analytic sample",2015-2018,8677
+gopalkrishnan,0,All NHANES participants (interviewed),1999-2004,31126
+gopalkrishnan,0,All NHANES participants (interviewed),2005-2012,40790
+gopalkrishnan,0,All NHANES participants (interviewed),2013-2018,29400
+gopalkrishnan,1,MEC-examined,1999-2004,29402
+gopalkrishnan,1,MEC-examined,2005-2012,39303
+gopalkrishnan,1,MEC-examined,2013-2018,28061
+gopalkrishnan,2,Positive MEC weight and design identifiers,1999-2004,29402
+gopalkrishnan,2,Positive MEC weight and design identifiers,2005-2012,39303
+gopalkrishnan,2,Positive MEC weight and design identifiers,2013-2018,28061
+gopalkrishnan,3,"Age ≥ 20 years, sex recorded",1999-2004,14213
+gopalkrishnan,3,"Age ≥ 20 years, sex recorded",2005-2012,21858
+gopalkrishnan,3,"Age ≥ 20 years, sex recorded",2013-2018,16327
+gopalkrishnan,4,Not hepatitis-positive,1999-2004,14040
+gopalkrishnan,4,Not hepatitis-positive,2005-2012,21484
+gopalkrishnan,4,Not hepatitis-positive,2013-2018,16061
+gopalkrishnan,5,Alcohol group classifiable,1999-2004,12910
+gopalkrishnan,5,Alcohol group classifiable,2005-2012,19211
+gopalkrishnan,5,Alcohol group classifiable,2013-2018,14678
+gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",1999-2004,12217
+gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",2005-2012,18053
+gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",2013-2018,13896

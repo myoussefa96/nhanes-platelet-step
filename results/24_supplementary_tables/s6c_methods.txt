@@ -1,0 +1,6 @@
+Gopalkrishnan Step 17 main cohort, 1999-March 2020.
+Age >45 is strictly greater than 45; high_fib4 and its age-dependent cutoff are inherited from Step 17a.
+Separate hepatitis missingness conventions retained; exclude_positive_only is the main sensitivity convention.
+Survey design uses year-specific strata, PSUs and Step 17a era weights.
+95% logit-type CIs computed by survey::svyciprop(method="logit") on survey subpopulations.
+This script estimates raw prevalence, not paired platelet-correction effects.

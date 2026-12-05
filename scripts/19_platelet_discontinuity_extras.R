@@ -129,21 +129,43 @@ for (band in levels(d$age_band)) {
   boundary <- subset(sub,year %in% c(2007,2009))
   boundary$variables$later <- as.integer(boundary$variables$year==2009)
   x <- log_step(boundary,platelet,adjust=TRUE,term='later',include_age=(band!='80+'))
-  p7steps[[length(p7steps)+1L]] <- data.frame(age_band=band,t(x),row.names=NULL)
+  valid <- is.finite(boundary$variables$LBXPLTSI) & boundary$variables$LBXPLTSI>0
+  p7steps[[length(p7steps)+1L]] <- data.frame(age_band=band,
+    n_2007=sum(valid & boundary$variables$later==0),
+    n_2009=sum(valid & boundary$variables$later==1),
+    t(x),row.names=NULL)
 }
 write.csv(do.call(rbind,p7means),file.path(out,'P7_age_band_means.csv'),row.names=FALSE)
 write.csv(do.call(rbind,p7steps),file.path(out,'P7_age_band_geometric_contrasts.csv'),row.names=FALSE)
-# The adult-only Wald test allows age and sex slopes to differ by band.
-boundary <- subset(design_cycle,year %in% c(2007,2009) &
-                   group=='adults' & is.finite(LBXPLTSI) & LBXPLTSI>0)
-boundary$variables$later <- as.integer(boundary$variables$year==2009)
-boundary$variables$age_band <- droplevels(boundary$variables$age_band)
-boundary$variables$age_within <- ifelse(boundary$variables$age_band=='80+',0,
-  boundary$variables$RIDAGEYR - c('20-39'=20,'40-59'=40,'60-79'=60,'80+'=80)[as.character(boundary$variables$age_band)])
-p7_joint <- survey::svyglm(log(LBXPLTSI) ~ later*age_band +
+# Two P7 interaction Wald tests: adults only (4 bands), and ages 6+ (5 bands).
+# Both use the same cycle-specific MEC-weighted survey design and model form.
+p7_tests <- list()
+for (scope in c('adults_4_bands','all_5_bands')) {
+  boundary <- subset(design_cycle,year %in% c(2007,2009) &
+                     is.finite(LBXPLTSI) & LBXPLTSI>0 &
+                     (scope=='all_5_bands' | group=='adults'))
+  boundary$variables$later <- as.integer(boundary$variables$year==2009)
+  boundary$variables$age_band <- droplevels(boundary$variables$age_band)
+  starts <- c('6-19'=6,'20-39'=20,'40-59'=40,'60-79'=60,'80+'=80)
+  boundary$variables$age_within <- ifelse(boundary$variables$age_band=='80+',0,
+    boundary$variables$RIDAGEYR - starts[as.character(boundary$variables$age_band)])
+  joint <- survey::svyglm(log(LBXPLTSI) ~ later*age_band +
                           age_band:age_within + age_band:female,design=boundary)
-p7_wald <- survey::regTermTest(p7_joint,~later:age_band,df=survey::degf(boundary))
-writeLines(capture.output(print(p7_wald)),file.path(out,'P7_age_band_equal_steps_Wald.txt'))
+  wald <- survey::regTermTest(joint,~later:age_band,df=survey::degf(boundary))
+  numerator_df <- as.numeric(wald$df)
+  denominator_df <- as.numeric(wald$ddf)
+  F_value <- as.numeric(wald$Ftest)
+  p_value <- as.numeric(wald$p)
+  if (length(F_value)!=1 || length(numerator_df)!=1 ||
+      length(denominator_df)!=1 || length(p_value)!=1 ||
+      any(!is.finite(c(F_value,numerator_df,denominator_df,p_value))))
+    stop('Could not extract P7 Wald test statistics for ',scope)
+  p7_tests[[scope]] <- data.frame(bands=scope,F=F_value,
+    numerator_df=numerator_df,denominator_df=denominator_df,p=p_value)
+  if (scope=='adults_4_bands')
+    writeLines(capture.output(print(wald)),file.path(out,'P7_age_band_equal_steps_Wald.txt'))
+}
+write.csv(do.call(rbind,p7_tests),file.path(out,'P7_age_band_equal_steps_Wald.csv'),row.names=FALSE)
 
 # P11: every adjacent-cycle boundary, separately for adults (S3A) and
 # children (S3B). Each two-cycle contrast uses original WTMEC2YR.
@@ -223,7 +245,7 @@ notes <- c(
   'Weighting: P4 uses 1999-2002 WTMEC4YR*2/10 and 2003-2018 WTMEC2YR/10; P7/P11/P14 use cycle-specific WTMEC2YR.',
   'Design: cycle-specific strata and PSU identifiers, Taylor-linearized survey variance, t confidence limits using subset-design degrees of freedom.',
   'P4: weighted arithmetic means by era and their percent difference; log-regression contrasts are GEOMETRIC ratios and are labeled separately.',
-  'P7: 2007-to-2009 step for age bands 6-19, 20-39, 40-59, 60-79, 80+; no age slope for capped 80+; adult-only Wald test with band-specific age and sex effects and explicit subset design degrees of freedom.',
+  'P7: 2007-to-2009 step for age bands 6-19, 20-39, 40-59, 60-79, 80+; no age slope for capped 80+; adult-only and ages-6+ Wald tests with band-specific age and sex effects and explicit subset design degrees of freedom; per-cycle boundary n included.',
   'P11: all nine adjacent-cycle boundaries for platelet + nine other CBC variables, separately in adults (Table S3A) and children (Table S3B); age/sex-adjusted geometric percent changes, 95% CIs, raw and BH-adjusted p-values (within group and boundary).',
   'P14: adjacent-cycle age/sex-adjusted and unadjusted geometric percent changes; rank within group and model. Predictive interval and two-sided t-test from eight non-2009 adjusted PERCENT steps: mean +/- t(7)*SD*sqrt(1+1/8).',
   'IMPORTANT: 2009 step is an observed association, not proof of an instrument artifact or exclusive platelet change.',

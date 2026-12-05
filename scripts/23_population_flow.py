@@ -141,6 +141,68 @@ def gopalkrishnan_main():
                          f'expected {expected}. No counts substituted.')
     return rows
 
+PERIODS = ['1999-2002','2003-2006','2007-2010','2011-2014','2015-2018']
+ERAS = ['1999-2004','2005-2012','2013-2018']
+def period_of(y): return PERIODS[(int(y)-1999)//4]
+def era_of(y): return ERAS[0] if y < 2005 else ERAS[1] if y < 2013 else ERAS[2]
+
+def s4_period_counts():
+    """Table S4 counts at each step, by 4-year period (all adults, Lee) or era (Gopalkrishnan sensitivity)."""
+    raw = ROOT / 'nhanes_data/raw'
+    demo_n = {}
+    for y in range(1999, 2018, 2):
+        f = sorted((raw/str(y)).glob('DEMO*.xpt')) + sorted((raw/str(y)).glob('DEMO*.XPT'))
+        if len(f) != 1: raise FileNotFoundError(f'Expected one DEMO file for {y}')
+        demo_n[y] = len(pd.read_sas(f[0], format='xport'))
+    d = pd.read_csv(BASE/'09_reproduce_fib4/participants_harmonised.csv',
+                    usecols=['year','RIDAGEYR','RIDSTATR','WTMEC2YR','WTMEC4YR','SDMVSTRA','SDMVPSU','ast','alt','platelets'])
+    mec = d.RIDSTATR.eq(2)
+    # MEC weight as in Step 09c; SAS stores zero as about 5e-79, so require >= 1e-70.
+    w = d.WTMEC4YR.where(d.year < 2003, d.WTMEC2YR)
+    design = mec & w.ge(1e-70) & d.SDMVSTRA.notna() & d.SDMVPSU.notna()
+    rows = []
+    def add(cohort, order, stage, group, n): rows.append(dict(cohort=cohort, stage_order=order, stage=stage, period=group, n=int(n)))
+    def common(cohort, grp):
+        """Steps shared by every cohort: interviewed, MEC-examined, positive weight and design identifiers."""
+        for y, n in demo_n.items(): add(cohort, 0, 'All NHANES participants (interviewed)', grp(y), n)
+        for k, (label, keep) in enumerate([('MEC-examined', mec), ('Positive MEC weight and design identifiers', design)], 1):
+            for y, n in d[keep].groupby('year').size().items(): add(cohort, k, label, grp(y), n)
+    # All adults: then the same sequential age/lab filters as all_adults().
+    common('all_adults', period_of)
+    keep = design.copy()
+    for k, (label, cond) in enumerate([('Age ≥ 20 years', d.RIDAGEYR.ge(20)), ('AST available', d.ast.notna()),
+                                       ('ALT available (> 0)', d.alt.gt(0)),
+                                       ('Platelet count available (> 0) = analytic sample', d.platelets.gt(0))], 3):
+        keep &= cond.fillna(False)
+        for y, n in d[keep].groupby('year').size().items(): add('all_adults', k, label, period_of(y), n)
+    # Lee et al.: Step 09c flow by cycle, after its combined MEC/design stage.
+    common('lee', period_of)
+    f = pd.read_csv(BASE/'09_reproduce_fib4/sample_flow.csv')
+    if f.duplicated(['year','stage']).any() or set(f.stage) != set(STAGES): raise ValueError('Bad Lee flow file')
+    if dict(zip(f[f.stage == 'design'].year, f[f.stage == 'design'].n)) != d[design].groupby('year').size().to_dict():
+        raise ValueError('Lee design stage differs from the S4 weight/design count')
+    for r in f[f.stage != 'design'].itertuples(): add('lee', STAGES.index(r.stage)+2, LABELS[r.stage], period_of(r.year), r.n)
+    # Gopalkrishnan 1999-2018 sensitivity cohort: Step 16a flow by era (exclude-positive-only variant).
+    common('gopalkrishnan', era_of)
+    g = pd.read_csv(BASE/'16_gopalkrishnan/flow.csv')
+    g = g[(g.variant == 'exclude_positive_only') & (g.alcohol_group == 'all')]
+    if g.empty or g.duplicated(['period','stage']).any() or set(g.period) != set(ERAS): raise ValueError('Bad Step 16a flow')
+    stages = list(dict.fromkeys(g.stage))
+    first = g[g.stage == stages[0]]
+    if dict(zip(first.period, first.n_remaining)) != d[design].groupby(d.year.map(era_of)).size().to_dict():
+        raise ValueError('Step 16a first stage differs from the S4 weight/design count')
+    for r in g[g.stage != stages[0]].itertuples(): add('gopalkrishnan', stages.index(r.stage)+2, gop_label(str(r.stage)), str(r.period), r.n_remaining)
+    long = pd.DataFrame(rows).groupby(['cohort','stage_order','stage','period'], as_index=False, sort=False).n.sum()
+    if long.duplicated(['cohort','stage_order','period']).any(): raise ValueError('Duplicate S4 cohort/stage/period rows')
+    # Within each cohort and period, counts can only fall from one step to the next.
+    for (c, p), z in long.groupby(['cohort','period']):
+        if (z.sort_values('stage_order').n.diff().dropna() > 0).any(): raise ValueError(f'S4 count increases: {c} {p}')
+    # Final totals must agree with the single-column flow used for the diagram.
+    last = long.loc[long.groupby('cohort').stage_order.transform('max').eq(long.stage_order)].groupby('cohort').n.sum()
+    if [last['all_adults'], last['lee'], last['gopalkrishnan']] != [all_adults()[-1][1], lee_counts()[-1][1], gopalkrishnan()[-1][1]]:
+        raise ValueError('S4 analytic totals disagree with the flow diagram')
+    return long
+
 def svg_column(x,y,title,rows,footnote):
     items=[f'<text x="{x+205}" y="{y}" text-anchor="middle" font-size="21" font-weight="bold">{escape(title)}</text>']
     for i,(label,n) in enumerate(rows):
@@ -184,6 +246,10 @@ def main():
                   {'population':'Lee','published_reference_n':42756},
                   {'population':'Gopalkrishnan sensitivity','published_reference_n':44166},
                   {'population':'Gopalkrishnan main','published_reference_n':46916}]).to_csv(OUT/'published_reference_totals_to_verify.csv',index=False)
+    s4 = s4_period_counts(); s4.to_csv(OUT/'s4_period_counts_long.csv', index=False)
+    wide = s4.pivot_table(index=['cohort','stage_order','stage'], columns='period', values='n', aggfunc='sum', sort=False)
+    wide = wide[[p for p in PERIODS+ERAS if p in wide.columns]].astype('Int64'); wide['total'] = wide.sum(axis=1)
+    wide.reset_index().to_csv(OUT/'s4_period_counts_wide.csv', index=False)
     print('Wrote',OUT/'population_flow.svg')
     print('All-adults counts reconciled to six expected stages; other published reference totals remain separate.')
     if len(g)==1 and g[0][1]==0: print('Gop Step 16a flow missing; placeholder shown explicitly.')

@@ -22,7 +22,7 @@ GOP17  := results/17_gopalkrishnan_main/main_harmonised.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23
+         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -160,3 +160,7 @@ step22: $(FAST)
 # Population flow for all four cohorts (Table S4); reads raw DEMO, Steps 9, 16a and 17a
 step23: $(HARM) $(GOP17)
 	$(PY) scripts/23_population_flow.py
+
+# Gopalkrishnan main cohort, age > 45: prevalence with logit 95% CIs (Table S6C); reads Step 17a participants
+step24: $(GOP17)
+	$(R) scripts/24_s6c_gopalkrishnan_age45_logit_ci.R

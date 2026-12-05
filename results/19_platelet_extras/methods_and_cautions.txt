@@ -3,7 +3,7 @@ Population: MEC-examined participants age >=6, adults >=20 and children 6-19 ana
 Weighting: P4 uses 1999-2002 WTMEC4YR*2/10 and 2003-2018 WTMEC2YR/10; P7/P11/P14 use cycle-specific WTMEC2YR.
 Design: cycle-specific strata and PSU identifiers, Taylor-linearized survey variance, t confidence limits using subset-design degrees of freedom.
 P4: weighted arithmetic means by era and their percent difference; log-regression contrasts are GEOMETRIC ratios and are labeled separately.
-P7: 2007-to-2009 step for age bands 6-19, 20-39, 40-59, 60-79, 80+; no age slope for capped 80+; adult-only Wald test with band-specific age and sex effects and explicit subset design degrees of freedom.
+P7: 2007-to-2009 step for age bands 6-19, 20-39, 40-59, 60-79, 80+; no age slope for capped 80+; adult-only and ages-6+ Wald tests with band-specific age and sex effects and explicit subset design degrees of freedom; per-cycle boundary n included.
 P11: all nine adjacent-cycle boundaries for platelet + nine other CBC variables, separately in adults (Table S3A) and children (Table S3B); age/sex-adjusted geometric percent changes, 95% CIs, raw and BH-adjusted p-values (within group and boundary).
 P14: adjacent-cycle age/sex-adjusted and unadjusted geometric percent changes; rank within group and model. Predictive interval and two-sided t-test from eight non-2009 adjusted PERCENT steps: mean +/- t(7)*SD*sqrt(1+1/8).
 IMPORTANT: 2009 step is an observed association, not proof of an instrument artifact or exclusive platelet change.
