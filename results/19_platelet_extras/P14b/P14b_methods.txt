@@ -1,0 +1,11 @@
+P14b: 10 survey-weighted cycle means per population; 8 REML meta-regressions.
+Per-cycle estimates use WTMEC2YR, SDMVSTRA, SDMVPSU, and log(LBXPLTSI).
+Reference age and female share are survey-weighted over the 20 years in each group.
+Adjusted cycle mean is the intercept from within-cycle log platelet ~ centered age + centered female.
+Sampling variance is the squared design-based SE of the cycle estimate.
+Random-effects fits use metafor REML, Knapp-Hartung inference, and profile-likelihood tau CI.
+Tau is on the log scale; tau_pct = 100*(exp(tau)-1) is a positive-magnitude interpretation.
+Step_over_tau uses the signed log step divided by log-scale tau.
+Q and I2 refer to residual heterogeneity after moderators (Q df = k - model coefficients).
+Age 80 is top-coded in NHANES; adult age regression treats it as 80.
+These estimates cannot prove a laboratory measurement artifact.

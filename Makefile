@@ -129,6 +129,7 @@ step18: $(SCORES)
 	$(R) scripts/18_study_population_table1.R lee
 	$(R) scripts/18_study_population_table1.R gop
 
-# Platelet-step corroboration (P4, P7, P11 = Tables S3A/S3B, P14 prediction interval); raw DEMO and CBC files
+# Platelet-step corroboration (P4, P7, P11 = Tables S3A/S3B, P14a prediction interval; 19b: P14b random cycle-effect model); raw DEMO and CBC files
 step19:
 	$(R) scripts/19_platelet_discontinuity_extras.R
+	$(R) scripts/19b_platelet_random_effects.R
