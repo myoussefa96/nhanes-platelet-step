@@ -134,7 +134,7 @@ def gopalkrishnan_main():
     audited = audit.loc[audit.variant.eq('exclude_positive_only'), 'n'].sum()
     if int(audited) != rows[-1][1]:
         raise ValueError(f'Step 17 final flow {rows[-1][1]:,} differs from main cohort audit {int(audited):,}')
-    expected = [107622, 102362, 55677, 54812, 49841, 46916]
+    expected = [107622, 102362, 55677, 54749, 49784, 46859]
     observed = [n for _, n in rows]
     if observed != expected:
         raise ValueError(f'Step 17 main cohort does not reconcile: calculated {observed}; '
@@ -243,9 +243,9 @@ def main():
     pd.DataFrame(rows).to_csv(OUT/'population_flow_counts.csv',index=False)
     # Paper Table S4 reference totals are annotations, NOT used to overwrite calculated counts.
     pd.DataFrame([{'population':'All adults','published_reference_n':48820},
-                  {'population':'Lee','published_reference_n':42756},
-                  {'population':'Gopalkrishnan sensitivity','published_reference_n':44166},
-                  {'population':'Gopalkrishnan main','published_reference_n':46916}]).to_csv(OUT/'published_reference_totals_to_verify.csv',index=False)
+                  {'population':'Lee','published_reference_n':42765},
+                  {'population':'Gopalkrishnan sensitivity','published_reference_n':44109},
+                  {'population':'Gopalkrishnan main','published_reference_n':46859}]).to_csv(OUT/'published_reference_totals_to_verify.csv',index=False)
     s4 = s4_period_counts(); s4.to_csv(OUT/'s4_period_counts_long.csv', index=False)
     wide = s4.pivot_table(index=['cohort','stage_order','stage'], columns='period', values='n', aggfunc='sum', sort=False)
     wide = wide[[p for p in PERIODS+ERAS if p in wide.columns]].astype('Int64'); wide['total'] = wide.sum(axis=1)

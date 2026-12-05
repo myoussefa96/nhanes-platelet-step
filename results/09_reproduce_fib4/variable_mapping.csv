@@ -95,7 +95,7 @@ year,field,file,variable,status
 2003,diabpill,DIQ_C,DIQ070,candidate
 2003,insulin,DIQ_C,DIQ050,candidate
 2003,hbv,L02_C,LBDHBG,candidate
-2003,hcv_rna,,,missing
+2003,hcv_rna,SSHCVR_C,SSHCVRNA,candidate
 2003,hcv_antibody,L02_C,LBDHCV,candidate
 2003,fastw2,L10AM_C,WTSAF2YR,candidate
 2003,fastw4,,,missing

@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Abdelhamid
     given-names: M. Youssef
+    orcid: "https://orcid.org/0009-0005-5012-5463"
 license: MIT
 repository-code: "https://github.com/myoussefa96/nhanes-platelet-artefact"
 abstract: >-
@@ -21,3 +22,4 @@ preferred-citation:
   authors:
     - family-names: Abdelhamid
       given-names: M. Youssef
+      orcid: "https://orcid.org/0009-0005-5012-5463"

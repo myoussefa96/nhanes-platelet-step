@@ -22,7 +22,7 @@ GOP17  := results/17_gopalkrishnan_main/main_harmonised.csv
 SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
-         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24
+         step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25
 
 .PHONY: all download check $(STEPS)
 .NOTPARALLEL:
@@ -164,3 +164,7 @@ step23: $(HARM) $(GOP17)
 # Gopalkrishnan main cohort, age > 45: prevalence with logit 95% CIs (Table S6C); reads Step 17a participants
 step24: $(GOP17)
 	$(R) scripts/24_s6c_gopalkrishnan_age45_logit_ci.R
+
+# Adult platelets in the 2017-March 2020 pre-pandemic files vs 2015-2016; raw P_DEMO/P_CBC and 2015 files
+step25:
+	$(R) scripts/25_prepandemic_platelets.R

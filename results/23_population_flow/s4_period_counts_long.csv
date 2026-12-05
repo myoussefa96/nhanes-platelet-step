@@ -55,27 +55,27 @@ lee,3,"Age ≥ 20 years, sex recorded",2007-2010,11766
 lee,3,"Age ≥ 20 years, sex recorded",2011-2014,10907
 lee,3,"Age ≥ 20 years, sex recorded",2015-2018,10739
 lee,4,"HBsAg negative, no current HCV infection",1999-2002,8671
-lee,4,"HBsAg negative, no current HCV infection",2003-2006,8764
+lee,4,"HBsAg negative, no current HCV infection",2003-2006,8776
 lee,4,"HBsAg negative, no current HCV infection",2007-2010,10847
 lee,4,"HBsAg negative, no current HCV infection",2011-2014,10062
 lee,4,"HBsAg negative, no current HCV infection",2015-2018,9732
 lee,5,Alcohol group classifiable,1999-2002,8132
-lee,5,Alcohol group classifiable,2003-2006,8115
+lee,5,Alcohol group classifiable,2003-2006,8124
 lee,5,Alcohol group classifiable,2007-2010,9882
 lee,5,Alcohol group classifiable,2011-2014,9112
 lee,5,Alcohol group classifiable,2015-2018,9001
 lee,6,Metabolic syndrome status classifiable,1999-2002,7915
-lee,6,Metabolic syndrome status classifiable,2003-2006,7881
+lee,6,Metabolic syndrome status classifiable,2003-2006,7890
 lee,6,Metabolic syndrome status classifiable,2007-2010,9678
 lee,6,Metabolic syndrome status classifiable,2011-2014,8870
 lee,6,Metabolic syndrome status classifiable,2015-2018,8754
 lee,7,Smoking status known,1999-2002,7902
-lee,7,Smoking status known,2003-2006,7878
+lee,7,Smoking status known,2003-2006,7887
 lee,7,Smoking status known,2007-2010,9674
 lee,7,Smoking status known,2011-2014,8864
 lee,7,Smoking status known,2015-2018,8746
 lee,8,"AST, ALT, platelets valid = analytic sample",1999-2002,7883
-lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7774
+lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7783
 lee,8,"AST, ALT, platelets valid = analytic sample",2007-2010,9612
 lee,8,"AST, ALT, platelets valid = analytic sample",2011-2014,8810
 lee,8,"AST, ALT, platelets valid = analytic sample",2015-2018,8677
@@ -91,12 +91,12 @@ gopalkrishnan,2,Positive MEC weight and design identifiers,2013-2018,28061
 gopalkrishnan,3,"Age ≥ 20 years, sex recorded",1999-2004,14213
 gopalkrishnan,3,"Age ≥ 20 years, sex recorded",2005-2012,21858
 gopalkrishnan,3,"Age ≥ 20 years, sex recorded",2013-2018,16327
-gopalkrishnan,4,Not hepatitis-positive,1999-2004,14040
+gopalkrishnan,4,Not hepatitis-positive,1999-2004,13977
 gopalkrishnan,4,Not hepatitis-positive,2005-2012,21484
 gopalkrishnan,4,Not hepatitis-positive,2013-2018,16061
-gopalkrishnan,5,Alcohol group classifiable,1999-2004,12910
+gopalkrishnan,5,Alcohol group classifiable,1999-2004,12853
 gopalkrishnan,5,Alcohol group classifiable,2005-2012,19211
 gopalkrishnan,5,Alcohol group classifiable,2013-2018,14678
-gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",1999-2004,12217
+gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",1999-2004,12160
 gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",2005-2012,18053
 gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",2013-2018,13896

@@ -197,8 +197,8 @@ def contrasts_with_ci(data):
             mb, vb, dfb, nb = taylor_mean(data[data.year == b], col)
             delta = mb - ma
             se = np.sqrt(va + vb)
-            # Conservative design degrees of freedom; independent NHANES cycles.
-            df = min(dfa, dfb)
+            # Independent NHANES cycles: design degrees of freedom of the two cycles are added.
+            df = dfa + dfb
             critical = student_t.ppf(0.975, df)
             out.append(
                 dict(

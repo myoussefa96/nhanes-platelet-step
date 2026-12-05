@@ -183,7 +183,7 @@ writeLines(c('Population: MEC-examined US adults age >=20 with complete valid AS
   'Otherwise fixed pooled NHANES 1999-2018 weighted reference is used; NOT the 2000 US census standard.',
   'Scenario definitions follow Step 8/11a; CDC BIOPRO_J AST/ALT backward conversion only for 2017-2018.',
   'Stratified PSU JKn within period, joint vector of all scenarios, paired covariance retained.',
-  'Endpoint 95% CIs use normal approximation; ratio CIs use joint-covariance delta method.',
+  'Endpoint 95% CIs use t on design df (sum of the two periods\' df); ratio CIs use joint-covariance delta method.',
   'Share removed suppressed when uncorrected endpoint-change 95% CI includes zero.',
   'Platelet corrections are hypothetical measurement-bias sensitivities, NOT CDC calibrations.',
   'The course-project +1.20 to +0.19 pp benchmark is external; no estimates are forced to match.'),

@@ -1,5 +1,5 @@
 "variant","alcohol_group","n","cases","published_n","difference_n"
-"exclude_positive_only","increased",2349,93,2275,74
-"exclude_unknown","increased",2317,87,2275,42
-"exclude_positive_only","not_increased",41817,767,39944,1873
-"exclude_unknown","not_increased",41445,739,39944,1501
+"exclude_positive_only","increased",2343,92,2275,68
+"exclude_unknown","increased",2318,87,2275,43
+"exclude_positive_only","not_increased",41766,758,39944,1822
+"exclude_unknown","not_increased",41453,739,39944,1509

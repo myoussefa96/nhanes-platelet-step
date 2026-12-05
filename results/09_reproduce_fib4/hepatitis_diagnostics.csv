@@ -22,7 +22,9 @@ year,hbv,hcv_rna,hcv_antibody,hcv_status,hepatitis_free,n
 2001,,,2.0,negative,False,1
 2001,,,,unknown,False,3088
 2003,1.0,,2.0,negative,False,28
-2003,2.0,,1.0,positive,False,87
+2003,2.0,1.0,1.0,positive,False,64
+2003,2.0,2.0,1.0,negative,True,12
+2003,2.0,,1.0,positive,False,11
 2003,2.0,,2.0,negative,True,7240
 2003,2.0,,5.0,unknown,False,30
 2003,,,2.0,negative,False,1

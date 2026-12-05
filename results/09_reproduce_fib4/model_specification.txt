@@ -1,11 +1,11 @@
 Candidate: MEC weights (WTMEC4YR 1999-2002, WTMEC2YR/2 later); one logistic model per period with six alcohol x MetS groups, age45, sex, smoking; predictive margins over each period's eligible sample; delta-method SEs conditional on that distribution; change SE from independent periods; normal CI clipped for probabilities; lonely PSU adjust.
-R version 4.3.3 (2024-02-29)
-Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 24.04.5 LTS
+R version 4.5.2 (2025-10-31)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
 
 Matrix products: default
-BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -23,7 +23,8 @@ attached base packages:
 [8] base     
 
 other attached packages:
-[1] survey_4.2-1   survival_3.5-8 Matrix_1.6-5  
+[1] survey_4.4-8   survival_3.8-6 Matrix_1.7-4  
 
 loaded via a namespace (and not attached):
-[1] compiler_4.3.3 DBI_1.2.2      splines_4.3.3  lattice_0.22-5 mitools_2.4   
+[1] compiler_4.5.2 tools_4.5.2    DBI_1.2.3      Rcpp_1.1.1     splines_4.5.2 
+[6] lattice_0.22-9 mitools_2.4   

@@ -21,7 +21,7 @@ year,stage,n
 2017,adult,2295
 1999,hepatitis_free,1790
 2001,hepatitis_free,2127
-2003,hepatitis_free,1908
+2003,hepatitis_free,1914
 2005,hepatitis_free,1938
 2007,hepatitis_free,2315
 2009,hepatitis_free,2565
@@ -31,7 +31,7 @@ year,stage,n
 2017,hepatitis_free,2203
 1999,alcohol_known,1711
 2001,alcohol_known,2019
-2003,alcohol_known,1790
+2003,alcohol_known,1796
 2005,alcohol_known,1839
 2007,alcohol_known,2183
 2009,alcohol_known,2326
@@ -41,7 +41,7 @@ year,stage,n
 2017,alcohol_known,2077
 1999,mets_known,1682
 2001,mets_known,1957
-2003,mets_known,1743
+2003,mets_known,1749
 2005,mets_known,1796
 2007,mets_known,2129
 2009,mets_known,2281
@@ -51,7 +51,7 @@ year,stage,n
 2017,mets_known,2007
 1999,smoking_known,1679
 2001,smoking_known,1954
-2003,smoking_known,1743
+2003,smoking_known,1749
 2005,smoking_known,1795
 2007,smoking_known,2126
 2009,smoking_known,2281
@@ -61,7 +61,7 @@ year,stage,n
 2017,smoking_known,2007
 1999,fib4_valid,1673
 2001,fib4_valid,1950
-2003,fib4_valid,1738
+2003,fib4_valid,1744
 2005,fib4_valid,1766
 2007,fib4_valid,2105
 2009,fib4_valid,2257

@@ -1,0 +1,4 @@
+Step 25: adult (>= 20) platelet counts, 2017-March 2020 pre-pandemic files (P_DEMO, P_CBC) vs 2015-2016 (DEMO_I, CBC_I).
+MEC-examined, positive MEC weight (WTMECPRP; WTMEC2YR), platelet count > 0; strata nested within file.
+Means: Taylor linearisation, t on the design df of each file. Difference: t on the sum of both files' df.
+Percent difference: delta method on the ratio of the two means.
