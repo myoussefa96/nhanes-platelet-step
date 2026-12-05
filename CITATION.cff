@@ -4,7 +4,7 @@ title: "NHANES platelet artefact: analysis code"
 type: software
 authors:
   - family-names: Abdelhamid
-    given-names: Youssef
+    given-names: M. Youssef
 license: MIT
 repository-code: "https://github.com/myoussefa96/nhanes-platelet-artefact"
 abstract: >-
@@ -20,4 +20,4 @@ preferred-citation:
   title: "An unexplained 10% fall in NHANES platelet counts in 2009–2010 inflates trends in platelet-based fibrosis scores"
   authors:
     - family-names: Abdelhamid
-      given-names: Youssef
+      given-names: M. Youssef
