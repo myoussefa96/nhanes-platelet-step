@@ -5,6 +5,9 @@ nhanes_data/raw/
 results/**/*participants*.csv
 results/14_four_scores/adult_score_inputs.csv
 
+# Built paper outputs (make paper)
+paper/build/
+
 # Python and editor files
 __pycache__/
 *.pyc
