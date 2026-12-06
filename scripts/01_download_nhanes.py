@@ -3,6 +3,8 @@
 # dependencies = [
 #     "requests>=2.32",
 # ]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 
 from pathlib import Path
@@ -30,6 +32,8 @@ FILES = {
     2013: ["DEMO_H", "BIOPRO_H", "CBC_H"],
     2015: ["DEMO_I", "BIOPRO_I", "CBC_I"],
     2017: ["DEMO_J", "BIOPRO_J", "CBC_J", "LUX_J"],  # LUX_J: elastography (Step 20f)
+    # 2017-March 2020 prepandemic files (Steps 17 and 25); CDC serves them from the 2017 folder
+    "2017P": ["P_DEMO", "P_CBC", "P_BIOPRO", "P_ALQ", "P_HEPBD", "P_HEPC"],
 }
 
 
@@ -42,10 +46,10 @@ def is_valid_xpt(path: Path) -> bool:
         return file.read(13) == b"HEADER RECORD"
 
 
-def download_file(year: int, filename: str) -> str:
-    """Download a single NHANES XPT file."""
+def download_file(year: int | str, filename: str) -> str:
+    """Download a single NHANES XPT file into nhanes_data/raw/<year>/."""
 
-    url = f"{BASE_URL}/{year}/DataFiles/{filename}.xpt"
+    url = f"{BASE_URL}/{str(year).removesuffix('P')}/DataFiles/{filename}.xpt"
 
     folder = OUTPUT_DIR / str(year)
     folder.mkdir(parents=True, exist_ok=True)
