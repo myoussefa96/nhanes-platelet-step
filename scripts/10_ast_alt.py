@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas>=2.2", "numpy>=1.26", "matplotlib>=3.8", "scipy>=1.11"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 """Step 10: survey-weighted NHANES AST/ALT cycle diagnostics and FIB-4 decomposition.
 

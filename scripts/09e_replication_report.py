@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas", "numpy", "matplotlib"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 from pathlib import Path
 import pandas as pd

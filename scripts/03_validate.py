@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas>=2.2", "numpy>=1.26", "requests>=2.31", "lxml>=5"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 """Validate raw NHANES files; never modify or exclude laboratory values."""
 from pathlib import Path

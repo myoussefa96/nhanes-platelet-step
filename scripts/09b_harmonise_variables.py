@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas", "numpy"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 """Build auditable candidate harmonisation. Requires investigator review before modelling."""
 from pathlib import Path

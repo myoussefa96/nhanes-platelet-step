@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas", "requests", "beautifulsoup4"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 """Discover actual CDC filenames from cycle indexes; download relevant files."""
 from pathlib import Path

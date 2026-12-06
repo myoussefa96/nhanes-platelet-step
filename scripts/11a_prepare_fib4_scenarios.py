@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas>=2.2", "numpy>=1.26"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 """Step 11a: MEC cohort, all Step 8 platelet scenarios, two chemistry scales.
 Run: uv run scripts/11a_prepare_fib4_scenarios.py

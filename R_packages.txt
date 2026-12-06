@@ -1,0 +1,46 @@
+# R packages used by the R scripts (survey, metafor, haven and their dependencies), with the exact
+# versions that produced the committed results. To reproduce: install R 4.5.2 and these versions,
+# e.g. remotes::install_version("survey", "4.4-8").
+R 4.5.2
+bit 4.6.0
+bit64 4.6.0-1
+cli 3.6.5
+clipr 0.8.0
+cpp11 0.5.3
+crayon 1.5.3
+DBI 1.2.3
+digest 0.6.39
+forcats 1.0.1
+glue 1.8.0
+haven 2.5.5
+hms 1.1.4
+lattice 0.22-9
+lifecycle 1.0.5
+magrittr 2.0.4
+mathjaxr 2.0-0
+Matrix 1.7-4
+metadat 1.4-0
+metafor 4.8-0
+minqa 1.2.8
+mitools 2.4
+nlme 3.1-168
+numDeriv 2016.8-1.1
+pbapply 1.7-2
+pillar 1.11.1
+pkgconfig 2.0.3
+prettyunits 1.2.0
+progress 1.2.3
+R6 2.6.1
+Rcpp 1.1.1
+RcppArmadillo 15.2.3-1
+readr 2.1.6
+rlang 1.1.7
+survey 4.4-8
+survival 3.8-6
+tibble 3.3.1
+tidyselect 1.2.1
+tzdb 0.5.0
+utf8 1.2.6
+vctrs 0.7.2
+vroom 1.7.0
+withr 3.0.2

@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pandas>=2.2"]
+# [tool.uv]
+# exclude-newer = "2026-12-07T00:00:00Z"
 # ///
 """Four-population NHANES flow summary (Table S4); calculated counts and paper references kept distinct.
 Run: uv run scripts/23_population_flow.py
