@@ -1,35 +1,36 @@
 # NHANES platelet step
 
-Analysis code for the paper *An unexplained 10% fall in NHANES platelet counts in 2009–2010 can inflate trends in platelet-based fibrosis scores*.
+Analysis code for the paper *Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010*.
 
-Mean platelet counts in NHANES fall by about 10% between the 2007–2008 and 2009–2010 cycles. The fall is seen in adults and children and at every age, and it is not explained by the other blood counts. FIB-4 and other fibrosis scores divide by the platelet count, so the fall raises the share of people with high scores. This repository measures the fall, corrects for it under several assumptions, and shows how much of the published rise in high FIB-4 it explains. It also reproduces two published NHANES trend analyses (Lee et al.; Gopalkrishnan et al.) and applies the same correction to them.
+Mean platelet counts in NHANES fell by about 10% between the 2007–2008 and 2009–2010 cycles, by a similar amount in adults and children, without change in adult AST or ALT and without explanation in the survey documentation. FIB-4 and related fibrosis scores treat a lower platelet count as worse liver disease, so a shift in measured platelets changes the estimated prevalence of high scores. This repository characterizes the step and estimates how sensitive trends in high FIB-4 are to hypothetical rescaling of platelet counts from 2009 onward. It also approximately reproduces two published NHANES trend analyses (Gopalkrishnan et al., the worked example in the paper; and Lee et al., in the supplement).
 
-The cause of the fall is not known. The correction is a sensitivity analysis, not a claim that the fall is a measurement error.
+The cause of the step is not known. Rescaling is a counterfactual sensitivity analysis, not a validated calibration or an estimate of measurement error.
 
 ## Requirements
 
-- **Python 3.11 or later**, run through [uv](https://docs.astral.sh/uv/). Each Python script lists its own packages at the top (pandas, numpy, matplotlib, scipy, statsmodels and, for downloads, requests), and `uv run` installs them.
-- **R 4.3 or later** with the packages `survey` and `metafor` (`splines` comes with R). The results in this repository were made with R 4.5.2, survey 4.4-8 and metafor 4.8.
+- **Python 3.11 or later**, run through [uv](https://docs.astral.sh/uv/). Each Python script lists its packages at the top, and `uv run` installs them. Package resolution is fixed to 7 December 2026 (`exclude-newer` in each script), so a later run gets the same versions. The committed results were made with slightly earlier versions; rerunning the Python steps with the fixed versions reproduces them to floating-point rounding (differences below 10⁻¹¹), except one weighted 90th percentile of platelets in Step 10 (2009–2010: 320.0 against 319.8) that depends on how tied values are sorted and is not used in the paper.
+- **R 4.5.2** with `survey`, `metafor` and `haven`. [`R_packages.txt`](R_packages.txt) lists the exact versions of these packages and their dependencies that produced the committed results.
 - **GNU make**.
 - About 2 GB of disk space for the raw data, and 8–16 GB of RAM for the paired replicate-weight steps (12b, 14b, 22).
 
 ## Data
 
-All data are public NHANES files from the CDC, years 1999–2018, plus the 2017–March 2020 pre-pandemic files.
+All data are public NHANES files from the CDC: 1999–2018 and the 2017–March 2020 prepandemic files.
 
 ```
 make download
 ```
 
-This fetches the 1999–2018 files into `nhanes_data/raw/<year>/`. The pre-pandemic files (`P_DEMO`, `P_ALQ`, `P_BIOPRO`, `P_CBC`, `P_HEPBD`, `P_HEPC`) are used only by Steps 17 and 25. Download them from the CDC's 2017–March 2020 page into `nhanes_data/raw/2017P/`.
+This fetches the files into `nhanes_data/raw/<cycle>/` (`2017P/` for the prepandemic files). Their SHA-256 checksums are listed in Supplementary Table S1 and checked by `make paper`.
 
 The raw data and the participant-level files that the scripts make are not tracked by git. Everything under `results/` that is tracked is aggregated output.
 
 ## Running
 
 ```
-make            # every step, in order
-make step13     # one step
+make            # every analysis step, in order
+make step20     # one step with its lettered sub-steps (20, 20b-20f)
+make paper      # supplement and Figures 1-2, built from results/ into paper/build/
 make check      # list result files that differ from the committed versions
 ```
 
@@ -44,61 +45,82 @@ uv run scripts/09c_build_population.py --approve-candidate-rules --scenario fast
 
 The Makefile does not pass this flag for you.
 
+## Paper → code
+
+| Paper item | Step(s) |
+|---|---|
+| Table 1; Supplementary Tables S6A–B | 18 |
+| Table 2; Figure 1; Supplementary Tables S3, S5A–E | 02, 04, 06, 07, 15, 19, 19b, 25 |
+| Table 3; Figure 2A, 2C; Supplementary Tables S13–S14 | 20b (ages 35–65: 20e) |
+| Figure 2B | 20e |
+| Table 4 (Gopalkrishnan et al.); Supplementary Tables S6C–D, S8d–e | 17a–17c, 24, 25b, 20d |
+| Supplementary Table S1 (files and checksums) | 01, 09a |
+| Supplementary Table S4 (participant flow and completeness) | 23, 23b |
+| Supplementary Tables S5F–H, S12 (robustness of the step) | 19c, 10 |
+| Supplementary Tables S6E, S8b–c (Lee et al. reproduction) | 09c, 09d, 11c, 12b, 21, 22 |
+| Supplementary Table S6F (Lee et al., standardized) | 21b |
+| Supplementary Tables S7a–d (rescaling factors) | 08 |
+| Supplementary Tables S8a, S10 (all-adult sensitivity, other scores) | 13, 14b, 20 |
+| Supplementary Table S11 (adults reclassified by rescaling) | 20c |
+| Supplementary Tables S15–S16 (uncertainty, design audit) | 20d |
+| Supplementary Table S18 (liver stiffness) | 20f |
+
+Supplementary Table S17 gives the same map by script.
+
 ## Steps
 
-| Step | What it does | Paper |
-|---|---|---|
-| 01, 09a | Download the CDC files | |
-| 02–04 | Platelet means and percentiles by cycle, adults and children | Figure 1A |
-| 05, 05b | Breakpoint search; check against the R `survey` package | |
-| 06 | Age/sex-standardised platelet means | |
-| 07 | Other blood counts (haemoglobin, white cells, MPV and so on) by cycle | Figure 1C |
-| 08 | Correction factors: the primary one (×1.106 from 2009, the size of the adult 2007–08 → 2009–10 step) and the alternatives | Tables S7b–S7d |
-| 09b–09e | Harmonise variables; build the Lee et al. cohort; reproduce their FIB-4 results | |
-| 10 | AST and ALT by cycle | |
-| 11a–11c | FIB-4 under each correction scenario; unadjusted and adjusted margins | Figure S1 |
-| 12, 12b | Change in high FIB-4 from 1999–2002 to 2015–2018, with paired replicate-weight CIs; `12b cap80` caps age at 80 | Table 2A, Table S8B |
-| 13 | All adults: age-standardised high-FIB-4 prevalence and the share of the rise removed by the correction | Figure 2, Table S7a |
-| 14a, 14b | Four scores (FIB-4, APRI, NFS, Forns) | Table 3 |
-| 15 | Change at every cycle boundary, adults and children | Figure 1B, Table S5B |
-| 16a–16c | Gopalkrishnan et al., 1999–2018 cohort, and the correction applied to it | |
-| 17a, 17b | Gopalkrishnan et al. main analysis, 1999–March 2020 | Table 2B, Tables S4, S6C, S8D |
-| 17c | Gopalkrishnan et al.: difference between drinking groups, ages 35–65, other alcohol-frequency values, cohort characteristics, converted 2017–March 2020 chemistry | Table 4, Tables S6D, S8e |
-| 18 | Study population tables (`18 … lee`, `18 … gop` for the two published cohorts) | Table 1, Tables S6A/S6B |
-| 19, 19b | Platelet step: age bands, all blood counts at every boundary, prediction interval and random cycle-effect model | Tables S3, S5A, S5C |
-| 19c | Platelet step robustness: percentile ratios, AST/ALT at the boundary, platelet-free part of FIB-4, simultaneous CIs and cycle-level models, season, pregnancy and sampling units | Tables S5F–H, S12 |
-| 20 | FIB-4 sensitivity analyses: single boundary, age capping, finer standardisation, other endpoints | Table S8A |
-| **20b** | **Primary analysis**: all adults, age capped at 80 in every cycle; by period and cycle, decline needed for 25/50/75% attenuation, age bands | Figure 2A, 2C, Table 3, Tables S13–S14 |
-| 20c | All adults with age as recorded: partial recovery, reverse scale, reclassified band, decline needed | Table S11 |
-| 20d | Uncertainty of the multiplier and of the CDC chemistry equations; survey-design audit | Tables S15–S16 |
-| 20e | Adults aged 35–65 | Figure 2B, Table 3 |
-| 20f | 2017–2018 liver stiffness by FIB-4 group (exploratory) | Table S18 |
-| 21 | Logit CIs for the Lee et al. group margins | Figure S1 |
-| 21b | Lee et al. groups standardized to one common population | Table S6F |
-| 22 | Lee et al. fasting subsample | Table S8C |
-| 23 | Participant flow for every cohort, by period | Table S4 |
-| 23b | Completeness by two-year cycle | Table S4B |
-| 24 | Gopalkrishnan et al., age > 45, with logit CIs | Table S6C |
-| 25 | Adult platelets in the 2017–March 2020 files against 2015–2016 | |
-| 25b | Gopalkrishnan et al. with the partial recovery of counts in 2017–March 2020 | |
+| Step | What it does |
+|---|---|
+| 01, 09a | Download the CDC files |
+| 02–04 | Platelet means and percentiles by cycle, adults and children; check against published CDC figures |
+| 05, 05b | Breakpoint search; check against the R `survey` package |
+| 06 | Age- and sex-standardised platelet means |
+| 07 | Other blood counts (haemoglobin, white cells, MPV and so on) by cycle |
+| 08 | Rescaling factors: the boundary-based factor (×1.106 from 2009, the adult 2007–08 → 2009–10 step) and the alternatives |
+| 09b–09e | Harmonise variables; build the Lee et al. cohort; reproduce their FIB-4 results |
+| 10 | AST and ALT by cycle |
+| 11a–11c | FIB-4 under each rescaling scenario; unadjusted and adjusted margins (Lee et al. groups) |
+| 12, 12b | Lee et al. groups: change from 1999–2002 to 2015–2018 with paired replicate-weight CIs; `12b cap80` caps age at 80 |
+| 13 | All adults, age as recorded: age-standardised prevalence of FIB-4 > 2.67 and attenuation under rescaling; `13_validate_course_project.py` compares it with an earlier benchmark |
+| 14a, 14b | Other platelet-based scores (APRI, NFS, Forns) |
+| 15 | Change at every cycle boundary, adults and children |
+| 16a–16c | Gopalkrishnan et al., 1999–2018 cohort (earlier version of the worked example) |
+| 17a–17c | Gopalkrishnan et al., 1999–March 2020 (worked example): cohort, prevalence, difference between drinking groups, sensitivity analyses |
+| 18 | Study population tables (all adults and the two published cohorts) |
+| 19, 19b, 19c | Platelet step: age bands, all blood counts at every boundary, random cycle-effect model; robustness (percentiles, platelet-free part of FIB-4, simultaneous CIs, season, pregnancy, sampling units) |
+| 20 | All adults: sensitivity analyses (single boundary, age capping, finer standardisation, other endpoints) |
+| **20b** | **Primary analysis**: all adults, age capped at 80 in every cycle; by period and cycle; decline needed for 25/50/75% attenuation; age bands |
+| 20c | All adults with age as recorded: further scenarios and the adults reclassified by rescaling |
+| 20d | Uncertainty of the multiplier and of the CDC chemistry equations; survey-design audit |
+| 20e | Adults aged 35–65 |
+| 20f | 2017–2018 liver stiffness by FIB-4 group (exploratory) |
+| 21, 21b | Lee et al.: logit CIs for the group margins; groups standardized to one common population |
+| 22 | Lee et al.: fasting subsample |
+| 23, 23b | Participant flow for every cohort; completeness by two-year cycle |
+| 24 | Gopalkrishnan et al., age > 45, with logit CIs |
+| 25, 25b | Adult platelets in the 2017–March 2020 files; Gopalkrishnan et al. with the partial recovery of counts |
 
-Each step writes to `results/<step>_<name>/`; lettered sub-steps (19c, 20b–20f and so on) have their own folders and run with their parent step (`make step20` runs 20 and 20b–20f). Most folders contain a methods or notes file that describes the design choices.
+Each step writes only to `results/<step>_<name>/`, and most folders contain a methods or notes file that describes the design choices. Lettered sub-steps run with their parent step.
 
 ## Methods in brief
 
 - **Survey design.** All estimates use the NHANES strata, PSUs and MEC weights. Pooled weights follow NCHS rules (1999–2002 uses `WTMEC4YR`). Strata with one PSU use `survey.lonely.psu = "adjust"`.
-- **Confidence intervals.** These use *t* on the design degrees of freedom. Differences between periods, and the share of a change removed by the correction, use paired jackknife replicate weights, so the corrected and uncorrected estimates share one variance calculation.
-- **Correction.** Platelet counts from 2009–2010 onward are multiplied by a factor, then the scores are recomputed. The primary factor (1.106) equals the adult 2007–08 → 2009–10 step. The other factors assume that 0–100% of the step is unrelated to liver disease.
+- **Confidence intervals.** These use *t* on the design degrees of freedom. Rescaled and unrescaled estimates come from the same participants, so attenuation and differences between groups use paired jackknife replicate weights.
+- **Rescaling.** Platelet counts from 2009–2010 onward are multiplied by 1/(1 − *d*) for assumed measurement-related declines *d* from 0% to 13% (the sensitivity curve, the main result), or by fixed scenario factors such as the boundary-based ×1.106. Scores are then recomputed.
+- **Chemistry.** 2017–2018 AST and ALT are converted to the earlier scale with the published CDC crossover equations in the primary analysis; results with values as measured are reported alongside.
 - **SAS zeros.** SAS transport files store zero as about 5 × 10⁻⁷⁹, so weights are tested with `≥ 1e-70`, not `> 0`.
 
 ## Layout
 
 ```
-scripts/       analysis code, numbered by step
-results/       aggregated outputs, one folder per step
-literature/    extraction table for the two reanalysed papers
-nhanes_data/   raw CDC files (not tracked)
-Makefile       runs the steps in order
+scripts/        analysis code, numbered by step
+results/        aggregated outputs, one folder per step
+paper/          builds the supplement and Figures 1-2 from results/ (make paper)
+  inputs/       recorded download checksums used by Supplementary Table S1
+literature/     extraction table and published estimates for the two reanalysed papers
+nhanes_data/    raw CDC files (not tracked)
+R_packages.txt  exact R package versions
+Makefile        runs the steps in order
 ```
 
 ## Licence and citation

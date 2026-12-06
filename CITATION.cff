@@ -9,8 +9,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/myoussefa96/nhanes-platelet-step"
 abstract: >-
-  Analysis code for the paper "An unexplained 10% fall in NHANES platelet
-  counts in 2009–2010 can inflate trends in platelet-based fibrosis scores".
+  Analysis code for the paper "Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010".
 keywords:
   - NHANES
   - platelet count
@@ -18,7 +17,7 @@ keywords:
   - survey analysis
 preferred-citation:
   type: article
-  title: "An unexplained 10% fall in NHANES platelet counts in 2009–2010 can inflate trends in platelet-based fibrosis scores"
+  title: "Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010"
   authors:
     - family-names: Abdelhamid
       given-names: M. Youssef
