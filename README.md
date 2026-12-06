@@ -63,16 +63,26 @@ The Makefile does not pass this flag for you.
 | 15 | Change at every cycle boundary, adults and children | Figure 1B, Table S5B |
 | 16a–16c | Gopalkrishnan et al., 1999–2018 cohort, and the correction applied to it | |
 | 17a, 17b | Gopalkrishnan et al. main analysis, 1999–March 2020 | Table 2B, Tables S4, S6C, S8D |
+| 17c | Gopalkrishnan et al.: difference between drinking groups, ages 35–65, other alcohol-frequency values, cohort characteristics, converted 2017–March 2020 chemistry | Table 4, Tables S6D, S8e |
 | 18 | Study population tables (`18 … lee`, `18 … gop` for the two published cohorts) | Table 1, Tables S6A/S6B |
 | 19, 19b | Platelet step: age bands, all blood counts at every boundary, prediction interval and random cycle-effect model | Tables S3, S5A, S5C |
+| 19c | Platelet step robustness: percentile ratios, AST/ALT at the boundary, platelet-free part of FIB-4, simultaneous CIs and cycle-level models, season, pregnancy and sampling units | Tables S5F–H, S12 |
 | 20 | FIB-4 sensitivity analyses: single boundary, age capping, finer standardisation, other endpoints | Table S8A |
+| **20b** | **Primary analysis**: all adults, age capped at 80 in every cycle; by period and cycle, decline needed for 25/50/75% attenuation, age bands | Figure 2A, 2C, Table 3, Tables S13–S14 |
+| 20c | All adults with age as recorded: partial recovery, reverse scale, reclassified band, decline needed | Table S11 |
+| 20d | Uncertainty of the multiplier and of the CDC chemistry equations; survey-design audit | Tables S15–S16 |
+| 20e | Adults aged 35–65 | Figure 2B, Table 3 |
+| 20f | 2017–2018 liver stiffness by FIB-4 group (exploratory) | Table S18 |
 | 21 | Logit CIs for the Lee et al. group margins | Figure S1 |
+| 21b | Lee et al. groups standardized to one common population | Table S6F |
 | 22 | Lee et al. fasting subsample | Table S8C |
 | 23 | Participant flow for every cohort, by period | Table S4 |
+| 23b | Completeness by two-year cycle | Table S4B |
 | 24 | Gopalkrishnan et al., age > 45, with logit CIs | Table S6C |
 | 25 | Adult platelets in the 2017–March 2020 files against 2015–2016 | |
+| 25b | Gopalkrishnan et al. with the partial recovery of counts in 2017–March 2020 | |
 
-Each step writes to `results/<step>_<name>/`. Most folders contain a methods or notes file that describes the design choices.
+Each step writes to `results/<step>_<name>/`; lettered sub-steps (19c, 20b–20f and so on) have their own folders and run with their parent step (`make step20` runs 20 and 20b–20f). Most folders contain a methods or notes file that describes the design choices.
 
 ## Methods in brief
 
