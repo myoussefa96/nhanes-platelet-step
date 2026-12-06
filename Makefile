@@ -127,11 +127,13 @@ step16: $(HARM)
 	$(R) scripts/16c_gopalkrishnan_platelet_impact.R
 
 # Gopalkrishnan main analysis 1999-March 2020 (P_ files in nhanes_data/raw/2017P);
-# 16c applies the Step 8 correction to the Step 17 cohort
+# 16c applies the Step 8 correction to the Step 17 cohort; 17c: group differences, ages 35-65,
+# alcohol-frequency values, cohort characteristics, converted 2017-March 2020 chemistry
 step17: $(HARM)
 	$(PY) scripts/17a_gopalkrishnan_main_prepare.py
 	$(R) scripts/17b_gopalkrishnan_main_survey.R
 	$(R) scripts/16c_gopalkrishnan_platelet_impact.R 17_gopalkrishnan_main 2013-2020
+	$(R) scripts/17c_gopalkrishnan_sensitivity.R
 
 # Table 1 (all adults) and Tables S6A (lee) and S6B (gop); reads Step 14a and 16a outputs
 step18: $(SCORES)
@@ -140,31 +142,49 @@ step18: $(SCORES)
 	$(R) scripts/18_study_population_table1.R gop
 
 # Platelet-step corroboration (P4, P7, P11 = Tables S3A/S3B, P14a prediction interval; 19b: P14b random cycle-effect model); raw DEMO and CBC files
-step19:
+# 19c: percentile ratios, AST/ALT at the boundary, platelet-free part of FIB-4, simultaneous CIs and
+# cycle-level models, season/pregnancy/PSU checks; reads Steps 09, 13, 14a and 15 outputs
+step19: $(SCORES)
 	$(R) scripts/19_platelet_discontinuity_extras.R
 	$(R) scripts/19b_platelet_random_effects.R
+	$(R) scripts/19c_platelet_step_robustness.R
 
 # FIB-4 sensitivity analyses (P2c single boundary, P5 age cap, P15 finer standardisation, P16 endpoints; Table S8A);
-# reads the Step 9 population, Step 8 scenarios and Step 13 results
-step20: $(POP)
+# reads the Step 9 population, Step 8 scenarios and Step 13 results.
+# 20b: primary all-adult analysis, age capped at 80 (reads Steps 02, 08, 09, 13, 15)
+# 20c: age as recorded: partial recovery, reverse scale, reclassified band, by cycle, decline needed (Steps 02, 08, 09, 13, 14a)
+# 20d: multiplier and crossover-equation uncertainty, design audit (Steps 08, 09, 13, 14a, 15, 17, 17c, 20b)
+# 20e: ages 35-65 (Steps 08, 09, 13, 15); 20f: 2017-2018 elastography (Steps 08, 09; raw LUX_J, BMX_J, DIQ_J)
+step20: $(POP) $(SCORES) $(GOP17)
 	$(R) scripts/20_fib4_sensitivity_analysis.R
+	$(R) scripts/20b_primary_age_capped.R
+	$(R) scripts/20c_scenarios_age_as_recorded.R
+	$(R) scripts/20d_uncertainty_and_audit.R
+	$(R) scripts/20e_ages_35_65.R
+	$(R) scripts/20f_elastography.R
 
 # P8: logit CIs for the Lee et al. Figure 2 / Figure S1 margins; reads Step 11c (needs se_pp)
-step21:
+# 21b: Lee et al. cohort, margins standardized to one common population; reads Steps 08 and 09
+step21: $(POP)
 	$(R) scripts/21_p8_logit_figure2_CIs.R
+	$(R) scripts/21b_lee_standardized.R
 
 # P9: Lee et al. fasting subsample (fasting MetS and weights), paired JKn changes and share removed
 step22: $(FAST)
 	$(R) scripts/22_p9_fasting_paired_jkn.R
 
 # Population flow for all four cohorts (Table S4); reads raw DEMO, Steps 9, 16a and 17a
-step23: $(HARM) $(GOP17)
+# 23b: completeness by two-year cycle; reads Step 09
+step23: $(HARM) $(GOP17) $(POP)
 	$(PY) scripts/23_population_flow.py
+	$(R) scripts/23b_completeness_by_cycle.R
 
 # Gopalkrishnan main cohort, age > 45: prevalence with logit 95% CIs (Table S6C); reads Step 17a participants
 step24: $(GOP17)
 	$(R) scripts/24_s6c_gopalkrishnan_age45_logit_ci.R
 
 # Adult platelets in the 2017-March 2020 pre-pandemic files vs 2015-2016; raw P_DEMO/P_CBC and 2015 files
-step25:
+# 25b: Gopalkrishnan et al. under partial recovery in 2017-March 2020; reads Steps 08, 17 and 25
+step25: $(GOP17)
 	$(R) scripts/25_prepandemic_platelets.R
+	$(R) scripts/25b_gopalkrishnan_partial_recovery.R
