@@ -9,7 +9,7 @@ The cause of the step is not known. Rescaling is a counterfactual sensitivity an
 ## Requirements
 
 - **Python 3.11 or later**, run through [uv](https://docs.astral.sh/uv/). Each Python script lists its packages at the top, and `uv run` installs them. Package resolution is fixed to 7 December 2026 (`exclude-newer` in each script), so a later run gets the same versions. The committed results were made with slightly earlier versions; rerunning the Python steps with the fixed versions reproduces them to floating-point rounding (differences below 10⁻¹¹), except one weighted 90th percentile of platelets in Step 10 (2009–2010: 320.0 against 319.8) that depends on how tied values are sorted and is not used in the paper.
-- **R 4.5.2** with `survey`, `metafor` and `haven`. [`R_packages.txt`](R_packages.txt) lists the exact versions of these packages and their dependencies that produced the committed results.
+- **R 4.5.2** with `survey`, `metafor` and `haven`. [`R_packages.txt`](R_packages.txt) lists the exact versions of these packages and their dependencies used for the current results.
 - **GNU make**.
 - About 2 GB of disk space for the raw data, and 8–16 GB of RAM for the paired replicate-weight steps (12b, 14b, 22).
 

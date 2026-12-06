@@ -1,6 +1,7 @@
 # R packages used by the R scripts (survey, metafor, haven and their dependencies), with the exact
-# versions that produced the committed results. To reproduce: install R 4.5.2 and these versions,
-# e.g. remotes::install_version("survey", "4.4-8").
+# versions used for the current results. Steps 05b and 15 were first run with R 4.3.3 (see their
+# session_info.txt); rerunning them with these versions gives the same values to rounding (< 1e-11).
+# To reproduce: install R 4.5.2 and these versions, e.g. remotes::install_version("survey", "4.4-8").
 R 4.5.2
 bit 4.6.0
 bit64 4.6.0-1
