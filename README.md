@@ -1,4 +1,4 @@
-# NHANES platelet artefact
+# NHANES platelet step
 
 Analysis code for the paper *An unexplained 10% fall in NHANES platelet counts in 2009–2010 can inflate trends in platelet-based fibrosis scores*.
 

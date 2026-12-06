@@ -241,11 +241,11 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     (OUT/'population_flow.svg').write_text('\n'.join(svg),encoding='utf-8')
     pd.DataFrame(rows).to_csv(OUT/'population_flow_counts.csv',index=False)
-    # Paper Table S4 reference totals are annotations, NOT used to overwrite calculated counts.
-    pd.DataFrame([{'population':'All adults','published_reference_n':48820},
-                  {'population':'Lee','published_reference_n':43057},
-                  {'population':'Gopalkrishnan sensitivity','published_reference_n':44109},
-                  {'population':'Gopalkrishnan main','published_reference_n':46859}]).to_csv(OUT/'published_reference_totals_to_verify.csv',index=False)
+    # Totals quoted in the manuscript (Results and Table S4), to check against the calculated counts; not used to overwrite them.
+    pd.DataFrame([{'population':'All adults','manuscript_n':48820},
+                  {'population':'Lee','manuscript_n':43083},
+                  {'population':'Gopalkrishnan sensitivity','manuscript_n':44109},
+                  {'population':'Gopalkrishnan main','manuscript_n':46859}]).to_csv(OUT/'manuscript_totals_to_verify.csv',index=False)
     s4 = s4_period_counts(); s4.to_csv(OUT/'s4_period_counts_long.csv', index=False)
     wide = s4.pivot_table(index=['cohort','stage_order','stage'], columns='period', values='n', aggfunc='sum', sort=False)
     wide = wide[[p for p in PERIODS+ERAS if p in wide.columns]].astype('Int64'); wide['total'] = wide.sum(axis=1)
