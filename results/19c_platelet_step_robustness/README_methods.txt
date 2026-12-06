@@ -1,0 +1,6 @@
+Step 19c: robustness of the 2007-2008 -> 2009-2010 platelet step. Code: scripts/19c_platelet_step_robustness.R (make step19).
+percentile_ratios.csv: weighted percentile (lower empirical quantile) ratios 2009-2010 / 2007-2008; log-ratio variance = sum of JKn variances of the two independent cycles; t on summed df. k = age x AST / sqrt(ALT), measured chemistry, top decile defined within each cycle with full-sample weights.
+ast_alt_boundary.csv: AST and ALT difference 2009-2010 minus 2007-2008 in the all-adult FIB-4 cohort (pregnant retained), unadjusted and adjusted for linear age and sex, WTMEC2YR, t on design df.
+platelet_free_component.csv: min(age,80) x AST / sqrt(ALT) by cycle, WTMEC2YR, svyquantile CIs; percent change 2007-08 -> 2009-10 on the log scale, cycles independent.
+boundaries_simultaneous.csv: Bonferroni over 9 boundaries (Step 15 age/sex model). cycle_model_comparison.csv: GLS on cycle log means (WTMEC2YR, design SE), diagonal covariance. Descriptive: the 2009 boundary was identified from these data.
+season_pregnancy_psu.csv: 2007-08 vs 2009-10, svyglm log(platelets) ~ post + age band + sex, strata nested in cycle; RIDEXMON 1 = Nov-Apr, 2 = May-Oct; RIDEXPRG = 1 excluded; leave-one-PSU-out point estimates; PSU-level weighted means.
