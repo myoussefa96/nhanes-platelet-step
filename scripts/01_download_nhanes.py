@@ -29,7 +29,7 @@ FILES = {
     2011: ["DEMO_G", "BIOPRO_G", "CBC_G"],
     2013: ["DEMO_H", "BIOPRO_H", "CBC_H"],
     2015: ["DEMO_I", "BIOPRO_I", "CBC_I"],
-    2017: ["DEMO_J", "BIOPRO_J", "CBC_J"],
+    2017: ["DEMO_J", "BIOPRO_J", "CBC_J", "LUX_J"],  # LUX_J: elastography (Step 20f)
 }
 
 
