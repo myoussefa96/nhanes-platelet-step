@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # S6C: Gopalkrishnan main 1999-March 2020, age strictly >45,
 # survey-weighted high-FIB4 prevalence with logit-type 95% CIs.
-# Run: Rscript scripts/24_s6c_gopalkrishnan_age45_logit_ci.R
+# Run: Rscript scripts/24_gopalkrishnan_age45_logit_ci.R
 suppressPackageStartupMessages(library(survey))
 args <- grep('^--file=', commandArgs(FALSE), value=TRUE)
 if (!length(args)) stop('Run with Rscript')
@@ -45,14 +45,14 @@ if (nrow(res)!=12 || any(!is.finite(res$prevalence_pct)) ||
     any(!is.finite(res$ci_low_pct)) || any(!is.finite(res$ci_high_pct)) ||
     any(res$ci_low_pct>res$prevalence_pct | res$ci_high_pct<res$prevalence_pct))
   stop('Invalid S6C estimates')
-out <- file.path(root,'results','24_supplementary_tables')
+out <- file.path(root,'results','24_gopalkrishnan_age45')
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
-write.csv(res,file.path(out,'s6c_gopalkrishnan_age_gt45_logit_ci.csv'),row.names=FALSE)
+write.csv(res,file.path(out,'gopalkrishnan_age_gt45_logit_ci.csv'),row.names=FALSE)
 writeLines(c('Gopalkrishnan Step 17 main cohort, 1999-March 2020.',
  'Age >45 is strictly greater than 45; high_fib4 and its age-dependent cutoff are inherited from Step 17a.',
  'Separate hepatitis missingness conventions retained; exclude_positive_only is the main sensitivity convention.',
  'Survey design uses year-specific strata, PSUs and Step 17a era weights.',
  '95% logit-type CIs computed by survey::svyciprop(method="logit") on survey subpopulations.',
  'This script estimates raw prevalence, not paired platelet-correction effects.'),
- file.path(out,'s6c_methods.txt'))
+ file.path(out,'methods.txt'))
 cat('Wrote ',nrow(res),' S6C rows to ',out,'\n',sep='')

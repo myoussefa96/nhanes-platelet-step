@@ -5,6 +5,7 @@
 #                   but rebuilds missing participant-level files (git-ignored) first
 #   make download   fetch the raw CDC files (network)
 #   make check      list result files that changed compared with git
+#   make paper      build the supplement and Figures 1-2 from results/ into paper/build/
 #
 # Run without -j: `make` relies on the order of the steps listed in `all`.
 
@@ -24,7 +25,7 @@ SCENARIOS := results/08_correction_factors/sensitivity_scenarios.csv
 STEPS := step02 step03 step04 step05 step05b step06 step07 step08 step09 \
          step10 step11 step12 step13 step14 step15 step16 step17 step18 step19 step20 step21 step22 step23 step24 step25
 
-.PHONY: all download check $(STEPS)
+.PHONY: all download check paper $(STEPS)
 .NOTPARALLEL:
 
 all: $(STEPS)
@@ -35,6 +36,11 @@ download:
 
 check:
 	git status --short results
+
+# Supplement (paper/build/supplement.md) and Figures 1-2 (paper/build/figures/): read results/ only
+paper:
+	$(PY) paper/build_supplement.py
+	$(PY) paper/make_figures.py
 
 # --- participant-level files (git-ignored): built only when missing or out of date
 
@@ -53,7 +59,7 @@ $(SCORES): $(POP)
 $(GOP): $(HARM)
 	$(PY) scripts/16a_gopalkrishnan_prepare.py
 
-# Lee et al. fasting-subsample cohort (P9); 09c also needs --approve-candidate-rules
+# Lee et al. fasting-subsample cohort (Step 22); 09c also needs --approve-candidate-rules
 $(FAST): $(HARM)
 	$(PY) scripts/09c_build_population.py --scenario fasting
 
@@ -78,7 +84,7 @@ step05b:
 	$(R) scripts/05b_validate_survey.R
 
 step06:
-	$(PY) scripts/06_standarisation.py
+	$(PY) scripts/06_standardisation.py
 
 step07:
 	$(PY) scripts/07_cbc_controls.py
@@ -163,15 +169,15 @@ step20: $(POP) $(SCORES) $(GOP17)
 	$(R) scripts/20e_ages_35_65.R
 	$(R) scripts/20f_elastography.R
 
-# P8: logit CIs for the Lee et al. Figure 2 / Figure S1 margins; reads Step 11c (needs se_pp)
+# Step 21: logit CIs for the Lee et al. Figure 2 / Figure S1 margins; reads Step 11c (needs se_pp)
 # 21b: Lee et al. cohort, margins standardized to one common population; reads Steps 08 and 09
 step21: $(POP)
-	$(R) scripts/21_p8_logit_figure2_CIs.R
+	$(R) scripts/21_lee_logit_cis.R
 	$(R) scripts/21b_lee_standardized.R
 
-# P9: Lee et al. fasting subsample (fasting MetS and weights), paired JKn changes and share removed
+# Step 22: Lee et al. fasting subsample (fasting MetS and weights), paired JKn changes and share removed
 step22: $(FAST)
-	$(R) scripts/22_p9_fasting_paired_jkn.R
+	$(R) scripts/22_lee_fasting_paired_jkn.R
 
 # Population flow for all four cohorts (Table S4); reads raw DEMO, Steps 9, 16a and 17a
 # 23b: completeness by two-year cycle; reads Step 09
@@ -181,7 +187,7 @@ step23: $(HARM) $(GOP17) $(POP)
 
 # Gopalkrishnan main cohort, age > 45: prevalence with logit 95% CIs (Table S6C); reads Step 17a participants
 step24: $(GOP17)
-	$(R) scripts/24_s6c_gopalkrishnan_age45_logit_ci.R
+	$(R) scripts/24_gopalkrishnan_age45_logit_ci.R
 
 # Adult platelets in the 2017-March 2020 pre-pandemic files vs 2015-2016; raw P_DEMO/P_CBC and 2015 files
 # 25b: Gopalkrishnan et al. under partial recovery in 2017-March 2020; reads Steps 08, 17 and 25

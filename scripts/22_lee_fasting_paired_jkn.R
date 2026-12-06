@@ -1,12 +1,12 @@
-# Step 22 P9: fasting-subsample adjusted predictive margins and paired JKn endpoint changes.
-# Run: Rscript scripts/22_p9_fasting_paired_jkn.R
+# Step 22: Lee et al. fasting-subsample adjusted predictive margins and paired JKn endpoint changes.
+# Run: Rscript scripts/22_lee_fasting_paired_jkn.R
 suppressPackageStartupMessages(library(survey))
 args <- commandArgs(FALSE)
 script <- sub('^--file=', '', grep('^--file=', args, value=TRUE)[1])
 root <- dirname(dirname(normalizePath(script)))
 infile <- file.path(root,'results/09_reproduce_fib4/participants_analysis_population_fasting.csv')
 scfile <- file.path(root,'results/08_correction_factors/sensitivity_scenarios.csv')
-outdir <- file.path(root,'results/22_p9_fasting'); dir.create(outdir,recursive=TRUE,showWarnings=FALSE)
+outdir <- file.path(root,'results/22_lee_fasting'); dir.create(outdir,recursive=TRUE,showWarnings=FALSE)
 if(!file.exists(infile) || !file.exists(scfile)) stop('Run 09c --scenario fasting and Step 08 first')
 d <- read.csv(infile,stringsAsFactors=FALSE); sc <- read.csv(scfile)
 fac <- sc$platelet_multiplier[sc$scenario=='boundary_86']
@@ -98,7 +98,7 @@ for(k in seq_along(groups)) {
     share_removed_display=display,df=a$df+b$df,
     ci_method='paired JKn covariance; t/delta 95%',stringsAsFactors=FALSE)
 }
-write.csv(do.call(rbind,shares),file.path(outdir,'P9_fasting_share_removed.csv'),row.names=FALSE,na='')
-write.csv(do.call(rbind,rows),file.path(outdir,'P9_fasting_adjusted_margins.csv'),row.names=FALSE)
-write.csv(do.call(rbind,changes),file.path(outdir,'P9_fasting_endpoint_changes.csv'),row.names=FALSE)
-message('Wrote P9 results. Check against paper targets: none/yes 1.37 (-0.20,2.95); nonheavy/yes 1.18 (0.01,2.35). Do not assume a match.')
+write.csv(do.call(rbind,shares),file.path(outdir,'fasting_share_removed.csv'),row.names=FALSE,na='')
+write.csv(do.call(rbind,rows),file.path(outdir,'fasting_adjusted_margins.csv'),row.names=FALSE)
+write.csv(do.call(rbind,changes),file.path(outdir,'fasting_endpoint_changes.csv'),row.names=FALSE)
+message('Wrote Step 22 results. Check against paper targets: none/yes 1.37 (-0.20,2.95); nonheavy/yes 1.18 (0.01,2.35). Do not assume a match.')

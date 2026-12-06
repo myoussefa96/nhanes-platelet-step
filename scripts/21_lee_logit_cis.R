@@ -1,12 +1,12 @@
-# Step 21 (P8): logit-scale confidence intervals for Lee-style Figure 2 and Figure S1.
-# Run: Rscript scripts/21_p8_logit_figure2_CIs.R
+# Step 21: logit-scale confidence intervals for the Lee et al. Figure 2 and Figure S1 group margins.
+# Run: Rscript scripts/21_lee_logit_cis.R
 # Input must contain design-based SE (percentage points) and design df for each margin.
 args <- commandArgs(FALSE)
 script_arg <- grep('^--file=', args, value=TRUE)
-if (length(script_arg) != 1L) stop('Run using Rscript scripts/21_p8_logit_figure2_CIs.R')
+if (length(script_arg) != 1L) stop('Run using Rscript scripts/21_lee_logit_cis.R')
 root <- dirname(dirname(normalizePath(sub('^--file=', '', script_arg))))
 input <- file.path(root, 'results', '11_fib4_sensitivity', 'adjusted_margins_mec.csv')
-outdir <- file.path(root, 'results', '21_p8_logit_CIs')
+outdir <- file.path(root, 'results', '21_lee_logit_cis')
 if (!file.exists(input)) stop('Missing ', input, '; run Step 11c first.')
 d <- read.csv(input, stringsAsFactors=FALSE, check.names=FALSE)
 required <- c('metric','platelet_scenario','chemistry','age_rule','pregnancy',
@@ -45,14 +45,14 @@ selected$figure <- ifelse(selected$platelet_scenario=='none','Figure 2','Figure 
 selected <- selected[order(match(selected$platelet_scenario,c('none','boundary_86')),
                            match(selected$period,periods),selected$alcohol,selected$mets),]
 dir.create(outdir,recursive=TRUE,showWarnings=FALSE)
-write.csv(selected,file.path(outdir,'P8_figure2_S1_logit_CIs.csv'),row.names=FALSE)
+write.csv(selected,file.path(outdir,'lee_figure2_S1_logit_cis.csv'),row.names=FALSE)
 for (scenario in c('none','boundary_86')) {
   x <- selected[selected$platelet_scenario==scenario,]
-  write.csv(x,file.path(outdir,paste0('P8_',if(scenario=='none') 'Figure2' else 'FigureS1',
-                                       '_logit_CIs.csv')),row.names=FALSE)
+  write.csv(x,file.path(outdir,paste0('lee_',if(scenario=='none') 'Figure2' else 'FigureS1',
+                                       '_logit_cis.csv')),row.names=FALSE)
 }
 check <- selected[selected$platelet_scenario=='none' & selected$alcohol=='heavy' &
                   selected$mets=='no' & selected$period=='2015-2018',]
 message(sprintf('Benchmark heavy/no-MetS, 2015-2018 (uncorrected): %.2f (%.2f to %.2f)%%; target 7.91 (2.57 to 21.84)%%',
                 check$estimate_pp,check$ci_lower_pp_logit,check$ci_upper_pp_logit))
-message('Wrote 60 P8 rows to ',outdir)
+message('Wrote 60 rows to ',outdir)
