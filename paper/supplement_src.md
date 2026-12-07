@@ -204,7 +204,7 @@ Sequential exclusions from all NHANES participants to each analytic sample; each
 
 \endgroup
 
-**H. 2007–2008 to 2009–2010 step by examination season, excluding pregnancy, and by sampling unit.** Survey regression of log platelets on cycle, age band and sex (strata nested in cycle). Season from `RIDEXMON` (1 = November–April, 2 = May–October). Leave-one-out: point estimate after dropping each primary sampling unit (PSU) of either cycle in turn. PSU means: weighted mean platelet count (×10⁹/L) of each PSU.
+**H. 2007–2008 to 2009–2010 step by examination season, excluding pregnancy, and by sampling unit.** Survey regression of log platelets on cycle, age band (6–11, 12–19, 20–39, 40–59, 60–79, ≥ 80 years) and sex (strata nested in cycle). Because age enters in bands rather than linearly as in Table S5B, the overall estimates differ slightly from Table S5B (for children by 0.2 percentage points). Season from `RIDEXMON` (1 = November–April, 2 = May–October). Leave-one-out: point estimate after dropping each primary sampling unit (PSU) of either cycle in turn. PSU means: weighted mean platelet count (×10⁹/L) of each PSU.
 
 \begingroup\footnotesize
 
@@ -254,14 +254,7 @@ Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1�
 
 \begingroup\footnotesize
 
-| Group | Published (%) | Reproduced (%) | As measured: no rescaling | As measured: rescaled | Converted: no rescaling | Converted: rescaled |
-|---|---|---|---|---|---|---|
-| No alcohol, no metabolic syndrome | 2.2 → 4.1 | 2.0 → 4.5 | 2.44 (0.84 to 4.04) | 0.90 (−0.37 to 2.18) | 2.99 (1.36 to 4.63) | 1.09 (−0.20 to 2.38) |
-| No alcohol, metabolic syndrome | 1.4 → 3.0 | 1.3 → 3.5 | 2.22 (1.20 to 3.25) | 0.80 (−0.12 to 1.71) | 2.69 (1.55 to 3.83) | 1.19 (0.29 to 2.09) |
-| Non-heavy alcohol, no metabolic syndrome | 1.4 → 2.1 | 1.5 → 2.0 | 0.57 (−0.22 to 1.35) | −0.07 (−0.66 to 0.53) | 0.93 (0.06 to 1.80) | 0.14 (−0.51 to 0.78) |
-| Non-heavy alcohol, metabolic syndrome | 1.2 → 2.0 | 1.0 → 2.5 | 1.49 (0.41 to 2.57) | 0.81 (−0.20 to 1.82) | 1.97 (0.83 to 3.10) | 0.83 (−0.19 to 1.86) |
-| Heavy alcohol, no metabolic syndrome | 2.4 → 5.2 | 1.9 → 7.8 | 5.89 (−3.16 to 14.95) | 1.22 (−4.56 to 7.00) | 6.71 (−2.28 to 15.71) | 1.47 (−4.35 to 7.28) |
-| Heavy alcohol, metabolic syndrome | 3.0 → 10.8 | 4.4 → 10.1 | 5.66 (−3.65 to 14.96) | 4.47 (−4.54 to 13.48) | 6.38 (−3.07 to 15.83) | 4.42 (−4.59 to 13.43) |
+{{S6E}}
 
 {{LEE_N}} participants (published 42,224); group sizes differed by up to {{LEE_N_MAXDIFF}}, and across 30 group-period estimates the mean absolute difference from the published values was {{LEE_F2_MAD}} points. Published heavy-alcohol changes: +2.8 (−3.7 to 9.2) without and +7.8 (−1.4 to 17.1) with metabolic syndrome. Rescaled CIs are conditional on the multiplier.
 
@@ -405,7 +398,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 
 \endgroup
 
-**Worked examples: selected sensitivity analyses (Table S8e).** The Lee et al. rows use converted 2017–2018 AST and ALT, or age capped at 80; the Gopalkrishnan et al. rows use eras ending in 2015–2018, as in the authors' supplement (2,343 increased consumers and 41,766 others; published 2,275 and 39,944). In that analysis the published values for other adults (1.5% to 2.7%) were not reproduced (ours 0.91% to 1.58%).
+**Worked examples: selected sensitivity analyses (Table S8e).** The Lee et al. rows use converted 2017–2018 AST and ALT, or age capped at 80; the Gopalkrishnan et al. rows use eras ending in 2015–2018, as in the authors' supplement ({{GOP18_N_INC}} increased consumers and {{GOP18_N_OTH}} others; published {{GOP18_PUB_INC}} and {{GOP18_PUB_OTH}}). In that analysis the published values for other adults (1.5% to 2.7%) were not reproduced (ours {{GOP18_OTH_PREV}}).
 
 \begingroup\scriptsize
 
@@ -414,17 +407,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 | Analysis | Group | Change without rescaling | Rescaled change | Attenuation (share) |
 |---|---|---|---|---|
 {{S8E_LEE}}
-| Gopalkrishnan et al., eras ending 2015–2018, crude | Increased alcohol use, ≥ 20 | 3.02 (0.57 to 5.48) | 2.19 (−0.18 to 4.57) | 0.83 (−0.15 to 1.81), 28% |
-| Gopalkrishnan et al., eras ending 2015–2018, crude | Increased alcohol use, > 45 | 5.77 (1.34 to 10.20) | 4.37 (0.14 to 8.60) | 1.40 (−0.49 to 3.29), 24% |
-| Gopalkrishnan et al., eras ending 2015–2018, crude | Other adults, ≥ 20 | 0.67 (0.32 to 1.02) | 0.13 (−0.17 to 0.42) | 0.54 (0.39 to 0.70), 81% |
-| Gopalkrishnan et al., eras ending 2015–2018, age-standardized | Increased alcohol use, ≥ 20 | 3.29 (0.63 to 5.95) | 2.53 (−0.08 to 5.15) | 0.76 (−0.12 to 1.63), 23% |
-| Gopalkrishnan et al., eras ending 2015–2018, age-standardized | Other adults, ≥ 20 | 0.50 (0.19 to 0.81) | 0.00 (−0.27 to 0.28) | 0.49 (0.36 to 0.63), 99% |
-| Gopalkrishnan et al., main eras, ages 35–65 (FIB-4 > 2.67) | Increased alcohol use | 2.26 (−0.85 to 5.38) | 1.22 (−1.66 to 4.09) | 1.05 (−0.22 to 2.32) |
-| Gopalkrishnan et al., main eras, ages 35–65 (FIB-4 > 2.67) | Other adults | 0.44 (0.09 to 0.80) | 0.08 (−0.23 to 0.39) | 0.37 (0.19 to 0.55), 83% |
-| Gopalkrishnan et al., main eras, ages > 45 (exploratory, post hoc) | Increased alcohol use | 5.30 (1.43 to 9.17) | 4.16 (0.50 to 7.82) | 1.14 (−0.35 to 2.63), 22% |
-| Gopalkrishnan et al., main eras, ages > 45 (exploratory, post hoc) | Other adults | 0.87 (0.31 to 1.42) | −0.06 (−0.54 to 0.42) | 0.93 (0.68 to 1.17), 107% |
-| Gopalkrishnan et al., main eras, 2017–March 2020 multiplier ×1.066 (partial recovery) | Increased alcohol use, ≥ 20 | 2.69 (0.47 to 4.91) | 1.98 (−0.14 to 4.09) | 0.71 (−0.10 to 1.52), 26% |
-| Gopalkrishnan et al., main eras, 2017–March 2020 multiplier ×1.066 (partial recovery) | Other adults, ≥ 20 | 0.53 (0.21 to 0.85) | 0.06 (−0.21 to 0.34) | 0.47 (0.33 to 0.60), 88% |
+{{S8E_GOP}}
 
 Shares are given only when the change without rescaling excluded zero; values above 100% indicate a rescaled change below zero. —, not shown. With 100% of the pre/post difference (×1.126), attenuation in the Lee et al. main analysis were {{LEE_100}}.
 
@@ -464,22 +447,7 @@ MPV, mean platelet volume; RBC, red blood cells; WBC, white blood cells.
 
 **Table S10.** Other platelet-based score categories, all adults ≥ 20, age-standardized: change from 1999–2002 to 2015–2018 in the prevalence of platelet-based score categories (percentage points, 95% CI), with laboratory values as measured and with 2017–2018 AST, ALT, albumin and GGT converted to the earlier method.
 
-| Score | Chemistry | No rescaling | Boundary-based rescaling (×1.106) | 100% of pre/post difference (×1.126) |
-|---|---|---|---|---|
-| FIB-4 > 2.67 | Measured | 1.18 (0.69 to 1.66) | 0.25 (−0.14 to 0.64) | 0.19 (−0.19 to 0.57) |
-| FIB-4 > 2.67 | Converted | 1.59 (1.11 to 2.08) | 0.44 (0.04 to 0.84) | 0.34 (−0.05 to 0.73) |
-| FIB-4 < 1.3 | Measured | −6.70 (−8.38 to −5.02) | −1.00 (−2.55 to 0.54) | −0.13 (−1.68 to 1.43) |
-| FIB-4 < 1.3 | Converted | −9.76 (−11.45 to −8.07) | −3.72 (−5.16 to −2.28) | −2.56 (−4.02 to −1.10) |
-| APRI > 0.5 | Measured | 2.15 (1.32 to 2.98) | 0.67 (−0.02 to 1.36) | 0.47 (−0.22 to 1.16) |
-| APRI > 0.5 | Converted | 2.86 (1.99 to 3.74) | 1.37 (0.54 to 2.20) | 1.04 (0.26 to 1.82) |
-| APRI > 0.7 | Measured | 0.80 (0.21 to 1.39) | 0.44 (−0.09 to 0.97) | 0.33 (−0.18 to 0.85) |
-| APRI > 0.7 | Converted | 1.07 (0.45 to 1.69) | 0.64 (0.08 to 1.21) | 0.55 (0.00 to 1.09) |
-| APRI > 1.0 | Measured | 0.20 (−0.22 to 0.62) | −0.06 (−0.44 to 0.33) | −0.07 (−0.44 to 0.30) |
-| APRI > 1.0 | Converted | 0.25 (−0.15 to 0.66) | 0.08 (−0.33 to 0.49) | 0.08 (−0.33 to 0.49) |
-| Modified NFS > 0.676 | Measured | 3.42 (2.77 to 4.08) | 2.15 (1.56 to 2.75) | 1.91 (1.35 to 2.48) |
-| Modified NFS > 0.676 | Converted | 3.11 (2.47 to 3.74) | 1.79 (1.21 to 2.36) | 1.62 (1.06 to 2.19) |
-| Forns > 6.9 | Measured | 1.83 (1.35 to 2.31) | 0.63 (0.23 to 1.02) | 0.51 (0.11 to 0.91) |
-| Forns > 6.9 | Converted | 1.64 (1.20 to 2.09) | 0.56 (0.17 to 0.96) | 0.39 (0.01 to 0.77) |
+{{S10}}
 
 APRI uses an AST upper limit of normal of 40 U/L. FIB-4 rows use age as recorded; with age capped at 80, see main-text Table 3. Modified NFS uses self-reported diabetes or borderline diabetes in place of impaired fasting glucose. CIs are conditional on each multiplier; for FIB-4 > 2.67, the boundary-based rows including the multiplier's sampling uncertainty are in Table S15. With converted chemistry, the rise in APRI > 1.0 was small and imprecise even without rescaling. APRI, Forns and NFS were not derived in unselected adults and are exploratory. Forns uses total cholesterol from the lipid files, which were not affected by the 2017–2018 chemistry change.
 
@@ -487,33 +455,15 @@ APRI uses an AST upper limit of normal of 40 U/L. FIB-4 rows use age as recorded
 
 ## Table S11. Adults reclassified by the boundary-based rescaling
 
-The boundary-based rescaling divides every FIB-4 from 2009 onward by 1.10627, so adults with 2.67 < FIB-4 ≤ 2.954 move below the threshold. **Tables S11a and S11b use AST and ALT as measured.** Converting 2017–2018 AST and ALT changes only the 2017–2018 row and the pooled profile; the chemistry-adjusted values are in Table S11c. Age capping does not affect this table, because NHANES top-coded age at 80 from 2007–2008. The profile is descriptive: the band is defined by FIB-4, so its characteristics reflect that selection. Survey-weighted estimates (95% CI); per-cycle estimates use each cycle's design (df 15–17); the pooled 2009–2018 profile uses strata nested in cycle (df 78). Medians with survey quantile CIs. Alcohol categories as in Lee et al.
+The boundary-based rescaling divides every FIB-4 from 2009 onward by 1.10627, so adults with 2.67 < FIB-4 ≤ 2.954 move below the threshold. **Tables S11a and S11b use AST and ALT as measured.** Percentages in Table S11b have logit-scale (bounded) intervals. Converting 2017–2018 AST and ALT changes only the 2017–2018 row and the pooled profile; the chemistry-adjusted values are in Table S11c. Age capping does not affect this table, because NHANES top-coded age at 80 from 2007–2008. The profile is descriptive: the band is defined by FIB-4, so its characteristics reflect that selection. Survey-weighted estimates (95% CI); per-cycle estimates use each cycle's design (df 15–17); the pooled 2009–2018 profile uses strata nested in cycle (df 78). Medians with survey quantile CIs. Alcohol categories as in Lee et al.
 
 **Table S11a.** Adults in the reclassified band, by cycle.
 
-| Cycle | n in band / n adults | % of adults in band | % of adults with FIB-4 > 2.67 | Band as % of FIB-4 > 2.67 |
-|---|---|---|---|---|
-| 2009–2010 | 93 / 5,662 | 1.15 (0.74 to 1.56) | 3.48 (2.72 to 4.23) | 33.0 (25.4 to 40.6) |
-| 2011–2012 | 56 / 4,877 | 0.91 (0.56 to 1.26) | 3.56 (2.89 to 4.23) | 25.5 (17.8 to 33.2) |
-| 2013–2014 | 68 / 5,322 | 1.03 (0.64 to 1.42) | 3.47 (2.72 to 4.21) | 29.7 (20.2 to 39.2) |
-| 2015–2016 | 80 / 5,123 | 1.36 (0.81 to 1.91) | 3.74 (2.85 to 4.63) | 36.3 (26.8 to 45.8) |
-| 2017–2018 | 54 / 4,899 | 0.67 (0.35 to 0.99) | 2.65 (1.96 to 3.34) | 25.3 (16.5 to 34.2) |
+{{S11A}}
 
 **Table S11b.** Characteristics, pooled 2009–2018.
 
-| Characteristic | Reclassified band (n = 351) | All FIB-4 > 2.67 (n = 1,145) | FIB-4 > 2.954 (n = 794) |
-|---|---|---|---|
-| Age, mean, years | 71.3 (69.8 to 72.9) | 70.0 (69.0 to 71.0) | 69.4 (68.2 to 70.6) |
-| Male, % | 53.7 (46.4 to 61.1) | 55.6 (51.8 to 59.4) | 56.4 (51.8 to 61.0) |
-| Platelets, median, ×10⁹/L | 164 (158 to 170) | 150 (148 to 153) | 142 (138 to 146) |
-| Platelets < 150 ×10⁹/L, % | 29.6 (22.9 to 36.4) | 49.3 (45.8 to 52.8) | 57.8 (53.7 to 61.9) |
-| AST, median, U/L | 28 (27 to 30) | 32 (31 to 34) | 34 (32 to 37) |
-| ALT, median, U/L | 21 (19 to 23) | 23 (22 to 25) | 23 (21 to 26) |
-| FIB-4, median | 2.81 (2.78 to 2.83) | 3.23 (3.20 to 3.33) | 3.60 (3.51 to 3.75) |
-| Alcohol: none, % | 39.6 (32.6 to 46.6) | 35.5 (31.2 to 39.8) | 33.7 (28.6 to 38.8) |
-| Alcohol: non-heavy, % | 50.8 (43.0 to 58.5) | 49.5 (44.6 to 54.4) | 49.0 (43.0 to 55.0) |
-| Alcohol: heavy, % | 3.1 (−0.1 to 6.4) | 7.5 (4.4 to 10.7) | 9.5 (5.3 to 13.7) |
-| Alcohol: unknown, % | 6.5 (3.1 to 9.9) | 7.5 (5.8 to 9.2) | 7.9 (5.5 to 10.3) |
+{{S11B}}
 
 
 **Table S11c.** Reclassified band with 2017–2018 AST and ALT chemistry-adjusted (main analysis); 2009–2016 rows are unchanged from Table S11a.
@@ -526,13 +476,7 @@ The boundary-based rescaling divides every FIB-4 from 2009 onward by 1.10627, so
 
 Ratio of survey-weighted platelet percentiles, 2009–2010 / 2007–2008 (95% CI), with the percentiles (×10⁹/L) below. Age × AST / √ALT is the part of FIB-4 that does not involve platelets (2007–2010 chemistry is unaffected by the 2017–2018 conversion); its top tenth is defined within each cycle and contained 78% of the adults reclassified by the boundary-based rescaling (Table S11). Variance of each log ratio is the sum of the jackknife variances of the two independent cycles; t on 32 df. The top tenth is defined with ≥ at the weighted 90th percentile; with >, one fewer person per cycle is included and the P5 ratio in the last row becomes 0.917, within its CI.
 
-| Group (n 2007–2008 / 2009–2010) | P5 | P10 | P25 | P50 |
-|---|---|---|---|---|
-| All adults (5,297 / 5,662) | 0.890 (0.853 to 0.928); 172 → 153 | 0.895 (0.861 to 0.931); 191 → 171 | 0.892 (0.861 to 0.924); 223 → 199 | 0.900 (0.871 to 0.930); 260 → 234 |
-| Age ≥ 60 (1,886 / 1,870) | 0.905 (0.846 to 0.968); 158 → 143 | 0.893 (0.847 to 0.940); 177 → 158 | 0.890 (0.866 to 0.916); 210 → 187 | 0.904 (0.866 to 0.943); 249 → 225 |
-| Age ≥ 70 (993 / 978) | 0.869 (0.771 to 0.981); 153 → 133 | 0.894 (0.861 to 0.928); 170 → 152 | 0.863 (0.817 to 0.912); 205 → 177 | 0.873 (0.838 to 0.911); 245 → 214 |
-| Top tenth of age × AST / √ALT (797 / 770) | 0.887 (0.765 to 1.029); 142 → 126 | 0.903 (0.805 to 1.013); 165 → 149 | 0.872 (0.825 to 0.921); 203 → 177 | 0.888 (0.828 to 0.953); 242 → 215 |
-| Top tenth of age × AST / √ALT, age ≥ 60 (732 / 696) | 0.885 (0.702 to 1.116); 148 → 131 | 0.905 (0.853 to 0.959); 168 → 152 | 0.863 (0.826 to 0.901); 204 → 176 | 0.881 (0.820 to 0.947); 244 → 215 |
+{{S12}}
 
 ## Table S13. FIB-4 > 2.67 by two-year cycle and by age band
 
@@ -580,13 +524,13 @@ The boundary-based multiplier is exp(−b), where b is the adult age- and sex-ad
 
 {{S15B}}
 
-With converted 2017–March 2020 AST and ALT (Gopalkrishnan et al., same design, conditional on the multiplier): increased alcohol use 2.95 (0.74 to 5.16) without and 2.05 (−0.09 to 4.18) with rescaling, attenuation 0.91 (0.12 to 1.69); other adults 0.85 (0.51 to 1.20) and 0.11 (−0.17 to 0.39), attenuation 0.74 (0.56 to 0.92); difference in attenuation 0.16 (−0.63 to 0.95).
+With converted 2017–March 2020 AST and ALT (Gopalkrishnan et al., same design, conditional on the multiplier): increased alcohol use {{GOPCONV_INC_RAW}} without and {{GOPCONV_INC_RES}} with rescaling, attenuation {{GOPCONV_INC_ATT}}; other adults {{GOPCONV_OTH_RAW}} and {{GOPCONV_OTH_RES}}, attenuation {{GOPCONV_OTH_ATT}}; difference in attenuation {{GOPCONV_DIFF}}.
 
 \newpage
 
 ## Table S16. Audit of survey design, degrees of freedom and multiplier variance
 
-Checks requested in review (Step 32). **A. Design construction and degrees of freedom.** "Analytic design": jackknife replicates built from the analytic sample in each period (as reported). "Full design": replicates built from all examined participants in the period, with the analytic sample as a domain. df: primary sampling units minus strata in the periods compared ("summed", as reported) and in the later period only. Attenuation depends only on the later period, because rescaling leaves the earlier period unchanged. Half-widths of 95% CIs in percentage points (share in %).
+**A. Design construction and degrees of freedom.** "Analytic design": jackknife replicates built from the analytic sample in each period (as reported). "Full design": replicates built from all examined participants in the period, with the analytic sample as a domain. df: primary sampling units minus strata in the periods compared ("summed", as reported) and in the later period only. Attenuation depends only on the later period, because rescaling leaves the earlier period unchanged. Half-widths of 95% CIs in percentage points (share in %).
 
 \begingroup\footnotesize
 
@@ -594,7 +538,7 @@ Checks requested in review (Step 32). **A. Design construction and degrees of fr
 
 \endgroup
 
-**B. Conditional variance across the multiplier distribution (Table S15).** All adults, 1999–2002 to 2015–2018, age capped at 80. Conditional (paired-jackknife) standard errors were re-evaluated at 22 multipliers spanning the 4,000 draws of Step 28 and interpolated to each draw. "Total, as reported" adds the multiplier variance to the conditional variance at the point multiplier, as in Table S15; "total, full" uses the mean conditional variance over draws (law of total variance). In this table both totals use the multiplier variance interpolated from the 22 multipliers, so they can differ from Table S15 in the third decimal.
+**B. Conditional variance across the multiplier distribution (Table S15).** All adults, 1999–2002 to 2015–2018, age capped at 80. Conditional (paired-jackknife) standard errors were re-evaluated at 22 multipliers spanning the 4,000 multiplier draws and interpolated to each draw. "Total, as reported" adds the multiplier variance to the conditional variance at the point multiplier, as in Table S15; "total, full" uses the mean conditional variance over draws (law of total variance). In this table both totals use the multiplier variance interpolated from the 22 multipliers, so they can differ from Table S15 in the third decimal.
 
 \begingroup\footnotesize
 
@@ -630,7 +574,7 @@ Scripts are in `scripts/`; each writes only to its own `results/` folder, and `m
 
 ## Table S18. Liver stiffness in 2017–2018 by FIB-4 group
 
-Adults ≥ 20 years in the 2017–2018 FIB-4 analysis with a complete elastography exam (`LUAXSTAT` = 1: fasting ≥ 3 hours, ≥ 10 valid measurements, interquartile range/median < 30%). FIB-4 with age capped at 80. Groups: A, FIB-4 ≤ 2.67; B, 2.67 < FIB-4 ≤ 2.954, the band that the boundary-based rescaling (÷ 1.10627) moves below the threshold; C, FIB-4 > 2.954. 2-year examination weights; single-cycle design (df 15). Medians with survey quantile CIs; other rows % or mean (95% CI); percentages and adjusted margins have logit-scale intervals, which stay between 0% and 100%, and differences have symmetric intervals. Diabetes: told by a doctor (`DIQ010` = 1). Heavy alcohol: Lee et al. definition. Cut-offs: 9.7 kPa (advanced fibrosis) and 13.6 kPa (cirrhosis) in NAFLD (main-text ref. 23), and 8.0 kPa, a commonly used level below which advanced fibrosis is unlikely. Because B lies between A and C on FIB-4, some difference from C is expected; the comparison cannot establish which platelet scale is correct. This is an exploratory characterization: group B was older than group A (mean 71 against 47 years), so the age-adjusted margins partly rely on the model; the share with a complete exam differed between groups (first rows), which may introduce selection; and with AST and ALT as measured, group B had only 41 adults with complete exams and an adjusted prevalence of ≥ 9.7 kPa of 9.6% (−2.3 to 21.4). The intervals for group B are compatible with a clinically meaningful excess over group A.
+Adults ≥ 20 years in the 2017–2018 FIB-4 analysis with a complete elastography exam (`LUAXSTAT` = 1: fasting ≥ 3 hours, ≥ 10 valid measurements, interquartile range/median < 30%). FIB-4 with age capped at 80. Groups: A, FIB-4 ≤ 2.67; B, 2.67 < FIB-4 ≤ 2.954, the band that the boundary-based rescaling (÷ 1.10627) moves below the threshold; C, FIB-4 > 2.954. 2-year examination weights; single-cycle design (df 15). Medians with survey quantile CIs; other rows % or mean (95% CI); percentages and adjusted margins have logit-scale intervals, which stay between 0% and 100%, and differences have symmetric intervals. Diabetes: told by a doctor (`DIQ010` = 1). Heavy alcohol: Lee et al. definition. Cut-offs: 9.7 kPa (advanced fibrosis) and 13.6 kPa (cirrhosis) in NAFLD (main-text ref. 23), and 8.0 kPa, a commonly used level below which advanced fibrosis is unlikely. Because B lies between A and C on FIB-4, some difference from C is expected; the comparison cannot establish which platelet scale is correct. This is an exploratory characterization: group B was older than group A (mean 71 against 47 years), so the age-adjusted margins partly rely on the model; the share with a complete exam differed between groups (first rows), which may introduce selection; and with AST and ALT as measured, group B had only {{S18_MEAS_B_N}} adults with complete exams and an adjusted prevalence of ≥ 9.7 kPa of {{S18_MEAS_B}}%. The intervals for group B are compatible with a clinically meaningful excess over group A.
 
 **A. Chemistry-adjusted AST and ALT (main).**
 

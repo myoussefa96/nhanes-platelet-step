@@ -603,6 +603,65 @@ for gk, gl in (("increased", "INC"), ("not_increased", "OTH")):
     for sk, sl in (("none", "RAW"), ("boundary_86", "RES")):
         r = pr[(gk, sk)]; T[f"GOP_RATIO_{gl}_{sl}"] = f"{float(r['ratio']):.2f} ({float(r['ci_lower']):.2f} to {float(r['ci_upper']):.2f})"
 
+# ---------------- values quoted in prose: Table S15 footnote (Step 17c) and Table S18 caption (Step 20f) ----------------
+cv = {r["group"]: r for r in rd(U / "17c_gopalkrishnan_sensitivity/converted_chemistry.csv")}
+def cvc(g, k): return ci(cv[g][k + ("" if k == "attenuation" else "_change")], cv[g][k + "_lo"], cv[g][k + "_hi"])
+for g, lab in (("increased", "INC"), ("not_increased", "OTH")):
+    T[f"GOPCONV_{lab}_RAW"] = cvc(g, "raw"); T[f"GOPCONV_{lab}_RES"] = cvc(g, "rescaled"); T[f"GOPCONV_{lab}_ATT"] = cvc(g, "attenuation")
+T["GOPCONV_DIFF"] = cvc("increased_minus_not_increased", "attenuation")
+eam = [r for r in rd(U / "20f_elastography/adjusted.csv") if r["chemistry"] == "measured" and r["outcome"] == "lsm97" and r["quantity"] == "margin_B"][0]
+T["S18_MEAS_B"] = ci(eam["estimate"], eam["ci_lower"], eam["ci_upper"], 1)
+T["S18_MEAS_B_N"] = [r for r in rd(U / "20f_elastography/by_group.csv") if r["chemistry"] == "measured" and r["group"] == "B" and r["measure"] == "count_complete_exam"][0]["estimate"].split(".")[0]
+
+# Table S10: other platelet-based scores (Step 14b)
+s10 = {(r["score"], r["chemistry"], r["platelet_scenario"]): r for r in rd(U / "14_four_scores/four_score_endpoint_impact.csv")}
+S10L = [("FIB-4 > 2.67", "FIB4_high"), ("FIB-4 < 1.3", "FIB4_low"), ("APRI > 0.5", "APRI_gt05"), ("APRI > 0.7", "APRI_gt07"), ("APRI > 1.0", "APRI_gt1"),
+        ("Modified NFS > 0.676", "NFS_gt0676"), ("Forns > 6.9", "Forns_gt69")]
+rows = []
+for lab, s in S10L:
+    for ch, cl in (("measured", "Measured"), ("bridged", "Converted")):
+        a, b, c = s10[(s, ch, "none")], s10[(s, ch, "boundary_86")], s10[(s, ch, "adult_fraction_100")]
+        rows.append([lab, cl, ci(a["raw_change_pp"], a["raw_ci_lower_pp"], a["raw_ci_upper_pp"]),
+                     ci(b["corrected_change_pp"], b["corrected_ci_lower_pp"], b["corrected_ci_upper_pp"]), ci(c["corrected_change_pp"], c["corrected_ci_lower_pp"], c["corrected_ci_upper_pp"])])
+T["S10"] = table(["Score", "Chemistry", "No rescaling", "Boundary-based rescaling (×1.106)", "100% of pre/post difference (×1.126)"], rows)
+
+# Tables S11a and S11b: reclassified band (Step 20c), AST/ALT as measured
+import math
+rb = rd(U / "20c_scenarios_age_as_recorded/reclassified_band_measured.csv")
+def rbv(sec, grp, meas, cyc=None):
+    return [r for r in rb if r["section"] == sec and r["group"] == grp and r["measure"] == meas and (cyc is None or r["cycle"] == cyc)][0]
+rows = []
+for cyc in ("2009-2010", "2011-2012", "2013-2014", "2015-2016", "2017-2018"):
+    a, b, d = rbv("per_cycle", "all_adults", "pct_adults_in_band", cyc), rbv("per_cycle", "all_adults", "pct_adults_fib4_gt_2.67", cyc), rbv("per_cycle", "fib4_gt_2.67", "pct_of_high_fib4_in_band", cyc)
+    rows.append([cyc.replace("-", "–"), f"{int(a['n_unweighted'])} / {int(a['n_denominator']):,}", ci(a["estimate"], a["ci_lower"], a["ci_upper"]),
+                 ci(b["estimate"], b["ci_lower"], b["ci_upper"]), ci(d["estimate"], d["ci_lower"], d["ci_upper"], 1)])
+T["S11A"] = table(["Cycle", "n in band / n adults", "% of adults in band", "% of adults with FIB-4 > 2.67", "Band as % of FIB-4 > 2.67"], rows)
+def pct_logit(r):  # bounded (logit-scale) CI from the symmetric one: logit half-width = t*se/(p(1-p)) = half-width/(p(1-p))
+    p = float(r["estimate"]) / 100; hw = (float(r["ci_upper"]) - float(r["ci_lower"])) / 200
+    lo, hi = (100 / (1 + math.exp(-(math.log(p / (1 - p)) + k * hw / (p * (1 - p))))) for k in (-1, 1))
+    return ci(100 * p, lo, hi, 1)
+S11B = [("mean_age_years", "Age, mean, years", 1), ("pct_male", "Male, %", None), ("median_platelets", "Platelets, median, ×10⁹/L", 0),
+        ("pct_platelets_lt_150", "Platelets < 150 ×10⁹/L, %", None), ("median_ast", "AST, median, U/L", 0), ("median_alt", "ALT, median, U/L", 0),
+        ("median_fib4", "FIB-4, median", 2), ("pct_alcohol_none", "Alcohol: none, %", None), ("pct_alcohol_nonheavy", "Alcohol: non-heavy, %", None),
+        ("pct_alcohol_heavy", "Alcohol: heavy, %", None), ("pct_alcohol_unknown", "Alcohol: unknown, %", None)]
+G11 = ("reclassified_band", "all_fib4_gt_2.67", "fib4_gt_band_upper")
+rows = []
+for k, lab, dd in S11B:
+    rows.append([lab] + [pct_logit(r) if dd is None else ci(r["estimate"], r["ci_lower"], r["ci_upper"], dd) for r in (rbv("pooled_2009_2018", g, k) for g in G11)])
+nb = [int(rbv("pooled_2009_2018", g, "mean_age_years")["n_unweighted"]) for g in G11]
+T["S11B"] = table(["Characteristic", f"Reclassified band (n = {nb[0]:,})", f"All FIB-4 > 2.67 (n = {nb[1]:,})", f"FIB-4 > 2.954 (n = {nb[2]:,})"], rows)
+
+# Table S12: platelet percentile ratios at the boundary (Step 19c)
+pq = rd(U / "19c_platelet_step_robustness/percentile_ratios.csv")
+S12G = [("all_adults", "All adults"), ("age_60plus", "Age ≥ 60"), ("age_70plus", "Age ≥ 70"), ("top_decile_k", "Top tenth of age × AST / √ALT"),
+        ("top_decile_k_age_60plus", "Top tenth of age × AST / √ALT, age ≥ 60")]
+rows = []
+for g, lab in S12G:
+    rr = {r["percentile"]: r for r in pq if r["group"] == g}
+    rows.append([f"{lab} ({int(rr['P5']['n_2007_2008']):,} / {int(rr['P5']['n_2009_2010']):,})"] +
+                [f"{ci(rr[q]['ratio'], rr[q]['ratio_ci_lower'], rr[q]['ratio_ci_upper'], 3)}; {f(rr[q]['platelets_2007_2008'], 0)} → {f(rr[q]['platelets_2009_2010'], 0)}" for q in ("P5", "P10", "P25", "P50")])
+T["S12"] = table(["Group (n 2007–2008 / 2009–2010)", "P5", "P10", "P25", "P50"], rows)
+
 # ---------------- Lee et al. values quoted in the text (Tables S6, S8b, S8e) ----------------
 lm = rd(U / "11_fib4_sensitivity/adjusted_margins_mec.csv")
 def lee_n(preg):
@@ -620,6 +679,21 @@ def pick(rows, scen, chem, alc, mets):
 LGRP = {("none", "no"): "None, no metabolic syndrome", ("none", "yes"): "None, metabolic syndrome", ("nonheavy", "yes"): "Non-heavy, metabolic syndrome"}
 def lshare(r): return f", {float(r['share_removed_pct']):.0f}%" if float(r["raw_ci_lower_pp"]) > 0 else ""
 def lci(r, k): return ci(r[f"{k}_change_pp" if k != "removed" else "removed_pp"], r[f"{k}_ci_lower_pp"], r[f"{k}_ci_upper_pp"])
+# Table S6E: Lee et al. reproduction (Steps 11c/12), measured and converted chemistry, from the result files
+PUB6E = {("none", "no"): "2.2 → 4.1", ("none", "yes"): "1.4 → 3.0", ("nonheavy", "no"): "1.4 → 2.1",
+         ("nonheavy", "yes"): "1.2 → 2.0", ("heavy", "no"): "2.4 → 5.2", ("heavy", "yes"): "3.0 → 10.8"}  # published (Lee et al.)
+L6E = {"none": "No alcohol", "nonheavy": "Non-heavy alcohol", "heavy": "Heavy alcohol"}
+def lmar(alc, mets, per):
+    return float([r for r in lm if r["metric"] == "figure2" and r["platelet_scenario"] == "none" and r["chemistry"] == "measured" and r["age_rule"] == "uncapped"
+                  and r["pregnancy"] == "retained" and r["alcohol"] == alc and r["mets"] == mets and r["period"] == per][0]["estimate_pp"])
+rows = []
+for alc in ("none", "nonheavy", "heavy"):
+    for mets in ("no", "yes"):
+        rm_, rb_ = pick(ap, "boundary_86", "measured", alc, mets), pick(ap, "boundary_86", "bridged", alc, mets)
+        rows.append([f"{L6E[alc]}, {'metabolic syndrome' if mets == 'yes' else 'no metabolic syndrome'}", PUB6E[(alc, mets)],
+                     f"{lmar(alc, mets, '1999-2002'):.1f} → {lmar(alc, mets, '2015-2018'):.1f}",
+                     lci(rm_, "raw"), lci(rm_, "corrected"), lci(rb_, "raw"), lci(rb_, "corrected")])
+T["S6E"] = table(["Group", "Published (%)", "Reproduced (%)", "As measured: no rescaling", "As measured: rescaled", "Converted: no rescaling", "Converted: rescaled"], rows)
 lrows = []
 for g in (("none", "no"), ("none", "yes"), ("nonheavy", "yes")):
     r = pick(ap, "boundary_86", "bridged", *g)
@@ -630,6 +704,43 @@ bp = {r["platelet_scenario"]: r for r in rd(U / "11_fib4_sensitivity/breakpoint_
 lrows.append(["Lee et al. cohort, 2007–2008 to 2009–2010 only, crude", "All", ci(bp["none"]["change_pp"], bp["none"]["ci_lower_pp"], bp["none"]["ci_upper_pp"]),
               ci(bp["boundary_86"]["change_pp"], bp["boundary_86"]["ci_lower_pp"], bp["boundary_86"]["ci_upper_pp"]), "—"])
 T["S8E_LEE"] = "\n".join("| " + " | ".join(x) + " |" for x in lrows)
+# Table S8e, Gopalkrishnan et al. rows, from the result files (Steps 16b, 17b, 17c, 25b)
+def gshare(r, key="share_removed_pct"):
+    v = r.get(key, "NA"); return f", {float(v):.0f}%" if v not in ("", "NA") and float(r["raw_ci_lower_pp"]) > 0 else ""
+def gimp(f, variant, grp, dom):
+    return [r for r in rd(U / f) if r["variant"] == variant and r["alcohol_group"] == grp and r["age_domain"] == dom][0]
+GL = {"increased": "Increased alcohol use", "not_increased": "Other adults"}
+grows = []
+for dom, lab in (("all_adults", "crude"), ("age_gt45", "crude")):
+    for grp in ("increased", "not_increased"):
+        if dom == "age_gt45" and grp == "not_increased": continue
+        r = gimp("16_gopalkrishnan/platelet_endpoint_impact.csv", "exclude_positive_only", grp, dom)
+        grows.append([f"Gopalkrishnan et al., eras ending 2015–2018, {lab}", GL[grp] + (", > 45" if dom == "age_gt45" else ", ≥ 20"), lci(r, "raw"), lci(r, "corrected"), lci(r, "removed") + gshare(r)])
+grows = [grows[0], grows[2], grows[1]]  # increased ≥ 20, increased > 45, other adults ≥ 20
+for grp in ("increased", "not_increased"):
+    r = gimp("16_gopalkrishnan/platelet_endpoint_impact.csv", "exclude_positive_only", grp, "std_all_adults")
+    grows.append(["Gopalkrishnan et al., eras ending 2015–2018, age-standardized", GL[grp] + ", ≥ 20", lci(r, "raw"), lci(r, "corrected"), lci(r, "removed") + gshare(r)])
+a35 = rd(U / "17c_gopalkrishnan_sensitivity/age35_65.csv")
+def a35r(rt, grp, sc): return [r for r in a35 if r["row_type"] == rt and r["alcohol_group"] == grp and r["scenario"] == sc][0]
+for grp in ("increased", "not_increased"):
+    raw, res, rem, sh = a35r("endpoint_change", grp, "raw"), a35r("endpoint_change", grp, "primary"), a35r("points_removed", grp, "primary"), a35r("share_removed_pct", grp, "primary")
+    shs = f", {float(sh['estimate_pct']):.0f}%" if sh["estimate_pct"] not in ("", "NA") and float(raw["ci_lower"]) > 0 else ""
+    grows.append(["Gopalkrishnan et al., main eras, ages 35–65 (FIB-4 > 2.67)", GL[grp], ci(raw["estimate_pct"], raw["ci_lower"], raw["ci_upper"]),
+                  ci(res["estimate_pct"], res["ci_lower"], res["ci_upper"]), ci(rem["estimate_pct"], rem["ci_lower"], rem["ci_upper"]) + shs])
+for grp in ("increased", "not_increased"):
+    r = gimp("17_gopalkrishnan_main/platelet_endpoint_impact.csv", "exclude_positive_only", grp, "age_gt45")
+    grows.append(["Gopalkrishnan et al., main eras, ages > 45 (exploratory, post hoc)", GL[grp], lci(r, "raw"), lci(r, "corrected"), lci(r, "removed") + gshare(r)])
+prr = [r for r in rd(U / "25b_gopalkrishnan_partial_recovery/partial_recovery.csv") if r["scenario"] == "partial_recovery" and r["age_domain"] == "all_adults"]
+mP = float(prr[0]["multiplier_2017_march2020"])
+for grp in ("increased", "not_increased"):
+    r = [x for x in prr if x["alcohol_group"] == grp][0]
+    grows.append([f"Gopalkrishnan et al., main eras, 2017–March 2020 multiplier ×{mP:.3f} (partial recovery)", GL[grp] + ", ≥ 20", lci(r, "raw"), lci(r, "corrected"), lci(r, "removed") + gshare(r)])
+T["S8E_GOP"] = "\n".join("| " + " | ".join(x) + " |" for x in grows)
+cc = {r["variant"] + "|" + r["alcohol_group"]: r for r in rd(U / "16_gopalkrishnan/cohort_count_comparison.csv")}
+T["GOP18_N_INC"] = f"{int(cc['exclude_positive_only|increased']['n']):,}"; T["GOP18_N_OTH"] = f"{int(cc['exclude_positive_only|not_increased']['n']):,}"
+T["GOP18_PUB_INC"] = f"{int(cc['exclude_positive_only|increased']['published_n']):,}"; T["GOP18_PUB_OTH"] = f"{int(cc['exclude_positive_only|not_increased']['published_n']):,}"
+pv = {r["period"]: r for r in rd(U / "16_gopalkrishnan/prevalence_comparison.csv") if r["variant"] == "exclude_positive_only" and r["alcohol_group"] == "not_increased"}
+T["GOP18_OTH_PREV"] = f"{float(pv['1999-2004']['prevalence_pct']):.2f}% to {float(pv['2013-2018']['prevalence_pct']):.2f}%"
 l100 = [f"{float(pick(ap, 'adult_fraction_100', 'measured', *g)['removed_pp']):.2f} ({float(pick(ap, 'adult_fraction_100', 'measured', *g)['share_removed_pct']):.0f}%) {lab}"
         for g, lab in ((("none", "no"), "in the no-alcohol group without metabolic syndrome"), (("none", "yes"), "in the no-alcohol group with metabolic syndrome"),
                        (("nonheavy", "yes"), "among non-heavy drinkers with metabolic syndrome"))]
