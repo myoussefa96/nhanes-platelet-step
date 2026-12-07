@@ -3,7 +3,7 @@ Source: /home/youssef/work/nhanes-platelet-artefact/results/14_four_scores/adult
 Population: adults age >=20, examined in MEC, valid positive platelets and ALT, nonnegative AST, and usable survey design/weight; as retained by Step 14a.
 Cohort: Gopalkrishnan et al. 1999-2018 cohort, Step 16a eligible_exclude_positive_only == 1, with Step 16a eras and weights (Table S6B)
 Period columns: 1999-2004, 2005-2012, 2013-2018 and Overall (10 cycles).
-Weights: Step 16a era weight / 3 for estimates; the weight itself for each period population total.
+Weights: Step 16a era weight / 3 for estimates; the weight itself for each four-year period population total (twice it for a two-year column).
 Survey design: cycle-specific strata and PSU; Taylor linearization for estimation precision (not shown as SD).
 Table cells: n unweighted; means survey-weighted mean (weighted SD from sqrt(svyvar)); percentages survey-weighted %; medians survey-weighted median (IQR).
 High FIB-4 outcome is FIB-4 >2.67 at all ages (not the age-dependent Gopalkrishnan cutoff).

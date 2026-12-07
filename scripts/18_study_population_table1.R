@@ -48,13 +48,20 @@ if (!nrow(d)) stop('Empty cohort: ', cohort)
 # Columns: the five four-year analysis periods of Steps 11-13 (as Lee et al.),
 # or the three Gopalkrishnan eras.
 period_levels <- if (cohort == 'gop') c('1999-2004','2005-2012','2013-2018') else c('1999-2002','2003-2006','2007-2010','2011-2014','2015-2018')
-d$era <- factor(d$period,levels=period_levels)
+n_pool <- length(period_levels)  # number of pooled analysis periods (weight divisor)
+d$era <- as.character(d$period)
+# All-adult Table 1: show 2007-08 and 2009-10 separately, so no column averages across the 2009 boundary.
+if (cohort == 'all') {
+  period_levels <- c('1999-2002','2003-2006','2007-2008','2009-2010','2011-2014','2015-2018')
+  d$era[d$year == 2007] <- '2007-2008'; d$era[d$year == 2009] <- '2009-2010' }
+two_year <- c('2007-2008','2009-2010')
+d$era <- factor(d$era,levels=period_levels)
 if (anyNA(d$era)) stop('Unexpected period values')
 # Step 09c defines weight = WTMEC4YR (1999-2002) or WTMEC2YR/2
 # (2003 onward). Dividing by 5 pools the ten 2-year cycles into 20 years:
 # WTMEC4YR/5 for 1999-2002 and WTMEC2YR/10 for 2003-2018.
 # Constant scaling does not change means/quantiles but documents pooled weights.
-d$pooled_weight <- d$weight/length(period_levels)
+d$pooled_weight <- d$weight/n_pool
 # Strata/PSU identifiers must be cycle-specific across the pooled survey.
 d$survey_stratum <- interaction(d$year,d$stratum,drop=TRUE)
 d$survey_psu <- interaction(d$survey_stratum,d$psu,drop=TRUE)
@@ -145,7 +152,8 @@ for (p in periods) {
   # pooled_weight = weight / number of periods is normalised over all 10 cycles;
   # a single period's population total needs the weight itself, so rescale its sum.
   # This affects population totals only, not the survey-weighted estimates.
-  pop_factor <- if (p == 'Overall') 1 else length(period_levels)
+  # a two-year column (weight = WTMEC2YR/2) needs twice the factor of a four-year period
+  pop_factor <- if (p == 'Overall') 1 else if (p %in% two_year) 2*n_pool else n_pool
   pop_millions <- sum(weights(des),na.rm=TRUE) * pop_factor / 1e6
   k <- k+1L
   result[[k]] <- data.frame(characteristic='Weighted population (millions)',period=p,
@@ -230,7 +238,7 @@ notes <- c(
   paste('Cohort:', switch(cohort, all='all adults (Table 1)', lee='Lee et al. reproduction cohort, Step 09c eligible == 1 (Table S6A)',
         gop='Gopalkrishnan et al. 1999-2018 cohort, Step 16a eligible_exclude_positive_only == 1, with Step 16a eras and weights (Table S6B)')),
   paste('Period columns:', paste(period_levels, collapse=', '), 'and Overall (10 cycles).'),
-  paste0('Weights: ', if (cohort == 'gop') 'Step 16a era weight' else 'Step 09c weight', ' / ', length(period_levels), ' for estimates; the weight itself for each period population total.'),
+  paste0('Weights: ', if (cohort == 'gop') 'Step 16a era weight' else 'Step 09c weight', ' / ', n_pool, ' for estimates; the weight itself for each four-year period population total (twice it for a two-year column).'),
   'Survey design: cycle-specific strata and PSU; Taylor linearization for estimation precision (not shown as SD).',
   'Table cells: n unweighted; means survey-weighted mean (weighted SD from sqrt(svyvar)); percentages survey-weighted %; medians survey-weighted median (IQR).',
   'High FIB-4 outcome is FIB-4 >2.67 at all ages (not the age-dependent Gopalkrishnan cutoff).',
@@ -241,7 +249,7 @@ notes <- c(
   'NFS uses the existing diabetes_proxy from Step 14a, which may have a different borderline coding from the descriptive diagnosed-diabetes row.',
   'Race/ethnicity only shown if original RIDRETH1 is present; categories are historical RIDRETH1 codes.',
   'Variable availability is recorded separately; per-variable available-case estimates do not share identical denominators.',
-  'The 2007-2010 period combines a pre-step (2007-08) and a post-step (2009-10) cycle.',
+  if (cohort == 'all') 'The 2007-2008 (pre-step) and 2009-2010 (post-step) cycles are shown separately.' else 'The 2007-2010 period combines a pre-step (2007-08) and a post-step (2009-10) cycle.',
   'This is a descriptive table; differences between periods do not identify a discontinuity at the 2009 boundary.',
   paste('R version:',R.version.string),
   paste('survey version:',as.character(packageVersion('survey')))
