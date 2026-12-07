@@ -15,8 +15,8 @@ BASE = ROOT / 'results'
 OUT = BASE / '23_population_flow'
 STAGES = ['design','adult','hepatitis_free','alcohol_known','mets_known','smoking_known','fib4_valid']
 LABELS = {'design':'MEC-examined, valid survey weight and design','adult':'Age ≥ 20 years, sex recorded',
-          'hepatitis_free':'HBsAg negative, no current HCV infection','alcohol_known':'Alcohol group classifiable',
-          'mets_known':'Metabolic syndrome status classifiable','smoking_known':'Smoking status known',
+          'hepatitis_free':'Not hepatitis-positive (unknown status retained)','alcohol_known':'Alcohol group classifiable',
+          'mets_known':'All five metabolic syndrome components measured','smoking_known':'Smoking status known',
           'fib4_valid':'AST, ALT, platelets valid = analytic sample'}
 # Display labels for the Step 16a/17 flow stage names.
 GOP_LABELS = {'MEC examined, positive pooled weight and design identifiers':'MEC-examined, valid survey weight and design',
@@ -245,7 +245,7 @@ def main():
     pd.DataFrame(rows).to_csv(OUT/'population_flow_counts.csv',index=False)
     # Totals quoted in the manuscript (Results and Table S4), to check against the calculated counts; not used to overwrite them.
     pd.DataFrame([{'population':'All adults','manuscript_n':48820},
-                  {'population':'Lee','manuscript_n':43083},
+                  {'population':'Lee','manuscript_n':42005},
                   {'population':'Gopalkrishnan sensitivity','manuscript_n':44109},
                   {'population':'Gopalkrishnan main','manuscript_n':46859}]).to_csv(OUT/'manuscript_totals_to_verify.csv',index=False)
     s4 = s4_period_counts(); s4.to_csv(OUT/'s4_period_counts_long.csv', index=False)

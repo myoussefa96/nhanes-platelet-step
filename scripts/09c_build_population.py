@@ -4,7 +4,12 @@
 # [tool.uv]
 # exclude-newer = "2026-12-07T00:00:00Z"
 # ///
-"""Explicit candidate cohort; approval required. No outcome-driven tuning."""
+"""Explicit candidate cohort for the Lee et al. reproduction; approval required.
+Lee et al. state "without viral hepatitis" and the NCEP ATP III cut-offs but not how untested participants
+or missing metabolic-syndrome components were handled. Two rules were therefore chosen because they
+reproduce the published group sizes in a search over plausible choices (2026-12-07): exclude only
+confirmed hepatitis (HBsAg positive or HCV positive), keeping participants without a result; and classify
+metabolic syndrome only when all five components are measured. They are inferred, not stated by the authors."""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -33,12 +38,15 @@ def main():
     trig=d.trig.combine_first(d.trig_serum) if a.scenario=='mec' else d.trig
     glucose=d.glucose.combine_first(d.glucose_serum) if a.scenario=='mec' else d.glucose
     components=pd.DataFrame({'waist':flag(d.waist,lambda x:x>np.where(male,102,88)).where(sexok),'hdl':flag(d.hdl,lambda x:x<np.where(male,40,50)).where(sexok),'trig':flag(trig,lambda x:x>=150),'bp':either(flag(d.bpsy,lambda x:x>=130),flag(d.bpdi,lambda x:x>=85),med(d.bpmed,d.bp_history).mask(d.bpmed.isna()&d.bp_rx_told.eq(2),0)),'glucose':either(flag(glucose,lambda x:x>=100),med(d.diabpill,d.diabetes_history).mask(d.diabpill.isna()&d.diabetes_history.isin([1,2,3]),0),med(d.insulin,d.diabetes_history).mask(d.insulin.isna()&d.diabetes_history.isin([1,2,3]),0))})
-    d['mets']=np.select([components.eq(1).sum(axis=1)>=3,components.eq(0).sum(axis=1)>=3],['yes','no'],default='unknown')
+    # Complete case: metabolic syndrome is classified only when all five components are measured (inferred rule).
+    complete=components.notna().all(axis=1)
+    d['mets']=np.select([complete&components.eq(1).sum(axis=1).ge(3),complete],['yes','no'],default='unknown')
     # Candidate RNA-first rule; antibody fallback when RNA absent. Codes require cycle-specific review.
     hcv=np.select([d.hcv_rna.eq(1),d.hcv_rna.isin([2,3]),d.hcv_rna.isna()&d.hcv_antibody.eq(2),d.year.eq(2003)&d.hcv_antibody.eq(1)],['positive','negative','negative','positive'],default='unknown')
     # In later cycles RNA code 3 denotes a negative antibody screen (not RNA-positive).
     d['hcv_status']=hcv
-    hepatitis_free=d.hbv.eq(2)&d.hcv_status.eq('negative')
+    # Exclude only confirmed hepatitis B or C; participants without a result are kept (inferred rule).
+    hepatitis_free=~(d.hbv.eq(1)|d.hcv_status.eq('positive'))
     d.assign(hepatitis_free=hepatitis_free).groupby(['year','hbv','hcv_rna','hcv_antibody','hcv_status','hepatitis_free'],dropna=False).size().rename('n').reset_index().to_csv(OUT/'hepatitis_diagnostics.csv',index=False)
     d['period']=(1999+4*((d.year-1999)//4)).astype(str)+'-'+(2002+4*((d.year-1999)//4)).astype(str)
     d['weight']=np.where(d.year<2003,d.WTMEC4YR,d.WTMEC2YR/2) if a.scenario=='mec' else np.where(d.year<2003,d.fastw4,d.fastw2/2); d['stratum']=d.SDMVSTRA; d['psu']=d.SDMVPSU

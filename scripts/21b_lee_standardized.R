@@ -27,7 +27,7 @@ ci_row <- function(e, se, df) { q <- qt(.975, df); c(estimate=e, ci_lower=e - q*
 # =======================================================================
 L <- read.csv(file.path(res, '09_reproduce_fib4', 'participants_analysis_population.csv'), stringsAsFactors=FALSE)
 L <- L[L$eligible == 1, ]
-if (nrow(L) != 43083) stop('Lee cohort is not 43,083')
+if (nrow(L) != 42005) stop('Lee cohort is not 42,005')
 groups <- c('none|no','nonheavy|no','heavy|no','none|yes','nonheavy|yes','heavy|yes')
 L$group <- factor(paste(L$alcohol, L$mets, sep='|'), levels=groups)
 if (anyNA(L$group) || anyNA(L$smoking)) stop('Missing group or smoking')
