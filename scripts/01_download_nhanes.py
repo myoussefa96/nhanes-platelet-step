@@ -33,7 +33,7 @@ FILES = {
     2015: ["DEMO_I", "BIOPRO_I", "CBC_I"],
     2017: ["DEMO_J", "BIOPRO_J", "CBC_J", "LUX_J"],  # LUX_J: elastography (Step 20f)
     # 2017-March 2020 prepandemic files (Steps 17 and 25); CDC serves them from the 2017 folder
-    "2017P": ["P_DEMO", "P_CBC", "P_BIOPRO", "P_ALQ", "P_HEPBD", "P_HEPC"],
+    "2017P": ["P_DEMO", "P_CBC", "P_BIOPRO", "P_ALQ", "P_HEPBD", "P_HEPC", "P_BMX", "P_BPXO", "P_BPQ"],  # waist and blood pressure (Step 17a)
 }
 
 
