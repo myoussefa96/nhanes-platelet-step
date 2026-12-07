@@ -110,7 +110,7 @@ Sequential exclusions from all NHANES participants to each analytic sample; each
 
 \endgroup
 
-**Population 2: Lee et al. reproduction cohort.** Hepatitis step: HBsAg positive, HCV RNA positive, or hepatitis tests missing/indeterminate (unknown status excluded).
+**Population 2: Lee et al. reproduction cohort.** Hepatitis step: HBsAg positive or current HCV infection excluded; participants without a result retained. Metabolic syndrome step: participants with any component missing excluded.
 
 \begingroup\footnotesize
 
@@ -218,7 +218,7 @@ Sequential exclusions from all NHANES participants to each analytic sample; each
 
 Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1–Q3), categorical variables %. Laboratory values as measured (no platelet rescaling). Weights: Lee cohort `WTMEC4YR` for 1999–2002 and `WTMEC2YR`/2 thereafter; Gopalkrishnan cohort era-scaled MEC weights. Metabolic syndrome (MetS) uses the overclassifying rule described in the Supplementary methods (Lee et al. reproduction: definitions). Race/ethnicity from `RIDRETH1`.
 
-**A. Lee et al. reproduction cohort (n = 43,083)**
+**A. Lee et al. reproduction cohort (n = {{LEE_N}})**
 
 \begingroup\footnotesize
 
@@ -263,7 +263,7 @@ Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1�
 | Heavy alcohol, no metabolic syndrome | 2.4 → 5.2 | 1.9 → 7.8 | 5.89 (−3.16 to 14.95) | 1.22 (−4.56 to 7.00) | 6.71 (−2.28 to 15.71) | 1.47 (−4.35 to 7.28) |
 | Heavy alcohol, metabolic syndrome | 3.0 → 10.8 | 4.4 → 10.1 | 5.66 (−3.65 to 14.96) | 4.47 (−4.54 to 13.48) | 6.38 (−3.07 to 15.83) | 4.42 (−4.59 to 13.43) |
 
-43,083 participants (published 42,224); group sizes differed by up to 4.3%, and across 30 group-period estimates the mean absolute difference from the published values was 0.50 points. Published heavy-alcohol changes: +2.8 (−3.7 to 9.2) without and +7.8 (−1.4 to 17.1) with metabolic syndrome. Rescaled CIs are conditional on the multiplier.
+{{LEE_N}} participants (published 42,224); group sizes differed by up to {{LEE_N_MAXDIFF}}, and across 30 group-period estimates the mean absolute difference from the published values was {{LEE_F2_MAD}} points. Published heavy-alcohol changes: +2.8 (−3.7 to 9.2) without and +7.8 (−1.4 to 17.1) with metabolic syndrome. Rescaled CIs are conditional on the multiplier.
 
 \endgroup
 
@@ -305,11 +305,11 @@ Platelet count (`LBXPLTSI`, 10⁹/L) was analyzed as recorded. A few values code
 
 ### Lee et al. reproduction: definitions
 
-These rules were inferred, because the original report does not give them all; they reproduce the published group sizes to within 4.3% but overclassify metabolic syndrome. Code: `scripts/09c_build_population.py`.
+Lee et al. state "without viral hepatitis" and the NCEP ATP III cut-offs but not how participants without a hepatitis result, or with missing metabolic syndrome components, were handled. Two rules below were therefore chosen because, in a search over plausible combinations of choices, they reproduced the published group sizes most closely: exclude only confirmed hepatitis, and classify metabolic syndrome only when all five components are measured. They may be what Lee et al. did, but they are inferred, not stated. With them the cohort is {{LEE_N}} (published 42,224; group sizes within {{LEE_N_MAXDIFF}}); the other rules are also inferred, and the use of non-fasting values overclassifies metabolic syndrome. Code: `scripts/09c_build_population.py`.
 
-- **Cohort.** Examined adults ≥ 20 years with a positive MEC weight and design variables; hepatitis B surface antigen negative and free of current hepatitis C (HCV RNA negative; or RNA not tested because the antibody screen was negative; or, where RNA was missing, antibody negative); participants with unknown hepatitis status excluded. Alcohol group, metabolic syndrome and smoking known; valid FIB-4 (age, AST, ALT > 0 and platelets > 0). Pregnant participants retained (no rule reported; excluded in Table S8b).
+- **Cohort.** Examined adults ≥ 20 years with a positive MEC weight and design variables; participants with hepatitis B surface antigen or current hepatitis C (HCV RNA positive; in 2003–2004, antibody positive) excluded; participants without a hepatitis result retained (inferred rule). Alcohol group, metabolic syndrome and smoking known; valid FIB-4 (age, AST, ALT > 0 and platelets > 0). Pregnant participants retained (no rule reported; excluded in Table S8b).
 - **Alcohol.** Grams per day = occasions per year (`ALQ120Q` × 52, 12 or 1 for a week, month or year in `ALQ120U`) × drinks per occasion (`ALQ130`, 1–95) × 14 g / 365. Zero if `ALQ120Q` = 0, or if frequency was missing because the participant reported fewer than 12 drinks in a lifetime and in the past year. From 2017–2018, the categorical `ALQ121` answers were assigned 365, 286, 182, 104, 52, 30, 12, 9, 4.5 and 1.5 occasions per year (approximate midpoints), and zero for "never in the last year" or never having drunk (`ALQ111` = 2). No alcohol: 0 g/day (no drinks in the past 12 months); heavy: > 42 g/day for men and > 28 g/day for women; non-heavy: any other positive intake. Participants whose intake could not be computed were excluded.
-- **Metabolic syndrome (NCEP ATP III; ≥ 3 of 5 components).** Waist > 102 cm (men) or > 88 cm (women); HDL cholesterol < 40 mg/dL (men) or < 50 mg/dL (women); triglycerides ≥ 150 mg/dL; blood pressure ≥ 130 mm Hg systolic or ≥ 85 mm Hg diastolic, or currently taking blood-pressure medicine (`BPQ050A`); glucose ≥ 100 mg/dL, or taking diabetes pills (`DIQ070`) or insulin (`DIQ050`). **Non-fasting values:** the fasting-subsample glucose (`LBXGLU`) and triglycerides (`LBXTR`) were used where present; otherwise the routine, mostly non-fasting serum chemistry values (`LBXSGL`, `LBXSTR`) were compared with the same fasting cut-offs. This is the overclassifying step. **Medication:** an answer of 1 counts as treated and 2 as untreated; a skipped medication question counts as untreated when the participant had never been told of high blood pressure (`BPQ020` = 2) or never told to take medicine for it (`BPQ040A` = 2), and, for diabetes, when the diabetes question (`DIQ010`) had been answered. **Missing components:** a component is present if any of its parts is present, absent only if all of its parts are known and absent, and otherwise unknown. Metabolic syndrome is "yes" with ≥ 3 components present, "no" with ≥ 3 components absent, and otherwise unknown (excluded).
+- **Metabolic syndrome (NCEP ATP III; ≥ 3 of 5 components).** Waist > 102 cm (men) or > 88 cm (women); HDL cholesterol < 40 mg/dL (men) or < 50 mg/dL (women); triglycerides ≥ 150 mg/dL; blood pressure ≥ 130 mm Hg systolic or ≥ 85 mm Hg diastolic, or currently taking blood-pressure medicine (`BPQ050A`); glucose ≥ 100 mg/dL, or taking diabetes pills (`DIQ070`) or insulin (`DIQ050`). **Non-fasting values:** the fasting-subsample glucose (`LBXGLU`) and triglycerides (`LBXTR`) were used where present; otherwise the routine, mostly non-fasting serum chemistry values (`LBXSGL`, `LBXSTR`) were compared with the same fasting cut-offs. This is the overclassifying step. **Medication:** an answer of 1 counts as treated and 2 as untreated; a skipped medication question counts as untreated when the participant had never been told of high blood pressure (`BPQ020` = 2) or never told to take medicine for it (`BPQ040A` = 2), and, for diabetes, when the diabetes question (`DIQ010`) had been answered. **Missing components:** a component is present if any of its parts is present, absent only if all of its parts are known and absent, and otherwise unknown. Metabolic syndrome is classified only when all five components are known ("yes" with ≥ 3 present, otherwise "no"); participants with any unknown component are excluded (inferred rule).
 - **Smoking.** Current smoker: ≥ 100 lifetime cigarettes and now smoking every day or some days; otherwise non-smoker; unknown excluded.
 - **Fasting variant (Table S8c).** Morning fasting subsample with fasting glucose and triglycerides only and fasting weights; no non-fasting substitution.
 
@@ -373,7 +373,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 
 \endgroup
 
-**Lee et al.: pregnancy and age cap (Table S8b).** The original report does not state a pregnancy rule. The main analysis retains pregnant participants; the sensitivity analysis excludes them (n = 41,885). For the pregnancy-excluded analysis the paired interval for attenuation was not computed (only the point estimate is given).
+**Lee et al.: pregnancy and age cap (Table S8b).** The original report does not state a pregnancy rule. The main analysis retains pregnant participants; the sensitivity analysis excludes them (n = {{LEE_N_PREG}}). For the pregnancy-excluded analysis the paired interval for attenuation was not computed (only the point estimate is given).
 
 \begingroup\scriptsize
 
@@ -411,11 +411,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 
 | Analysis | Group | Change without rescaling | Rescaled change | Attenuation (share) |
 |---|---|---|---|---|
-| Lee et al., 2017–2018 AST/ALT converted | None, no metabolic syndrome | 2.99 (1.36 to 4.63) | 1.09 (−0.20 to 2.38) | 1.90 (0.86 to 2.94), 64% |
-| Lee et al., 2017–2018 AST/ALT converted | None, metabolic syndrome | 2.69 (1.55 to 3.83) | 1.19 (0.29 to 2.09) | 1.50 (0.68 to 2.32), 56% |
-| Lee et al., 2017–2018 AST/ALT converted | Non-heavy, metabolic syndrome | 1.97 (0.83 to 3.10) | 0.83 (−0.19 to 1.86) | 1.13 (0.63 to 1.64), 58% |
-| Lee et al., age capped at 80 | None, no metabolic syndrome | 2.77 (1.19 to 4.35) | 1.23 (−0.02 to 2.49); 100% scenario 1.02 (−0.23 to 2.27) | 1.54 (0.55 to 2.53), 55% |
-| Lee et al. cohort, 2007–2008 to 2009–2010 only, crude | All | 1.55 (0.64 to 2.47) | 0.48 (−0.17 to 1.13) | — |
+{{S8E_LEE}}
 | Gopalkrishnan et al., eras ending 2015–2018, crude | Increased alcohol use, ≥ 20 | 3.02 (0.57 to 5.48) | 2.19 (−0.18 to 4.57) | 0.83 (−0.15 to 1.81), 28% |
 | Gopalkrishnan et al., eras ending 2015–2018, crude | Increased alcohol use, > 45 | 5.77 (1.34 to 10.20) | 4.37 (0.14 to 8.60) | 1.40 (−0.49 to 3.29), 24% |
 | Gopalkrishnan et al., eras ending 2015–2018, crude | Other adults, ≥ 20 | 0.67 (0.32 to 1.02) | 0.13 (−0.17 to 0.42) | 0.54 (0.39 to 0.70), 81% |
@@ -428,7 +424,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 | Gopalkrishnan et al., main eras, 2017–March 2020 multiplier ×1.066 (partial recovery) | Increased alcohol use, ≥ 20 | 2.69 (0.47 to 4.91) | 1.98 (−0.14 to 4.09) | 0.71 (−0.10 to 1.52), 26% |
 | Gopalkrishnan et al., main eras, 2017–March 2020 multiplier ×1.066 (partial recovery) | Other adults, ≥ 20 | 0.53 (0.21 to 0.85) | 0.06 (−0.21 to 0.34) | 0.47 (0.33 to 0.60), 88% |
 
-Shares are given only when the change without rescaling excluded zero; values above 100% indicate a rescaled change below zero. —, not shown. With 100% of the pre/post difference (×1.126), attenuation in the Lee et al. main analysis were 1.75 (72%) in the no-alcohol group without metabolic syndrome, 1.54 (69%) in the no-alcohol group with metabolic syndrome and 0.69 (46%) among non-heavy drinkers with metabolic syndrome.
+Shares are given only when the change without rescaling excluded zero; values above 100% indicate a rescaled change below zero. —, not shown. With 100% of the pre/post difference (×1.126), attenuation in the Lee et al. main analysis were {{LEE_100}}.
 
 \endgroup
 

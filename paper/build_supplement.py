@@ -104,9 +104,9 @@ S4TXT = {
    ("AST available", "Missing AST"), ("ALT available (>0)", "Missing ALT"), ("Platelet count available (>0) = analytic sample", "Missing platelet count")],
  "lee": [("All NHANES participants (interviewed)", ""), ("MEC-examined", "Interview only (RIDSTATR = 1), no examination"),
    ("Positive MEC weight and design identifiers", "Zero/missing MEC weight or missing SDMVSTRA/SDMVPSU"), ("Age >= 20 years and sex recorded", "Age < 20 years"),
-   ("HBsAg negative and no current HCV infection", "HBsAg positive, HCV RNA positive, or hepatitis tests missing/indeterminate"),
+   ("Not hepatitis-positive", "HBsAg positive or current HCV infection (unknown status retained)"),
    ("Alcohol group classifiable", "Alcohol intake not classifiable (missing ALQ answers)"),
-   ("Metabolic syndrome status classifiable", "Too few MetS components measured to classify"), ("Smoking status known", "Missing smoking status"),
+   ("All five metabolic syndrome components measured", "Any metabolic syndrome component missing"), ("Smoking status known", "Missing smoking status"),
    ("AST, ALT, platelets valid = analytic sample", "Missing AST, ALT or platelet count")],
  "gopalkrishnan": [("All NHANES participants (interviewed)", ""), ("MEC-examined", "Interview only (RIDSTATR = 1), no examination"),
    ("Positive era-scaled MEC weight and design identifiers", "Zero/missing MEC weight or missing SDMVSTRA/SDMVPSU"), ("Age >= 20 years and sex recorded", "Age < 20 years"),
@@ -584,6 +584,38 @@ for var, vl in (("exclude_positive_only", "Exclude positive only (main)"), ("exc
             rows.append([vl, gl, al, f"{int(r['n_first']):,} / {int(r['n_last']):,}", ci(r["raw_change_pp"], r["raw_ci_lower"], r["raw_ci_upper"]),
                          ci(r["corrected_change_pp"], r["corrected_ci_lower"], r["corrected_ci_upper"]), ci(r["removed_pp"], r["removed_ci_lower"], r["removed_ci_upper"])])
 T["S8D"] = table(["Hepatitis rule", "Group", "Age", "n first / last era", "Change without rescaling", "Boundary-based rescaling", "Attenuation"], rows, [4, 4, 1, 3, 4, 4, 4])
+
+# ---------------- Lee et al. values quoted in the text (Tables S6, S8b, S8e) ----------------
+lm = rd(U / "11_fib4_sensitivity/adjusted_margins_mec.csv")
+def lee_n(preg):
+    return sum(int(r["n"]) for r in lm if r["metric"] == "figure2" and r["platelet_scenario"] == "none" and r["chemistry"] == "measured"
+               and r["age_rule"] == "uncapped" and r["pregnancy"] == preg)
+T["LEE_N"] = f"{lee_n('retained'):,}"; T["LEE_N_PREG"] = f"{lee_n('excluded'):,}"
+pc = rd(U / "09_reproduce_fib4/published_comparison_mec_period.csv")
+assert int(float([r for r in pc if r["metric"] == "count" and r["alcohol"] == "all"][0]["estimate_reproduced"])) == lee_n("retained")
+T["LEE_N_MAXDIFF"] = f"{max(abs(float(r['count_difference_pct'])) for r in pc if r['metric'] == 'count' and r['alcohol'] != 'all'):.1f}%"
+f2 = [r for r in pc if r["metric"] == "figure2" and r["estimate_reproduced"] not in ("", "NA")]
+T["LEE_F2_MAD"] = f"{sum(abs(float(r['estimate_difference'])) for r in f2) / len(f2):.2f}"
+ap = rd(U / "12_fib4_impact/adjusted_paired_replicate_ci.csv"); ac = rd(U / "12_fib4_impact/adjusted_paired_replicate_ci_cap80.csv")
+def pick(rows, scen, chem, alc, mets):
+    return [r for r in rows if r["platelet_scenario"] == scen and r["chemistry"] == chem and r["alcohol"] == alc and r["mets"] == mets][0]
+LGRP = {("none", "no"): "None, no metabolic syndrome", ("none", "yes"): "None, metabolic syndrome", ("nonheavy", "yes"): "Non-heavy, metabolic syndrome"}
+def lshare(r): return f", {float(r['share_removed_pct']):.0f}%" if float(r["raw_ci_lower_pp"]) > 0 else ""
+def lci(r, k): return ci(r[f"{k}_change_pp" if k != "removed" else "removed_pp"], r[f"{k}_ci_lower_pp"], r[f"{k}_ci_upper_pp"])
+lrows = []
+for g in (("none", "no"), ("none", "yes"), ("nonheavy", "yes")):
+    r = pick(ap, "boundary_86", "bridged", *g)
+    lrows.append(["Lee et al., 2017–2018 AST/ALT converted", LGRP[g], lci(r, "raw"), lci(r, "corrected"), lci(r, "removed") + lshare(r)])
+r = pick(ac, "boundary_86", "measured", "none", "no"); r100 = pick(ac, "adult_fraction_100", "measured", "none", "no")
+lrows.append(["Lee et al., age capped at 80", LGRP[("none", "no")], lci(r, "raw"), lci(r, "corrected") + "; 100% scenario " + lci(r100, "corrected"), lci(r, "removed") + lshare(r)])
+bp = {r["platelet_scenario"]: r for r in rd(U / "11_fib4_sensitivity/breakpoint_2007_2009_mec.csv") if r["chemistry"] == "measured" and r["alcohol"] == "all"}
+lrows.append(["Lee et al. cohort, 2007–2008 to 2009–2010 only, crude", "All", ci(bp["none"]["change_pp"], bp["none"]["ci_lower_pp"], bp["none"]["ci_upper_pp"]),
+              ci(bp["boundary_86"]["change_pp"], bp["boundary_86"]["ci_lower_pp"], bp["boundary_86"]["ci_upper_pp"]), "—"])
+T["S8E_LEE"] = "\n".join("| " + " | ".join(x) + " |" for x in lrows)
+l100 = [f"{float(pick(ap, 'adult_fraction_100', 'measured', *g)['removed_pp']):.2f} ({float(pick(ap, 'adult_fraction_100', 'measured', *g)['share_removed_pct']):.0f}%) {lab}"
+        for g, lab in ((("none", "no"), "in the no-alcohol group without metabolic syndrome"), (("none", "yes"), "in the no-alcohol group with metabolic syndrome"),
+                       (("nonheavy", "yes"), "among non-heavy drinkers with metabolic syndrome"))]
+T["LEE_100"] = f"{l100[0]}, {l100[1]} and {l100[2]}"
 
 src = open(PAPER / "supplement_src.md").read()
 missing = sorted(set(re.findall(r"\{\{(\w+)\}\}", src)) - set(T))
