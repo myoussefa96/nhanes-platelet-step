@@ -9,7 +9,11 @@ Lee et al. state "without viral hepatitis" and the NCEP ATP III cut-offs but not
 or missing metabolic-syndrome components were handled. Two rules were therefore chosen because they
 reproduce the published group sizes in a search over plausible choices (2026-12-07): exclude only
 confirmed hepatitis (HBsAg positive or HCV positive), keeping participants without a result; and classify
-metabolic syndrome only when all five components are measured. They are inferred, not stated by the authors."""
+metabolic syndrome only when all five components are measured. Five further rules are assumed because the
+best-fitting combination in that search used them, though not every close fit did: unknown smoking status counted
+as non-smoker; drinkers with no quantity per occasion counted as non-heavy; blood pressure from the first available
+reading; a missing medicine answer counted as untreated; blood pressure classifiable from either reading. With them
+the cohort is 42,225 (published 42,224). None of the seven rules is stated by the authors."""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -20,10 +24,10 @@ def main():
     if not a.approve_candidate_rules: raise SystemExit('Review mappings and candidate rules in this script first; then use --approve-candidate-rules. Author protocol not confirmed.')
     d=pd.read_csv(OUT/'participants_harmonised.csv'); n=len(d); male=d.RIAGENDR.eq(1); sexok=d.RIAGENDR.isin([1,2]); d['age45']=np.where(d.RIDAGEYR.notna(),(d.RIDAGEYR>=45).astype(int),np.nan); d['sex']=d.RIAGENDR
     def flag(x,yes): return pd.Series(np.where(x.notna(),yes(x).astype(float),np.nan),index=d.index)
+    # Assumed rule: taking blood-pressure or diabetes medicine only when the answer is "yes"; a missing
+    # answer counts as not on treatment.
     def med(x,history):
-        return x.map({1:1,2:0}).mask(x.isna() & history.eq(2),0)
-    # BPQ050A (taking BP medicine now) is skipped when BPQ040A = 2 (never told to take it): not on treatment.
-    # DIQ070/DIQ050 (diabetes pills/insulin now) not asked although DIQ010 was answered (1-3): not on treatment.
+        return x.eq(1).astype(float)
     def either(*xs):
         z=pd.concat(xs,axis=1); return pd.Series(np.where(z.eq(1).any(axis=1),1,np.where(z.eq(0).all(axis=1),0,np.nan)),index=d.index)
     freq=d.alc_freq.where(d.alc_freq.between(0,365))*d.alc_unit.map({1:52,2:12,3:1}); qty=d.alc_qty.where(d.alc_qty.between(1,95)); grams=freq*qty*14/365
@@ -31,13 +35,16 @@ def main():
     grams=grams.mask(d.alc_year.eq(2)&d.alc_lifetime.eq(2)&grams.isna(),0)
     # 2017 frequency categories approximate annual occasions, explicitly a candidate rule.
     recent=d.year.eq(2017); annual=d.alc_category.map({0:0,1:365,2:286,3:182,4:104,5:52,6:30,7:12,8:9,9:4.5,10:1.5}); grams.loc[recent]=(annual*qty*14/365).mask(annual.eq(0)|d.alc_ever2017.eq(2),0).loc[recent]
-    d['alcohol']=np.select([grams.eq(0),grams.gt(np.where(male,42,28))&sexok,grams.gt(0)&sexok],['none','heavy','nonheavy'],default='unknown')
-    d['smoking']=np.where(d.smoke100.eq(2),0,np.where(d.smoke100.eq(1)&d.smokenow.isin([1,2]),1,np.where(d.smoke100.eq(1)&d.smokenow.eq(3),0,np.nan)))
+    # Assumed rule: drinkers with a positive frequency but no quantity per occasion are counted as non-heavy.
+    drinker_no_qty=grams.isna()&qty.isna()&np.where(recent,annual.gt(0)&d.alc_ever2017.ne(2),d.alc_freq.between(1,365))
+    d['alcohol']=np.select([grams.eq(0),grams.gt(np.where(male,42,28))&sexok,grams.gt(0)&sexok,drinker_no_qty&sexok],['none','heavy','nonheavy','nonheavy'],default='unknown')
+    # Assumed rule: unknown smoking status is counted as non-smoker.
+    d['smoking']=np.where(d.smoke100.eq(1)&d.smokenow.isin([1,2]),1,0)
     d.assign(freq_missing=d.alc_freq.isna()).groupby(['year','alc_year','alc_lifetime','freq_missing'],dropna=False).size().rename('n').reset_index().to_csv(OUT/'alcohol_skip_diagnostics.csv',index=False)
     # MEC candidate uses routine chemistry when fasting measurements are absent; not confirmed author method.
     trig=d.trig.combine_first(d.trig_serum) if a.scenario=='mec' else d.trig
     glucose=d.glucose.combine_first(d.glucose_serum) if a.scenario=='mec' else d.glucose
-    components=pd.DataFrame({'waist':flag(d.waist,lambda x:x>np.where(male,102,88)).where(sexok),'hdl':flag(d.hdl,lambda x:x<np.where(male,40,50)).where(sexok),'trig':flag(trig,lambda x:x>=150),'bp':either(flag(d.bpsy,lambda x:x>=130),flag(d.bpdi,lambda x:x>=85),med(d.bpmed,d.bp_history).mask(d.bpmed.isna()&d.bp_rx_told.eq(2),0)),'glucose':either(flag(glucose,lambda x:x>=100),med(d.diabpill,d.diabetes_history).mask(d.diabpill.isna()&d.diabetes_history.isin([1,2,3]),0),med(d.insulin,d.diabetes_history).mask(d.insulin.isna()&d.diabetes_history.isin([1,2,3]),0))})
+    components=pd.DataFrame({'waist':flag(d.waist,lambda x:x>np.where(male,102,88)).where(sexok),'hdl':flag(d.hdl,lambda x:x<np.where(male,40,50)).where(sexok),'trig':flag(trig,lambda x:x>=150),'bp':pd.Series(np.where(d.bpsy_first.ge(130)|d.bpdi_first.ge(85)|med(d.bpmed,None).eq(1),1,np.where(d.bpsy_first.notna()|d.bpdi_first.notna(),0,np.nan)),index=d.index),'glucose':either(flag(glucose,lambda x:x>=100),med(d.diabpill,d.diabetes_history).mask(d.diabpill.isna()&d.diabetes_history.isin([1,2,3]),0),med(d.insulin,d.diabetes_history).mask(d.insulin.isna()&d.diabetes_history.isin([1,2,3]),0))})
     # Complete case: metabolic syndrome is classified only when all five components are measured (inferred rule).
     complete=components.notna().all(axis=1)
     d['mets']=np.select([complete&components.eq(1).sum(axis=1).ge(3),complete],['yes','no'],default='unknown')

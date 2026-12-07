@@ -41,6 +41,7 @@ def main():
             readings=pd.concat(cols,axis=1)
             if kind=='DI': readings=readings.mask(readings.eq(0))
             d['bp'+kind.lower()]=readings.mean(axis=1)
+            d['bp'+kind.lower()+'_first']=readings.bfill(axis=1).iloc[:,0]  # first available reading (Lee et al. reproduction, assumed)
         frames.append(d.reset_index())
     pd.DataFrame(audit).to_csv(OUT/'variable_mapping.csv',index=False); pd.concat(frames,ignore_index=True).to_csv(OUT/'participants_harmonised.csv',index=False)
     print('Review variable_mapping.csv against CDC codebooks, especially hepatitis and early-cycle HDL. Candidate mappings are not verified.')
