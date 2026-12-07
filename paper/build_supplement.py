@@ -352,7 +352,7 @@ for r in rd(U30 / "age_band_changes.csv"):
 T["S13B"] = table(["Contrast", "Age band", "Prevalence, % (first → last)", "Change without rescaling", "Rescaled change (reference)", "Attenuation"], rows)
 rows = []
 for r in rd(U30 / "decline_needed.csv"):
-    up = "13.0 or more" if float(r["decline_ci_upper_pct"]) >= 12.99 else f(r["decline_ci_upper_pct"], 1)
+    up = "> 13, beyond the range evaluated" if float(r["decline_ci_upper_pct"]) >= 12.99 else f(r["decline_ci_upper_pct"], 1)
     rows.append(["Chemistry-adjusted" if r["chemistry"] == "bridged" else "As measured", f"{float(r['target_share_pct']):.0f}%",
                  f"{f(r['decline_pct'], 1)}% ({f(r['decline_ci_lower_pct'], 1)} to {up})", f"{100*float(r['share_of_prepost_difference']):.0f}%",
                  m(f"×{float(r['multiplier']):.3f}"), f"{f(r['rescaled_change_pp'])} (from {f(r['raw_change_pp'])})"])
