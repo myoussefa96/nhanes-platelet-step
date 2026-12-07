@@ -106,7 +106,7 @@ S4TXT = {
    ("Positive MEC weight and design identifiers", "Zero/missing MEC weight or missing SDMVSTRA/SDMVPSU"), ("Age >= 20 years and sex recorded", "Age < 20 years"),
    ("Not hepatitis-positive", "HBsAg positive or current HCV infection (unknown status retained)"),
    ("Alcohol group classifiable", "Alcohol intake not classifiable (missing ALQ answers)"),
-   ("All five metabolic syndrome components measured", "Any metabolic syndrome component missing"), ("Smoking status known", "Missing smoking status"),
+   ("All five metabolic syndrome components measured", "Any metabolic syndrome component missing"), ("Smoking status (unknown counted as non-smoker)", "None excluded"),
    ("AST, ALT, platelets valid = analytic sample", "Missing AST, ALT or platelet count")],
  "gopalkrishnan": [("All NHANES participants (interviewed)", ""), ("MEC-examined", "Interview only (RIDSTATR = 1), no examination"),
    ("Positive era-scaled MEC weight and design identifiers", "Zero/missing MEC weight or missing SDMVSTRA/SDMVPSU"), ("Age >= 20 years and sex recorded", "Age < 20 years"),
