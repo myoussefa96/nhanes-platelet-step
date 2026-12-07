@@ -12,3 +12,11 @@ alc_unit,,,missing
 alc_qty,P_ALQ,ALQ130,candidate
 alc_category,P_ALQ,ALQ121,candidate
 alc_ever2017,P_ALQ,ALQ111,candidate
+waist,P_BMX,BMXWAIST,candidate
+bp_rx_told,P_BPQ,BPQ040A,candidate
+bpsy1,P_BPXO,BPXOSY1,candidate
+bpsy2,P_BPXO,BPXOSY2,candidate
+bpsy3,P_BPXO,BPXOSY3,candidate
+bpdi1,P_BPXO,BPXODI1,candidate
+bpdi2,P_BPXO,BPXODI2,candidate
+bpdi3,P_BPXO,BPXODI3,candidate

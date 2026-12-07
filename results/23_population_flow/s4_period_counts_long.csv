@@ -97,6 +97,9 @@ gopalkrishnan,4,Not hepatitis-positive,2013-2018,16061
 gopalkrishnan,5,Alcohol group classifiable,1999-2004,12853
 gopalkrishnan,5,Alcohol group classifiable,2005-2012,19211
 gopalkrishnan,5,Alcohol group classifiable,2013-2018,14678
-gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",1999-2004,12160
-gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",2005-2012,18053
-gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",2013-2018,13896
+gopalkrishnan,6,Metabolic syndrome classifiable (inferred rule),1999-2004,12209
+gopalkrishnan,6,Metabolic syndrome classifiable (inferred rule),2005-2012,18405
+gopalkrishnan,6,Metabolic syndrome classifiable (inferred rule),2013-2018,13878
+gopalkrishnan,7,"AST, ALT, platelets valid = analytic sample",1999-2004,11621
+gopalkrishnan,7,"AST, ALT, platelets valid = analytic sample",2005-2012,17398
+gopalkrishnan,7,"AST, ALT, platelets valid = analytic sample",2013-2018,13211

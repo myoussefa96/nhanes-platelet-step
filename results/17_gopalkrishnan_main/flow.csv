@@ -6,8 +6,8 @@ exclude_unknown,2005-2012,all,"MEC examined, positive pooled weight and design i
 exclude_unknown,2005-2012,increased,"MEC examined, positive pooled weight and design identifiers",1165
 exclude_unknown,2005-2012,not_increased,"MEC examined, positive pooled weight and design identifiers",18670
 exclude_unknown,2013-2020,all,"MEC examined, positive pooled weight and design identifiers",33657
-exclude_unknown,2013-2020,increased,"MEC examined, positive pooled weight and design identifiers",951
-exclude_unknown,2013-2020,not_increased,"MEC examined, positive pooled weight and design identifiers",18012
+exclude_unknown,2013-2020,increased,"MEC examined, positive pooled weight and design identifiers",992
+exclude_unknown,2013-2020,not_increased,"MEC examined, positive pooled weight and design identifiers",17971
 exclude_unknown,1999-2004,all,age >=20 and known sex,14213
 exclude_unknown,1999-2004,increased,age >=20 and known sex,695
 exclude_unknown,1999-2004,not_increased,age >=20 and known sex,12372
@@ -15,8 +15,8 @@ exclude_unknown,2005-2012,all,age >=20 and known sex,21858
 exclude_unknown,2005-2012,increased,age >=20 and known sex,1155
 exclude_unknown,2005-2012,not_increased,age >=20 and known sex,18396
 exclude_unknown,2013-2020,all,age >=20 and known sex,19606
-exclude_unknown,2013-2020,increased,age >=20 and known sex,940
-exclude_unknown,2013-2020,not_increased,age >=20 and known sex,17065
+exclude_unknown,2013-2020,increased,age >=20 and known sex,981
+exclude_unknown,2013-2020,not_increased,age >=20 and known sex,17024
 exclude_unknown,1999-2004,all,hepatitis: exclude_unknown,13032
 exclude_unknown,1999-2004,increased,hepatitis: exclude_unknown,627
 exclude_unknown,1999-2004,not_increased,hepatitis: exclude_unknown,11534
@@ -24,8 +24,8 @@ exclude_unknown,2005-2012,all,hepatitis: exclude_unknown,20090
 exclude_unknown,2005-2012,increased,hepatitis: exclude_unknown,1055
 exclude_unknown,2005-2012,not_increased,hepatitis: exclude_unknown,17224
 exclude_unknown,2013-2020,all,hepatitis: exclude_unknown,17912
-exclude_unknown,2013-2020,increased,hepatitis: exclude_unknown,854
-exclude_unknown,2013-2020,not_increased,hepatitis: exclude_unknown,15756
+exclude_unknown,2013-2020,increased,hepatitis: exclude_unknown,893
+exclude_unknown,2013-2020,not_increased,hepatitis: exclude_unknown,15717
 exclude_unknown,1999-2004,all,alcohol group known,12161
 exclude_unknown,1999-2004,increased,alcohol group known,627
 exclude_unknown,1999-2004,not_increased,alcohol group known,11534
@@ -33,17 +33,26 @@ exclude_unknown,2005-2012,all,alcohol group known,18279
 exclude_unknown,2005-2012,increased,alcohol group known,1055
 exclude_unknown,2005-2012,not_increased,alcohol group known,17224
 exclude_unknown,2013-2020,all,alcohol group known,16610
-exclude_unknown,2013-2020,increased,alcohol group known,854
-exclude_unknown,2013-2020,not_increased,alcohol group known,15756
-exclude_unknown,1999-2004,all,FIB-4 complete,12084
-exclude_unknown,1999-2004,increased,FIB-4 complete,623
-exclude_unknown,1999-2004,not_increased,FIB-4 complete,11461
-exclude_unknown,2005-2012,all,FIB-4 complete,18021
-exclude_unknown,2005-2012,increased,FIB-4 complete,1041
-exclude_unknown,2005-2012,not_increased,FIB-4 complete,16980
-exclude_unknown,2013-2020,all,FIB-4 complete,16413
-exclude_unknown,2013-2020,increased,FIB-4 complete,845
-exclude_unknown,2013-2020,not_increased,FIB-4 complete,15568
+exclude_unknown,2013-2020,increased,alcohol group known,893
+exclude_unknown,2013-2020,not_increased,alcohol group known,15717
+exclude_unknown,1999-2004,all,metabolic syndrome classifiable,11614
+exclude_unknown,1999-2004,increased,metabolic syndrome classifiable,616
+exclude_unknown,1999-2004,not_increased,metabolic syndrome classifiable,10998
+exclude_unknown,2005-2012,all,metabolic syndrome classifiable,17608
+exclude_unknown,2005-2012,increased,metabolic syndrome classifiable,1015
+exclude_unknown,2005-2012,not_increased,metabolic syndrome classifiable,16593
+exclude_unknown,2013-2020,all,metabolic syndrome classifiable,15652
+exclude_unknown,2013-2020,increased,metabolic syndrome classifiable,859
+exclude_unknown,2013-2020,not_increased,metabolic syndrome classifiable,14793
+exclude_unknown,1999-2004,all,FIB-4 complete,11547
+exclude_unknown,1999-2004,increased,FIB-4 complete,612
+exclude_unknown,1999-2004,not_increased,FIB-4 complete,10935
+exclude_unknown,2005-2012,all,FIB-4 complete,17366
+exclude_unknown,2005-2012,increased,FIB-4 complete,1001
+exclude_unknown,2005-2012,not_increased,FIB-4 complete,16365
+exclude_unknown,2013-2020,all,FIB-4 complete,15480
+exclude_unknown,2013-2020,increased,FIB-4 complete,850
+exclude_unknown,2013-2020,not_increased,FIB-4 complete,14630
 exclude_positive_only,1999-2004,all,"MEC examined, positive pooled weight and design identifiers",29402
 exclude_positive_only,1999-2004,increased,"MEC examined, positive pooled weight and design identifiers",695
 exclude_positive_only,1999-2004,not_increased,"MEC examined, positive pooled weight and design identifiers",12372
@@ -51,8 +60,8 @@ exclude_positive_only,2005-2012,all,"MEC examined, positive pooled weight and de
 exclude_positive_only,2005-2012,increased,"MEC examined, positive pooled weight and design identifiers",1165
 exclude_positive_only,2005-2012,not_increased,"MEC examined, positive pooled weight and design identifiers",18670
 exclude_positive_only,2013-2020,all,"MEC examined, positive pooled weight and design identifiers",33657
-exclude_positive_only,2013-2020,increased,"MEC examined, positive pooled weight and design identifiers",951
-exclude_positive_only,2013-2020,not_increased,"MEC examined, positive pooled weight and design identifiers",18012
+exclude_positive_only,2013-2020,increased,"MEC examined, positive pooled weight and design identifiers",992
+exclude_positive_only,2013-2020,not_increased,"MEC examined, positive pooled weight and design identifiers",17971
 exclude_positive_only,1999-2004,all,age >=20 and known sex,14213
 exclude_positive_only,1999-2004,increased,age >=20 and known sex,695
 exclude_positive_only,1999-2004,not_increased,age >=20 and known sex,12372
@@ -60,8 +69,8 @@ exclude_positive_only,2005-2012,all,age >=20 and known sex,21858
 exclude_positive_only,2005-2012,increased,age >=20 and known sex,1155
 exclude_positive_only,2005-2012,not_increased,age >=20 and known sex,18396
 exclude_positive_only,2013-2020,all,age >=20 and known sex,19606
-exclude_positive_only,2013-2020,increased,age >=20 and known sex,940
-exclude_positive_only,2013-2020,not_increased,age >=20 and known sex,17065
+exclude_positive_only,2013-2020,increased,age >=20 and known sex,981
+exclude_positive_only,2013-2020,not_increased,age >=20 and known sex,17024
 exclude_positive_only,1999-2004,all,hepatitis: exclude_positive_only,13977
 exclude_positive_only,1999-2004,increased,hepatitis: exclude_positive_only,666
 exclude_positive_only,1999-2004,not_increased,hepatitis: exclude_positive_only,12187
@@ -69,8 +78,8 @@ exclude_positive_only,2005-2012,all,hepatitis: exclude_positive_only,21484
 exclude_positive_only,2005-2012,increased,hepatitis: exclude_positive_only,1105
 exclude_positive_only,2005-2012,not_increased,hepatitis: exclude_positive_only,18106
 exclude_positive_only,2013-2020,all,hepatitis: exclude_positive_only,19288
-exclude_positive_only,2013-2020,increased,hepatitis: exclude_positive_only,906
-exclude_positive_only,2013-2020,not_increased,hepatitis: exclude_positive_only,16814
+exclude_positive_only,2013-2020,increased,hepatitis: exclude_positive_only,946
+exclude_positive_only,2013-2020,not_increased,hepatitis: exclude_positive_only,16774
 exclude_positive_only,1999-2004,all,alcohol group known,12853
 exclude_positive_only,1999-2004,increased,alcohol group known,666
 exclude_positive_only,1999-2004,not_increased,alcohol group known,12187
@@ -78,14 +87,23 @@ exclude_positive_only,2005-2012,all,alcohol group known,19211
 exclude_positive_only,2005-2012,increased,alcohol group known,1105
 exclude_positive_only,2005-2012,not_increased,alcohol group known,18106
 exclude_positive_only,2013-2020,all,alcohol group known,17720
-exclude_positive_only,2013-2020,increased,alcohol group known,906
-exclude_positive_only,2013-2020,not_increased,alcohol group known,16814
-exclude_positive_only,1999-2004,all,FIB-4 complete,12160
-exclude_positive_only,1999-2004,increased,FIB-4 complete,631
-exclude_positive_only,1999-2004,not_increased,FIB-4 complete,11529
-exclude_positive_only,2005-2012,all,FIB-4 complete,18053
-exclude_positive_only,2005-2012,increased,FIB-4 complete,1045
-exclude_positive_only,2005-2012,not_increased,FIB-4 complete,17008
-exclude_positive_only,2013-2020,all,FIB-4 complete,16646
-exclude_positive_only,2013-2020,increased,FIB-4 complete,859
-exclude_positive_only,2013-2020,not_increased,FIB-4 complete,15787
+exclude_positive_only,2013-2020,increased,alcohol group known,946
+exclude_positive_only,2013-2020,not_increased,alcohol group known,16774
+exclude_positive_only,1999-2004,all,metabolic syndrome classifiable,12209
+exclude_positive_only,1999-2004,increased,metabolic syndrome classifiable,649
+exclude_positive_only,1999-2004,not_increased,metabolic syndrome classifiable,11560
+exclude_positive_only,2005-2012,all,metabolic syndrome classifiable,18405
+exclude_positive_only,2005-2012,increased,metabolic syndrome classifiable,1061
+exclude_positive_only,2005-2012,not_increased,metabolic syndrome classifiable,17344
+exclude_positive_only,2013-2020,all,metabolic syndrome classifiable,16596
+exclude_positive_only,2013-2020,increased,metabolic syndrome classifiable,904
+exclude_positive_only,2013-2020,not_increased,metabolic syndrome classifiable,15692
+exclude_positive_only,1999-2004,all,FIB-4 complete,11621
+exclude_positive_only,1999-2004,increased,FIB-4 complete,620
+exclude_positive_only,1999-2004,not_increased,FIB-4 complete,11001
+exclude_positive_only,2005-2012,all,FIB-4 complete,17398
+exclude_positive_only,2005-2012,increased,FIB-4 complete,1005
+exclude_positive_only,2005-2012,not_increased,FIB-4 complete,16393
+exclude_positive_only,2013-2020,all,FIB-4 complete,15698
+exclude_positive_only,2013-2020,increased,FIB-4 complete,863
+exclude_positive_only,2013-2020,not_increased,FIB-4 complete,14835

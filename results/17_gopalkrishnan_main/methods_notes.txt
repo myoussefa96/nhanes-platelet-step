@@ -1,5 +1,5 @@
 CDC P_ combined 2017-March 2020 replaces 2017-18 J data.
 2013-16 weights 2/7.2; P_ weights 3.2/7.2.
 P_ALQ (ALQ121, ALQ130, ALQ111) and hepatitis codes (LBDHBG, LBXHCR) checked against CDC codebooks on 2026-12-05.
-Alcohol ALQ121 category midpoints are Step16a approximations.
+Alcohol ALQ121 category upper ends (assumed rule); participants whose metabolic syndrome cannot be classified excluded (inferred rule), Step16a.
 Step16a flow.csv is preliminary; use final participants.csv for cohort counts.

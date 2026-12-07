@@ -2,7 +2,7 @@ Sensitivity replication; NHANES 1999-2018, MEC weights scaled by era.
 Both hepatitis policies reported: exclude unknown and exclude positive only.
 HCV RNA code 3 (2013+) denotes negative screening antibody, per CDC.
 ALQ120U 1=week, 2=month, 3=year verified in CDC codebooks.
-ALQ121 (2017-18) category midpoint approximation is an analytic assumption.
+ALQ121 (2017-18) category upper ends are an assumed rule; participants whose metabolic syndrome cannot be classified are excluded (inferred rule).
 Uncorrected platelets and AST/ALT; age-specific FIB-4 thresholds.
 Survey lonely PSU policy: adjust; domain lonely PSU adjustment enabled.
 Survey CIs: svyciprop(logit), 95%; author interval method not established.

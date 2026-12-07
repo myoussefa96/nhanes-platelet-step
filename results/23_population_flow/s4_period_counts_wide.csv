@@ -21,4 +21,5 @@ gopalkrishnan,2,Positive MEC weight and design identifiers,,,,,,29402,39303,2806
 gopalkrishnan,3,"Age ≥ 20 years, sex recorded",,,,,,14213,21858,16327,52398
 gopalkrishnan,4,Not hepatitis-positive,,,,,,13977,21484,16061,51522
 gopalkrishnan,5,Alcohol group classifiable,,,,,,12853,19211,14678,46742
-gopalkrishnan,6,"AST, ALT, platelets valid = analytic sample",,,,,,12160,18053,13896,44109
+gopalkrishnan,6,Metabolic syndrome classifiable (inferred rule),,,,,,12209,18405,13878,44492
+gopalkrishnan,7,"AST, ALT, platelets valid = analytic sample",,,,,,11621,17398,13211,42230
