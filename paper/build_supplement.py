@@ -476,6 +476,8 @@ def elt(chem):
     rows = [["n (complete exams / group)"] + [f"{[x for x in el if x['chemistry'] == chem and x['group'] == g and x['measure'] == 'median_lsm_kpa'][0]['n']} / {[x for x in el if x['chemistry'] == chem and x['group'] == g and x['measure'] == 'pct_with_complete_exam'][0]['n']}" for g in "ABC"]]
     for k, lab, dd in EL:
         rows.append([lab] + [ci(r["estimate"], r["ci_lower"], r["ci_upper"], dd) for g in "ABC" for r in el if r["chemistry"] == chem and r["group"] == g and r["measure"] == k])
+        if k == "pct_lsm97":  # unweighted number meeting the endpoint
+            rows.append(["Stiffness ≥ 9.7 kPa, n (unweighted)"] + [str(int(float(r["estimate"]))) for g in "ABC" for r in el if r["chemistry"] == chem and r["group"] == g and r["measure"] == "count_lsm97"])
     return table(["Characteristic", "A: FIB-4 ≤ 2.67", "B: 2.67 to 2.954 (reclassified band)", "C: > 2.954"], rows)
 T["S18A"] = elt("bridged"); T["S18C"] = elt("measured")
 QL8 = {"margin_A": "A: FIB-4 ≤ 2.67", "margin_B": "B: reclassified band", "margin_C": "C: FIB-4 > 2.954", "difference_B_minus_A": "B minus A", "difference_C_minus_B": "C minus B"}
