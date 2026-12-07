@@ -25,6 +25,9 @@ if (abs(M - 1.10627) > 1e-8) stop('Unexpected multiplier')
 EQ <- list(ast=c(a=1.018, b=3.762), alt=c(a=1.013, b=2.688))
 conv <- function(x, yr, e) ifelse(yr == 2017, e[['a']]*x + e[['b']], x)
 qt975 <- function(df) qt(.975, df)
+# Bounded 95% CI for a proportion p (0-1) with standard error se: logit scale, t on df (delta method).
+logit_ci <- function(p, se, df) { if (!is.finite(p) || p <= 0 || p >= 1) return(c(NA, NA))
+  s <- se/(p*(1 - p)); plogis(qlogis(p) + c(-1, 1)*qt975(df)*s) }
 
 D0 <- read.csv(file.path(res, '09_reproduce_fib4', 'participants_analysis_population_mec.csv'), stringsAsFactors=FALSE)
 D0 <- D0[D0$RIDSTATR == 2 & is.finite(D0$WTMEC2YR) & D0$WTMEC2YR > 0 & !is.na(D0$SDMVSTRA) & !is.na(D0$SDMVPSU), ]
@@ -60,8 +63,9 @@ for (chem in c('bridged','measured')) {
   gv <- if (chem == 'bridged') 'gB' else 'gM'
   for (g in c('A','B','C')) {
     ing <- e[[gv]] == g
-    m <- svymean(~as.numeric(complete), subset(desE, ing))
-    addA(chem, g, 'pct_with_complete_exam', 100*coef(m), 100*(coef(m) - qE*SE(m)), 100*(coef(m) + qE*SE(m)), sum(ing))
+    m <- svymean(~as.numeric(complete), subset(desE, ing)); b <- 100*logit_ci(coef(m), SE(m), dfE)
+    addA(chem, g, 'pct_with_complete_exam', 100*coef(m), b[1], b[2], sum(ing))
+    addA(chem, g, 'count_complete_exam', sum(ing & e$complete), NA, NA, sum(ing))  # unweighted
     sd <- subset(desE, ing & complete)
     nn <- sum(ing & e$complete)
     q <- svyquantile(~LUXSMED, sd, 0.5, ci=TRUE, df=dfE); ci <- confint(q)
@@ -69,7 +73,8 @@ for (chem in c('bridged','measured')) {
     q <- svyquantile(~LUXCAPM, sd, 0.5, ci=TRUE, df=dfE, na.rm=TRUE); ci <- confint(q)
     addA(chem, g, 'median_cap_dbm', coef(q), ci[1], ci[2], nn)
     for (v in c('lsm8','lsm97','lsm136','female','diabetes','heavy')) { m <- svymean(as.formula(paste0('~', v)), sd)
-      addA(chem, g, paste0('pct_', v), 100*coef(m), 100*(coef(m) - qE*SE(m)), 100*(coef(m) + qE*SE(m)), nn) }
+      b <- 100*logit_ci(coef(m), SE(m), dfE); addA(chem, g, paste0('pct_', v), 100*coef(m), b[1], b[2], nn) }
+    for (v in c('lsm8','lsm97','lsm136')) addA(chem, g, paste0('count_', v), sum(e[[v]][ing & e$complete]), NA, NA, nn)  # unweighted
     for (v in c('RIDAGEYR','BMXBMI','platelets','astB')) { m <- svymean(as.formula(paste0('~', v)), sd, na.rm=TRUE)
       addA(chem, g, paste0('mean_', v), coef(m), coef(m) - qE*SE(m), coef(m) + qE*SE(m), nn) }
   }
@@ -94,9 +99,9 @@ mu <- setNames(as.numeric(coef(estM)), names(thetaM(weights(desC), NULL))); V <-
 rowsM <- list()
 for (chem in c('gB','gM')) for (y in c('lsm97','lsm8')) {
   k <- function(g) paste(chem, y, g, sep='|')
-  for (g in c('A','B','C')) { s <- sqrt(V[k(g), k(g)])
+  for (g in c('A','B','C')) { s <- sqrt(V[k(g), k(g)]); b <- 100*logit_ci(mu[k(g)]/100, s/100, dfC)  # bounded margin CI
     rowsM[[length(rowsM)+1]] <- data.frame(chemistry=ifelse(chem == 'gB', 'bridged', 'measured'), outcome=y, quantity=paste0('margin_', g),
-      estimate=mu[k(g)], ci_lower=mu[k(g)] - qt975(dfC)*s, ci_upper=mu[k(g)] + qt975(dfC)*s, df=dfC, row.names=NULL) }
+      estimate=mu[k(g)], ci_lower=b[1], ci_upper=b[2], df=dfC, row.names=NULL) }
   for (cc in list(c('B','A'), c('C','B'))) { d <- mu[k(cc[1])] - mu[k(cc[2])]
     s <- sqrt(V[k(cc[1]), k(cc[1])] + V[k(cc[2]), k(cc[2])] - 2*V[k(cc[1]), k(cc[2])])
     rowsM[[length(rowsM)+1]] <- data.frame(chemistry=ifelse(chem == 'gB', 'bridged', 'measured'), outcome=y, quantity=paste0('difference_', cc[1], '_minus_', cc[2]),
@@ -108,7 +113,7 @@ message('Complete exams ', sum(e$complete), ' of ', nrow(e), '; group B n = ', s
 writeLines(c('Step 20f: 2017-2018 liver stiffness by FIB-4 group (exploratory). Code: scripts/20f_elastography.R (make step20).',
   'LUX_J complete exams (LUAXSTAT = 1); groups by FIB-4 (age capped 80): A <= 2.67, B (2.67, 2.954], C > 2.954; WTMEC2YR.',
   'by_group.csv: weighted medians (svyquantile CIs), percentages and means by group, chemistry-adjusted (bridged) and measured.',
-  'adjusted.csv: margins adjusted for ns(age, 3) + sex, averaged over all adults with a complete exam; JKn refits; paired contrasts; t on 15 df.',
+  'adjusted.csv: margins adjusted for ns(age, 3) + sex, averaged over all adults with a complete exam; JKn refits; paired contrasts; t on 15 df. Percentages and margins have logit-scale (bounded) CIs; differences have symmetric CIs. count_* rows are unweighted counts.',
   'Groups are ordered by FIB-4, so the comparison cannot validate either platelet scale.'),
   file.path(out, 'README_methods.txt'))
 message('PASS: wrote Step 20f outputs to ', out)
