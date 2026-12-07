@@ -225,6 +225,14 @@ for (mp in names(MAPS)) {
       n_increased_last_era=b$n[1], cases_increased_last_era=b$cases[1], n_other_last_era=b$n[2], df=a$df + b$df, row.names=NULL) }
 }
 A <- do.call(rbind, rowsA)
+# Ratio of last- to first-era prevalence (the published "more than doubled"), main mapping (upper ends), without and
+# with rescaling. Eras are independent samples: var(log ratio) = var_a/a^2 + var_b/b^2; CI exp(log r +/- t*se).
+grpU <- classify(MAPS$upper); aU <- era_est('1999-2004', grpU); bU <- era_est('2013-2020', grpU)
+rowsR <- list()
+for (j in 1:4) { r <- bU$mean[j]/aU$mean[j]; se <- sqrt(aU$cov[j, j]/aU$mean[j]^2 + bU$cov[j, j]/bU$mean[j]^2); tt <- qt(.975, aU$df + bU$df)
+  rowsR[[j]] <- data.frame(group=c('increased','increased','not_increased','not_increased')[j], scenario=c('none','boundary_86')[(j - 1) %% 2 + 1],
+    first_era_pct=aU$mean[j], last_era_pct=bU$mean[j], ratio=r, ci_lower=exp(log(r) - tt*se), ci_upper=exp(log(r) + tt*se), df=aU$df + bU$df, row.names=NULL) }
+write.csv(do.call(rbind, rowsR), file.path(out, 'prevalence_ratio.csv'), row.names=FALSE)
 if (!identical(classify(MAPS$upper), x$alcohol_group)) stop('Main mapping does not reproduce the Step 16a/17a alcohol groups')
 message('PASS: main ALQ121 mapping reproduces Table 4')
 write.csv(A, file.path(out, 'alq121_mapping.csv'), row.names=FALSE)
@@ -290,6 +298,7 @@ writeLines(c('Step 17c: Gopalkrishnan et al. main analysis, sensitivity analyses
   'group_difference.csv: both drinking groups are domains of one replicate vector, so the difference in points removed uses the full joint',
   '  covariance; se_if_groups_treated_independent_pp is a diagnostic only. group_rows_primary.csv: per-group rows (read by Step 20d).',
   'age35_65.csv: ages 35-65 inclusive as a domain of the main cohort; published 35-65 values are not in the repository.',
+  'prevalence_ratio.csv: 2013-March 2020 / 1999-2004 prevalence ratio by group, without and with boundary-based rescaling (main mapping); log-scale CI, eras independent.',
   'alq121_mapping.csv: ALQ121 occasions/year: midpoint 365,286,182,104,52,30,12,9,4.5,1.5; lower 365,260,156,104,52,24,12,7,3,1; upper (main, assumed) 365,312,208,104,52,36,12,11,6,2.',
   '  Crude prevalence above the authors\' cut-off; JKn within era (cycle-nested strata), eras independent, t on summed df. Midpoints reproduce Table 4.',
   'cohort_characteristics.csv: weighted characteristics (era-scaled weights as in Step 17), eligible main cohort; medians are weighted (Q1 to Q3).',

@@ -597,6 +597,12 @@ def gop_n(step):
 n, ni, no = gop_n("17_gopalkrishnan_main"); T["GOP_N"] = f"{n:,}"
 n, ni, no = gop_n("16_gopalkrishnan"); T["GOP_SENS_N"] = f"{n:,}"; T["GOP_SENS_INC"] = f"{ni:,}"; T["GOP_SENS_OTH"] = f"{no:,}"
 
+# ---------------- Gopalkrishnan et al.: last- to first-era prevalence ratio (Step 17c) ----------------
+pr = {(r["group"], r["scenario"]): r for r in rd(U / "17c_gopalkrishnan_sensitivity/prevalence_ratio.csv")}
+for gk, gl in (("increased", "INC"), ("not_increased", "OTH")):
+    for sk, sl in (("none", "RAW"), ("boundary_86", "RES")):
+        r = pr[(gk, sk)]; T[f"GOP_RATIO_{gl}_{sl}"] = f"{float(r['ratio']):.2f} ({float(r['ci_lower']):.2f} to {float(r['ci_upper']):.2f})"
+
 # ---------------- Lee et al. values quoted in the text (Tables S6, S8b, S8e) ----------------
 lm = rd(U / "11_fib4_sensitivity/adjusted_margins_mec.csv")
 def lee_n(preg):

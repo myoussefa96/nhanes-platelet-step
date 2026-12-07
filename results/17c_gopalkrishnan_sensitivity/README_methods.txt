@@ -5,6 +5,7 @@ Cohort: results/17_gopalkrishnan_main/participants.csv, eligible_exclude_positiv
 group_difference.csv: both drinking groups are domains of one replicate vector, so the difference in points removed uses the full joint
   covariance; se_if_groups_treated_independent_pp is a diagnostic only. group_rows_primary.csv: per-group rows (read by Step 20d).
 age35_65.csv: ages 35-65 inclusive as a domain of the main cohort; published 35-65 values are not in the repository.
+prevalence_ratio.csv: 2013-March 2020 / 1999-2004 prevalence ratio by group, without and with boundary-based rescaling (main mapping); log-scale CI, eras independent.
 alq121_mapping.csv: ALQ121 occasions/year: midpoint 365,286,182,104,52,30,12,9,4.5,1.5; lower 365,260,156,104,52,24,12,7,3,1; upper (main, assumed) 365,312,208,104,52,36,12,11,6,2.
   Crude prevalence above the authors' cut-off; JKn within era (cycle-nested strata), eras independent, t on summed df. Midpoints reproduce Table 4.
 cohort_characteristics.csv: weighted characteristics (era-scaled weights as in Step 17), eligible main cohort; medians are weighted (Q1 to Q3).

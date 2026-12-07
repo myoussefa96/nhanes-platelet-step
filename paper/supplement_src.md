@@ -393,6 +393,8 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 
 \endgroup
 
+**Gopalkrishnan et al.: relative change.** The published report states that prevalence among increased consumers "more than doubled". Ratio of 2013–March 2020 to 1999–2004 prevalence (main analysis, AST/ALT as measured; eras are independent samples, so the CI is computed on the log scale from the two eras' variances): increased consumers {{GOP_RATIO_INC_RAW}} without rescaling and {{GOP_RATIO_INC_RES}} with the boundary-based rescaling; other adults {{GOP_RATIO_OTH_RAW}} and {{GOP_RATIO_OTH_RES}}.
+
 **Gopalkrishnan et al.: hepatitis rule (Table S8d).** The main analysis excludes participants positive for hepatitis B surface antigen or HCV RNA and retains those with unknown status; the variant also excludes unknown status. The main rule gave counts closer to the published ones. In these groups the boundary-based and 100% scenarios gave identical results among increased consumers.
 
 \begingroup\scriptsize
