@@ -126,7 +126,7 @@ Sequential exclusions from all NHANES participants to each analytic sample; each
 
 \endgroup
 
-**Population 3b: Gopalkrishnan et al. sensitivity analysis, 1999–2018 (exclude-positive-only rule).** Analytic sample: increased alcohol use 2,343, other adults 41,766 (published 2,275 and 39,944).
+**Population 3b: Gopalkrishnan et al. sensitivity analysis, 1999–2018 (exclude-positive-only rule).** Analytic sample: increased alcohol use {{GOP_SENS_INC}}, other adults {{GOP_SENS_OTH}} (published 2,275 and 39,944).
 
 \begingroup\footnotesize
 
@@ -226,7 +226,7 @@ Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1�
 
 \endgroup
 
-**B. Gopalkrishnan et al. cohort, 1999–2018 sensitivity analysis (exclude-positive-only rule; n = 44,109).** The main-analysis cohort (1999–March 2020, n = 46,859) is described in panel D.
+**B. Gopalkrishnan et al. cohort, 1999–2018 sensitivity analysis (exclude-positive-only rule; n = {{GOP_SENS_N}}).** The main-analysis cohort (1999–March 2020, n = {{GOP_N}}) is described in panel D.
 
 \begingroup\footnotesize
 
@@ -242,7 +242,7 @@ Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1�
 
 \endgroup
 
-**D. Gopalkrishnan et al. main-analysis cohort (1999–March 2020; n = 46,859): weighted characteristics by era.** Era-scaled examination weights, so each era's weighted population is that era's average; the all-eras column pools the participants. Laboratory values as measured; FIB-4 with age as recorded.
+**D. Gopalkrishnan et al. main-analysis cohort (1999–March 2020; n = {{GOP_N}}): weighted characteristics by era.** Era-scaled examination weights, so each era's weighted population is that era's average; the all-eras column pools the participants. Laboratory values as measured; FIB-4 with age as recorded.
 
 \begingroup\footnotesize
 
@@ -281,7 +281,7 @@ Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1�
 
 ### Data handling
 
-Platelet count (`LBXPLTSI`, 10⁹/L) was analyzed as recorded. A few values coded 999.9 or 1000, at most one per cycle, were retained. Whether these values are measurement limits is unresolved; their effect is negligible. In the modified NFS, self-reported diabetes or borderline diabetes was defined as `DIQ010` = 1 or 3. In main-text Table 1, self-reported diabetes is `DIQ010` = 1. Gopalkrishnan et al.: from 2017–2018 the alcohol frequency question (`ALQ121`) has categorical answers, which were converted to occasions per year with assumed values (every day 365; nearly every day 286; 3–4 times a week 182; 2 times a week 104; once a week 52; 2–3 times a month 30; once a month 12; 7–11 times a year 9; 3–6 times a year 4.5; 1–2 times a year 1.5). These are approximate midpoints chosen for this study, not NHANES values; they determine who counts as an increased consumer in the last era. Lower and upper ends of each category were tested as alternatives (Table S8e, continued).
+Platelet count (`LBXPLTSI`, 10⁹/L) was analyzed as recorded. A few values coded 999.9 or 1000, at most one per cycle, were retained. Whether these values are measurement limits is unresolved; their effect is negligible. In the modified NFS, self-reported diabetes or borderline diabetes was defined as `DIQ010` = 1 or 3. In main-text Table 1, self-reported diabetes is `DIQ010` = 1. Gopalkrishnan et al.: two rules are not stated in their report and were inferred, because in a search over about 28 million combinations of plausible choices they reproduced the published group sizes most closely (cohort {{GOP_N}}, published 44,628). They may be what the authors did, but neither is stated. First, participants whose metabolic syndrome could not be classified were excluded: no waist circumference, or blood pressure unknown (no complete readings, no reading ≥ 130/85 mm Hg and not told to take blood-pressure medicine, `BPQ040A`). The authors report metabolic syndrome and BMI for every participant in their Table 1, which is consistent with this rule. Second, from 2017–2018 the alcohol frequency question (`ALQ121`) has categorical answers, which were converted to occasions per year with the upper end of each range (every day 365; nearly every day 312; 3–4 times a week 208; 2 times a week 104; once a week 52; 2–3 times a month 36; once a month 12; 7–11 times a year 11; 3–6 times a year 6; 1–2 times a year 2). These are not NHANES values; they determine who counts as an increased consumer in the last era. Midpoints and lower ends of each category were tested as alternatives (Table S8e, continued).
 
 ### Statistical methods
 
@@ -393,7 +393,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 
 \endgroup
 
-**Gopalkrishnan et al.: hepatitis rule (Table S8d).** The main analysis excludes participants positive for hepatitis B surface antigen or HCV RNA and retains those with unknown status; the variant also excludes unknown status, which gave counts closer to the published ones. In these groups the boundary-based and 100% scenarios gave identical results among increased consumers.
+**Gopalkrishnan et al.: hepatitis rule (Table S8d).** The main analysis excludes participants positive for hepatitis B surface antigen or HCV RNA and retains those with unknown status; the variant also excludes unknown status. The main rule gave counts closer to the published ones. In these groups the boundary-based and 100% scenarios gave identical results among increased consumers.
 
 \begingroup\scriptsize
 
@@ -428,7 +428,7 @@ Shares are given only when the change without rescaling excluded zero; values ab
 
 \endgroup
 
-**Table S8e (continued). Gopalkrishnan et al.: occasions per year assigned to the categorical 2017–March 2020 alcohol frequency answers.** Main analysis, boundary-based rescaling, AST/ALT as measured. Midpoints: 365, 286, 182, 104, 52, 30, 12, 9, 4.5, 1.5; lower ends: 365, 260, 156, 104, 52, 24, 12, 7, 3, 1; upper ends: 365, 312, 208, 104, 52, 36, 12, 11, 6, 2 (for every day, nearly every day, 3–4 times a week, twice a week, once a week, 2–3 times a month, once a month, 7–11, 3–6 and 1–2 times a year). Only the last era changes. Paired jackknife, t on 99 df; conditional on the multiplier.
+**Table S8e (continued). Gopalkrishnan et al.: occasions per year assigned to the categorical 2017–March 2020 alcohol frequency answers.** Main analysis (upper ends), boundary-based rescaling, AST/ALT as measured. Midpoints: 365, 286, 182, 104, 52, 30, 12, 9, 4.5, 1.5; lower ends: 365, 260, 156, 104, 52, 24, 12, 7, 3, 1; upper ends: 365, 312, 208, 104, 52, 36, 12, 11, 6, 2 (for every day, nearly every day, 3–4 times a week, twice a week, once a week, 2–3 times a month, once a month, 7–11, 3–6 and 1–2 times a year). Only the last era changes. Paired jackknife, t on 99 df; conditional on the multiplier.
 
 \begingroup\footnotesize
 

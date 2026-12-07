@@ -67,7 +67,7 @@ for name in sorted(x for x in p_sums if x.endswith(".xpt")):
     if f"P/{name}" in repo: ok = ok and repo[f"P/{name}"] == h
     n_chk += 1; n_ok += ok
     lab = {"P_DEMO": "Demographic variables and sample weights", "P_CBC": "Complete blood count with 5-part differential",
-           "P_BIOPRO": "Standard biochemistry profile", "P_ALQ": "Alcohol use", "P_HEPBD": "Hepatitis B: core antibody, surface antigen; hepatitis D antibody",
+           "P_BIOPRO": "Standard biochemistry profile", "P_BMX": "Body measures", "P_BPQ": "Blood pressure and cholesterol", "P_BPXO": "Blood pressure, oscillometric measurement", "P_ALQ": "Alcohol use", "P_HEPBD": "Hepatitis B: core antibody, surface antigen; hepatitis D antibody",
            "P_HEPC": "Hepatitis C: RNA, confirmed antibody, genotype"}[name[:-4]]
     rows.append(["2017–March 2020", f"`{name}`", lab, f"`{h}`", "yes" if ok else "**no**"])
 T["S1"] = table(["Cycle", "File", "Content (NHANES title)", "SHA-256", "Matches record"], rows, [2, 3, 8, 11, 2])
@@ -111,6 +111,7 @@ S4TXT = {
  "gopalkrishnan": [("All NHANES participants (interviewed)", ""), ("MEC-examined", "Interview only (RIDSTATR = 1), no examination"),
    ("Positive era-scaled MEC weight and design identifiers", "Zero/missing MEC weight or missing SDMVSTRA/SDMVPSU"), ("Age >= 20 years and sex recorded", "Age < 20 years"),
    ("Not hepatitis-positive", "HBsAg positive or HCV RNA positive (unknown status retained)"), ("Alcohol group classifiable", "Alcohol intake not classifiable"),
+   ("Metabolic syndrome classifiable (inferred rule)", "Waist circumference or blood pressure missing"),
    ("AST, ALT, platelets valid = analytic sample", "Missing AST, ALT or platelet count")]}
 s4 = rd(U / "23_population_flow/s4_period_counts_long.csv")
 def s4_table(cohort):
@@ -141,10 +142,12 @@ for r in fl:
 vals = {(r["stage"], r["period"]): int(r["n_remaining"]) for r in fl}
 REASON = {"MEC examined, positive pooled weight and design identifiers": "Interview only, or no positive MEC weight / design identifiers",
           "age >=20 and known sex": "Age < 20 years", "hepatitis: exclude_positive_only": "HBsAg positive or HCV RNA positive (unknown status retained)",
-          "alcohol group known": "Alcohol intake not classifiable", "FIB-4 complete": "Missing AST, ALT or platelet count"}
+          "alcohol group known": "Alcohol intake not classifiable",
+          "metabolic syndrome classifiable": "Waist circumference or blood pressure missing", "FIB-4 complete": "Missing AST, ALT or platelet count"}
 LABEL = {"MEC examined, positive pooled weight and design identifiers": "MEC-examined with positive pooled weight and design identifiers",
          "age >=20 and known sex": "Age ≥ 20 years and sex recorded", "hepatitis: exclude_positive_only": "Not hepatitis-positive",
-         "alcohol group known": "Alcohol group classifiable", "FIB-4 complete": "AST, ALT, platelets valid = analytic sample"}
+         "alcohol group known": "Alcohol group classifiable",
+         "metabolic syndrome classifiable": "Metabolic syndrome classifiable (inferred rule)", "FIB-4 complete": "AST, ALT, platelets valid = analytic sample"}
 rows = [["All participants in the files (interviewed)", ""] + [f"{inter[e]:,}" for e in ERA] + [f"{sum(inter.values()):,}"]]
 prev = {e: inter[e] for e in ERA}
 for s in stages:
@@ -370,7 +373,7 @@ rows = []
 LBQ = {"inc_raw": "Increased alcohol use: change without rescaling", "inc_res": "Increased alcohol use: rescaled change", "inc_att": "Increased alcohol use: attenuation",
        "oth_raw": "Other adults: change without rescaling", "oth_res": "Other adults: rescaled change", "oth_att": "Other adults: attenuation", "diff_att": "Difference in attenuation"}
 for r in rd(U / "17c_gopalkrishnan_sensitivity/alq121_mapping.csv"):
-    rows.append([{"midpoint": "Midpoints (main)", "lower": "Lower ends", "upper": "Upper ends"}[r["mapping"]], LBQ[r["quantity"]],
+    rows.append([{"midpoint": "Midpoints", "lower": "Lower ends", "upper": "Upper ends (main)"}[r["mapping"]], LBQ[r["quantity"]],
                  ci(r["estimate_pp"], r["ci_lower"], r["ci_upper"]), f"{int(r['n_increased_last_era']):,} / {r['cases_increased_last_era']}"])
 T["S8F"] = table(["Occasions per year assigned", "Quantity", "Percentage points (95% CI)", "Increased consumers in 2013–March 2020, n / cases"], rows)
 
@@ -584,6 +587,13 @@ for var, vl in (("exclude_positive_only", "Exclude positive only (main)"), ("exc
             rows.append([vl, gl, al, f"{int(r['n_first']):,} / {int(r['n_last']):,}", ci(r["raw_change_pp"], r["raw_ci_lower"], r["raw_ci_upper"]),
                          ci(r["corrected_change_pp"], r["corrected_ci_lower"], r["corrected_ci_upper"]), ci(r["removed_pp"], r["removed_ci_lower"], r["removed_ci_upper"])])
 T["S8D"] = table(["Hepatitis rule", "Group", "Age", "n first / last era", "Change without rescaling", "Boundary-based rescaling", "Attenuation"], rows, [4, 4, 1, 3, 4, 4, 4])
+
+# ---------------- Gopalkrishnan et al. cohort sizes quoted in the text (Tables S4, S6) ----------------
+def gop_n(step):
+    z = [r for r in rd(U / step / "participants.csv") if r["eligible_exclude_positive_only"] == "1"]
+    return len(z), sum(r["alcohol_group"] == "increased" for r in z), sum(r["alcohol_group"] == "not_increased" for r in z)
+n, ni, no = gop_n("17_gopalkrishnan_main"); T["GOP_N"] = f"{n:,}"
+n, ni, no = gop_n("16_gopalkrishnan"); T["GOP_SENS_N"] = f"{n:,}"; T["GOP_SENS_INC"] = f"{ni:,}"; T["GOP_SENS_OTH"] = f"{no:,}"
 
 # ---------------- Lee et al. values quoted in the text (Tables S6, S8b, S8e) ----------------
 lm = rd(U / "11_fib4_sensitivity/adjusted_margins_mec.csv")
