@@ -11,10 +11,10 @@ lee,1,MEC-examined,19759,19593,20015,19151,18248,,,,96766
 lee,2,Positive MEC weight and design identifiers,19759,19593,20015,19151,18248,,,,96766
 lee,3,"Age ≥ 20 years, sex recorded",9471,9515,11766,10907,10739,,,,52398
 lee,4,Not hepatitis-positive (unknown status retained),9323,9344,11570,10701,10574,,,,51512
-lee,5,Alcohol group classifiable,8626,8494,10356,9576,9681,,,,46733
-lee,6,All five metabolic syndrome components measured,7761,7686,9502,8642,8672,,,,42263
-lee,7,Smoking status known,7748,7684,9498,8638,8665,,,,42233
-lee,8,"AST, ALT, platelets valid = analytic sample",7742,7592,9450,8605,8616,,,,42005
+lee,5,Alcohol group classifiable,8634,8498,10364,9580,9688,,,,46764
+lee,6,All five metabolic syndrome components measured,7842,7726,9529,8667,8690,,,,42454
+lee,7,Smoking status (unknown counted as non-smoker),7842,7726,9529,8667,8690,,,,42454
+lee,8,"AST, ALT, platelets valid = analytic sample",7836,7633,9481,8634,8641,,,,42225
 gopalkrishnan,0,All NHANES participants (interviewed),,,,,,31126,40790,29400,101316
 gopalkrishnan,1,MEC-examined,,,,,,29402,39303,28061,96766
 gopalkrishnan,2,Positive MEC weight and design identifiers,,,,,,29402,39303,28061,96766

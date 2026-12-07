@@ -59,26 +59,26 @@ lee,4,Not hepatitis-positive (unknown status retained),2003-2006,9344
 lee,4,Not hepatitis-positive (unknown status retained),2007-2010,11570
 lee,4,Not hepatitis-positive (unknown status retained),2011-2014,10701
 lee,4,Not hepatitis-positive (unknown status retained),2015-2018,10574
-lee,5,Alcohol group classifiable,1999-2002,8626
-lee,5,Alcohol group classifiable,2003-2006,8494
-lee,5,Alcohol group classifiable,2007-2010,10356
-lee,5,Alcohol group classifiable,2011-2014,9576
-lee,5,Alcohol group classifiable,2015-2018,9681
-lee,6,All five metabolic syndrome components measured,1999-2002,7761
-lee,6,All five metabolic syndrome components measured,2003-2006,7686
-lee,6,All five metabolic syndrome components measured,2007-2010,9502
-lee,6,All five metabolic syndrome components measured,2011-2014,8642
-lee,6,All five metabolic syndrome components measured,2015-2018,8672
-lee,7,Smoking status known,1999-2002,7748
-lee,7,Smoking status known,2003-2006,7684
-lee,7,Smoking status known,2007-2010,9498
-lee,7,Smoking status known,2011-2014,8638
-lee,7,Smoking status known,2015-2018,8665
-lee,8,"AST, ALT, platelets valid = analytic sample",1999-2002,7742
-lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7592
-lee,8,"AST, ALT, platelets valid = analytic sample",2007-2010,9450
-lee,8,"AST, ALT, platelets valid = analytic sample",2011-2014,8605
-lee,8,"AST, ALT, platelets valid = analytic sample",2015-2018,8616
+lee,5,Alcohol group classifiable,1999-2002,8634
+lee,5,Alcohol group classifiable,2003-2006,8498
+lee,5,Alcohol group classifiable,2007-2010,10364
+lee,5,Alcohol group classifiable,2011-2014,9580
+lee,5,Alcohol group classifiable,2015-2018,9688
+lee,6,All five metabolic syndrome components measured,1999-2002,7842
+lee,6,All five metabolic syndrome components measured,2003-2006,7726
+lee,6,All five metabolic syndrome components measured,2007-2010,9529
+lee,6,All five metabolic syndrome components measured,2011-2014,8667
+lee,6,All five metabolic syndrome components measured,2015-2018,8690
+lee,7,Smoking status (unknown counted as non-smoker),1999-2002,7842
+lee,7,Smoking status (unknown counted as non-smoker),2003-2006,7726
+lee,7,Smoking status (unknown counted as non-smoker),2007-2010,9529
+lee,7,Smoking status (unknown counted as non-smoker),2011-2014,8667
+lee,7,Smoking status (unknown counted as non-smoker),2015-2018,8690
+lee,8,"AST, ALT, platelets valid = analytic sample",1999-2002,7836
+lee,8,"AST, ALT, platelets valid = analytic sample",2003-2006,7633
+lee,8,"AST, ALT, platelets valid = analytic sample",2007-2010,9481
+lee,8,"AST, ALT, platelets valid = analytic sample",2011-2014,8634
+lee,8,"AST, ALT, platelets valid = analytic sample",2015-2018,8641
 gopalkrishnan,0,All NHANES participants (interviewed),1999-2004,31126
 gopalkrishnan,0,All NHANES participants (interviewed),2005-2012,40790
 gopalkrishnan,0,All NHANES participants (interviewed),2013-2018,29400
