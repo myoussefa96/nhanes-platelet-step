@@ -349,6 +349,14 @@ for r in rd(U30 / "age_band_changes.csv"):
     rows.append([r["contrast"].replace("-", "–").replace(" to ", " → ", 1).replace("–", "–"), r["age_band"].replace("-", "–"), f"{f(r['prev_first_pct'])} → {f(r['prev_last_pct'])}",
                  ci(r["raw_change_pp"], r["raw_ci_lower"], r["raw_ci_upper"]), ci(r["rescaled_change_pp"], r["rescaled_ci_lower"], r["rescaled_ci_upper"]),
                  ci(r["attenuation_pp"], r["attenuation_ci_lower"], r["attenuation_ci_upper"])])
+wt = rd(U / "20b_primary_age_capped/within_era_trend.csv")
+rows = [[{"none": "No rescaling", "boundary_86": "Boundary-based rescaling"}[r["scenario"]], {"bridged": "Chemistry-adjusted", "measured": "As measured"}[r["chemistry"]],
+         r["era"].replace("-", "–"), ci(r["slope_pp_per_10y"], r["ci_lower"], r["ci_upper"]), f"{float(r['df_satterthwaite']):.0f}"] for r in wt]
+T["S13T"] = table(["Scenario", "AST/ALT", "Era", "Slope, percentage points per 10 years (95% CI)", "df"], rows)
+ag = rd(U / "20b_primary_age_capped/age60_contribution.csv")
+rows = [[r["contrast"].replace("-", "–"), {"bridged": "Chemistry-adjusted", "measured": "As measured"}[r["chemistry"]], f(r["rise_pp"]), f"{float(r['pct_of_rise_age60plus']):.0f}%",
+         f(r["attenuation_pp"]), f"{float(r['pct_of_attenuation_age60plus']):.0f}%"] for r in ag]
+T["S13G"] = table(["Contrast", "AST/ALT", "Rise (pp)", "Share from ages ≥ 60", "Attenuation, boundary-based (pp)", "Share from ages ≥ 60"], rows)
 T["S13B"] = table(["Contrast", "Age band", "Prevalence, % (first → last)", "Change without rescaling", "Rescaled change (reference)", "Attenuation"], rows)
 rows = []
 for r in rd(U30 / "decline_needed.csv"):

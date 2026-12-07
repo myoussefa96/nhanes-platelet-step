@@ -163,6 +163,14 @@ write.csv(A[!grepl('^decline_', A$scenario), ], file.path(out, 'period_prevalenc
 B <- rbind(C$main$E, C$e2014$E)
 write.csv(B[!grepl('^decline_', B$scenario), ], file.path(out, 'endpoint_impact.csv'), row.names=FALSE)
 write.csv(rbind(C$main$F, C$e2014$F), file.path(out, 'age_band_changes.csv'), row.names=FALSE)
+# Share of the age-standardized rise and attenuation contributed by ages >= 60 (standard share x band change)
+AB <- rbind(C$main$F, C$e2014$F); AB$std_share <- std$share[match(AB$age_band, std$age_band)]
+rowsG <- list()
+for (cn in unique(AB$contrast)) for (ch in unique(AB$chemistry)) { z <- AB[AB$contrast == cn & AB$chemistry == ch, ]; old <- z$age_band %in% c('60-79','80+')
+  rowsG[[length(rowsG)+1]] <- data.frame(contrast=cn, chemistry=ch, rise_pp=sum(z$std_share*z$raw_change_pp),
+    pct_of_rise_age60plus=100*sum((z$std_share*z$raw_change_pp)[old])/sum(z$std_share*z$raw_change_pp),
+    attenuation_pp=sum(z$std_share*z$attenuation_pp), pct_of_attenuation_age60plus=100*sum((z$std_share*z$attenuation_pp)[old])/sum(z$std_share*z$attenuation_pp), row.names=NULL) }
+write.csv(do.call(rbind, rowsG), file.path(out, 'age60_contribution.csv'), row.names=FALSE)
 
 # ------------------------------------------------------------- C. by two-year cycle
 age <- C$age
@@ -184,6 +192,21 @@ for (yr in sort(unique(d$year))) {
     df=df, n=nrow(z), row.names=NULL)
 }
 write.csv(do.call(rbind, rowsC), file.path(out, 'by_cycle.csv'), row.names=FALSE)
+
+# Within-era linear trend of age-standardized prevalence (1999-2008 and 2009-2018 separately), without and with
+# rescaling: least-squares slope on cycle start year, in percentage points per 10 years. Cycles are independent
+# samples, so var(slope) = sum(a_i^2 var_i) with a_i the slope weights; var_i from each cycle's CI (t on its df);
+# Satterthwaite df.
+BC <- do.call(rbind, rowsC); BC$year <- as.numeric(substr(BC$cycle, 1, 4))
+rowsT <- list()
+for (sc in c('none','boundary_86')) for (ch in c('measured','bridged')) for (era in c('1999-2008','2009-2018')) {
+  z <- BC[BC$scenario == sc & BC$chemistry == ch & (if (era == '1999-2008') BC$year < 2009 else BC$year >= 2009), ]
+  z <- z[order(z$year), ]; x <- z$year - mean(z$year); a <- x/sum(x^2)
+  v <- ((z$ci_upper - z$ci_lower)/(2*qt(.975, z$df)))^2
+  b <- 10*sum(a*z$prevalence_pct); se <- 10*sqrt(sum(a^2*v)); dfs <- sum(a^2*v)^2/sum((a^2*v)^2/z$df)
+  rowsT[[length(rowsT)+1]] <- data.frame(scenario=sc, chemistry=ch, era=era, cycles=nrow(z), slope_pp_per_10y=b,
+    ci_lower=b - qt(.975, dfs)*se, ci_upper=b + qt(.975, dfs)*se, df_satterthwaite=dfs, row.names=NULL) }
+write.csv(do.call(rbind, rowsT), file.path(out, 'within_era_trend.csv'), row.names=FALSE)
 
 # ------------------------------------------------------------- D. decline needed (fine grid + inversion)
 early <- d$period == '1999-2002'; late <- d$period == '2015-2018'
@@ -243,6 +266,6 @@ writeLines(c('Step 20b: primary all-adult analysis with age capped at 80 in ever
   'A/B: Step 13 machinery (period JKn, joint scenario covariance, periods independent, t on summed df).',
   'C: two-year cycles, WTMEC2YR, JKn within cycle. D: decline point from a 0.005% grid; CI by inverting the paired share CI over a 0.1% grid.',
   'E: Step 20d method, 4,000 t(32) draws of log M, seed 20261206. F: crude prevalence within age bands, same design.',
-  'Files: period_prevalence (A), endpoint_impact (B), by_cycle (C), decline_needed, grid_<chemistry> and grid_to_2011_2014 (D), multiplier_uncertainty (E), age_band_changes (F).'),
+  'Files: period_prevalence (A), endpoint_impact (B), by_cycle (C), decline_needed, grid_<chemistry> and grid_to_2011_2014 (D), age60_contribution (F: share of rise and attenuation from ages >= 60), within_era_trend (C: linear slope within 1999-2008 and 2009-2018, pp per 10 years, independent cycles, Satterthwaite df), multiplier_uncertainty (E), age_band_changes (F).'),
   file.path(out, 'README_methods.txt'))
 message('PASS: wrote Step 20b outputs to ', out)

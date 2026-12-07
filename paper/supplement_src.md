@@ -24,7 +24,7 @@ All tables were produced from the analysis result files that will be released wi
 - Table S10. Other platelet-based scores in all adults
 - Table S11. Adults reclassified by the boundary-based rescaling (measured and chemistry-adjusted)
 - Table S12. Platelet percentiles near the FIB-4 threshold
-- Table S13. FIB-4 > 2.67 by two-year cycle and by age band
+- Table S13. FIB-4 > 2.67 by two-year cycle and by age band, with within-era trends
 - Table S14. Assumed measurement-related decline needed for a given attenuation, with 95% CIs
 - Table S15. Boundary-based rescaling with the multiplier's sampling uncertainty
 - Table S16. Audit of survey design, degrees of freedom and multiplier variance
@@ -478,7 +478,7 @@ Ratio of survey-weighted platelet percentiles, 2009–2010 / 2007–2008 (95% CI
 
 {{S12}}
 
-## Table S13. FIB-4 > 2.67 by two-year cycle and by age band
+## Table S13. FIB-4 > 2.67 by two-year cycle and by age band, with within-era trends
 
 All adults ≥ 20 years, FIB-4 with age capped at 80 in every cycle (unchanged from 2007–2008 onward, when NHANES already top-coded age at 80).
 
@@ -495,6 +495,22 @@ All adults ≥ 20 years, FIB-4 with age capped at 80 in every cycle (unchanged f
 \begingroup\footnotesize
 
 {{S13B}}
+
+\endgroup
+
+**C. Linear trend within each era.** Least-squares slope of the age-standardized cycle prevalences (panel A) on cycle start year, within 1999–2008 and within 2009–2018 (five cycles each). Cycles are independent samples, so the variance of the slope combines the cycle variances; t on Satterthwaite df. Rescaling does not change 1999–2008.
+
+\begingroup\footnotesize
+
+{{S13T}}
+
+\endgroup
+
+**D. Contribution of adults aged 60 and older.** Each age band's change weighted by its share of the standard population (the four bands add up to the age-standardized change).
+
+\begingroup\footnotesize
+
+{{S13G}}
 
 \endgroup
 
