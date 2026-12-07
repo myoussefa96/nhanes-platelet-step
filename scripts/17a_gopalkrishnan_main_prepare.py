@@ -39,7 +39,8 @@ def main():
       'alc_lifetime':['ALQ110'],'alc_year':['ALQ101'],
       'alc_freq':['ALQ120Q'],'alc_unit':['ALQ120U'],
       'alc_qty':['ALQ130'],'alc_category':['ALQ121'],
-      'alc_ever2017':['ALQ111']}
+      'alc_ever2017':['ALQ111'],'waist':['BMXWAIST'],'bp_rx_told':['BPQ040A'],
+      **{f'bpsy{i}':[f'BPXOSY{i}'] for i in (1,2,3)},**{f'bpdi{i}':[f'BPXODI{i}'] for i in (1,2,3)}}
     audit=[]
     for field,aliases in mapping.items():
         matches=[(name,col,t) for col in aliases for name,t in files.items() if col in t]
@@ -59,6 +60,8 @@ def main():
     if p['alc_qty'].notna().sum()==0:
         raise SystemExit('P_ alcohol quantity missing; review P_ALQ codebook')
     if 'WTMECPRP' not in p: raise SystemExit('Missing WTMECPRP')
+    # Mean of the oscillometric readings, as Step 09b does for 1999-2018 (diastolic 0 treated as missing).
+    p['bpsy']=p[['bpsy1','bpsy2','bpsy3']].mean(axis=1); p['bpdi']=p[['bpdi1','bpdi2','bpdi3']].mask(p[['bpdi1','bpdi2','bpdi3']].eq(0)).mean(axis=1)
     p['WTMEC4YR']=np.nan
     # Temporary valid weight for shared Step16a cohort code; replace below.
     p['WTMEC2YR']=p['WTMECPRP']
@@ -101,7 +104,7 @@ def main():
       'CDC P_ combined 2017-March 2020 replaces 2017-18 J data.\n'
       '2013-16 weights 2/7.2; P_ weights 3.2/7.2.\n'
       'P_ALQ (ALQ121, ALQ130, ALQ111) and hepatitis codes (LBDHBG, LBXHCR) checked against CDC codebooks on 2026-12-05.\n'
-      'Alcohol ALQ121 category midpoints are Step16a approximations.\n'
+      'Alcohol ALQ121 category upper ends (assumed rule); participants whose metabolic syndrome cannot be classified excluded (inferred rule), Step16a.\n'
       'Step16a flow.csv is preliminary; use final participants.csv for cohort counts.\n')
     print('Created',O/'participants.csv')
 if __name__=='__main__':main()

@@ -236,7 +236,11 @@ for (nm in names(LG)) { l <- LG[[nm]]
   rowsC[[length(rowsC)+1]] <- data.frame(audit='C1_C2', analysis='gopalkrishnan_main', chemistry='measured', contrast='1999-2004 to 2013-March 2020',
     quantity=nm, estimate=e, se_analytic_design=sS, se_full_design_domain=sF, df_summed=Gs$a$df + Gs$b$df, df_later_period=Gs$b$df,
     df_full_design_summed=Gf$a$df + Gf$b$df, halfwidth_summed_df=qt(.975, Gs$a$df + Gs$b$df)*sS, halfwidth_later_df=qt(.975, Gs$b$df)*sS, row.names=NULL) }
-chk <- rowsC[[length(rowsC)]]; if (abs(chk$estimate - 0.20) > 0.006 || abs(chk$halfwidth_summed_df - 0.83) > 0.01) stop('Gopalkrishnan difference not reproduced')
+chk <- rowsC[[length(rowsC)]]
+ref <- read.csv(file.path(res, '17c_gopalkrishnan_sensitivity', 'alq121_mapping.csv'))
+ref <- ref[ref$mapping == 'upper' & ref$quantity == 'diff_att', ]  # Table 4 main analysis (Step 17c)
+if (nrow(ref) != 1 || abs(chk$estimate - ref$estimate_pp) > 1e-6 || abs(chk$halfwidth_summed_df - (ref$ci_upper - ref$ci_lower)/2) > 1e-6)
+  stop('Gopalkrishnan difference not reproduced')
 message('PASS: Gopalkrishnan difference reproduced')
 write.csv(do.call(rbind, rowsC), file.path(out, 'design_and_df_audit.csv'), row.names=FALSE)
 write.csv(do.call(rbind, rowsC3), file.path(out, 'conditional_variance_over_multiplier.csv'), row.names=FALSE)

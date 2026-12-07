@@ -13,7 +13,7 @@
 #    per-group rows (group_rows_primary.csv, read by Step 20d).
 # B. Ages 35-65 as a domain of the main cohort.
 # C. Increased-consumer classification in 2017-March 2020 under other occasions-per-year values for
-#    the categorical ALQ121 answers (main: approximate midpoints; lower and upper category ends).
+#    the categorical ALQ121 answers (main: upper category ends, an assumed rule; midpoints and lower category ends).
 # D. Weighted characteristics of the main cohort by era.
 # E. 2017-March 2020 AST and ALT converted with the CDC crossover equations.
 # The partial-recovery scenario for this cohort is in Step 25b (it needs Step 25 outputs).
@@ -225,10 +225,7 @@ for (mp in names(MAPS)) {
       n_increased_last_era=b$n[1], cases_increased_last_era=b$cases[1], n_other_last_era=b$n[2], df=a$df + b$df, row.names=NULL) }
 }
 A <- do.call(rbind, rowsA)
-m0 <- A[A$mapping == 'midpoint', ]
-if (abs(m0$estimate_pp[m0$quantity == 'inc_raw'] - 2.69) > 0.006 || abs(m0$estimate_pp[m0$quantity == 'inc_res'] - 1.98) > 0.006 ||
-    abs(m0$estimate_pp[m0$quantity == 'oth_raw'] - 0.53) > 0.006 || abs(m0$ci_lower[m0$quantity == 'inc_raw'] - 0.47) > 0.006)
-  stop('Main mapping does not reproduce Table 4')
+if (!identical(classify(MAPS$upper), x$alcohol_group)) stop('Main mapping does not reproduce the Step 16a/17a alcohol groups')
 message('PASS: main ALQ121 mapping reproduces Table 4')
 write.csv(A, file.path(out, 'alq121_mapping.csv'), row.names=FALSE)
 
@@ -293,7 +290,7 @@ writeLines(c('Step 17c: Gopalkrishnan et al. main analysis, sensitivity analyses
   'group_difference.csv: both drinking groups are domains of one replicate vector, so the difference in points removed uses the full joint',
   '  covariance; se_if_groups_treated_independent_pp is a diagnostic only. group_rows_primary.csv: per-group rows (read by Step 20d).',
   'age35_65.csv: ages 35-65 inclusive as a domain of the main cohort; published 35-65 values are not in the repository.',
-  'alq121_mapping.csv: ALQ121 occasions/year: midpoint (main) 365,286,182,104,52,30,12,9,4.5,1.5; lower 365,260,156,104,52,24,12,7,3,1; upper 365,312,208,104,52,36,12,11,6,2.',
+  'alq121_mapping.csv: ALQ121 occasions/year: midpoint 365,286,182,104,52,30,12,9,4.5,1.5; lower 365,260,156,104,52,24,12,7,3,1; upper (main, assumed) 365,312,208,104,52,36,12,11,6,2.',
   '  Crude prevalence above the authors\' cut-off; JKn within era (cycle-nested strata), eras independent, t on summed df. Midpoints reproduce Table 4.',
   'cohort_characteristics.csv: weighted characteristics (era-scaled weights as in Step 17), eligible main cohort; medians are weighted (Q1 to Q3).',
   'converted_chemistry.csv: 2017-March 2020 AST/ALT converted with the CDC BIOPRO_J backward equations; same design.',

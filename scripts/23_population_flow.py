@@ -23,6 +23,7 @@ GOP_LABELS = {'MEC examined, positive pooled weight and design identifiers':'MEC
               'age >=20 and known sex':'Age ≥ 20 years, sex recorded',
               'hepatitis: exclude_positive_only':'Not hepatitis-positive',
               'alcohol group known':'Alcohol group classifiable',
+              'metabolic syndrome classifiable':'Metabolic syndrome classifiable (inferred rule)',
               'FIB-4 complete':'AST, ALT, platelets valid = analytic sample'}
 def gop_label(stage):
     if stage not in GOP_LABELS: raise ValueError(f'No display label for Gopalkrishnan stage: {stage!r}')
@@ -136,7 +137,7 @@ def gopalkrishnan_main():
     audited = audit.loc[audit.variant.eq('exclude_positive_only'), 'n'].sum()
     if int(audited) != rows[-1][1]:
         raise ValueError(f'Step 17 final flow {rows[-1][1]:,} differs from main cohort audit {int(audited):,}')
-    expected = [107622, 102362, 55677, 54749, 49784, 46859]
+    expected = [107622, 102362, 55677, 54749, 49784, 47210, 44717]
     observed = [n for _, n in rows]
     if observed != expected:
         raise ValueError(f'Step 17 main cohort does not reconcile: calculated {observed}; '
@@ -247,7 +248,7 @@ def main():
     pd.DataFrame([{'population':'All adults','manuscript_n':48820},
                   {'population':'Lee','manuscript_n':42225},
                   {'population':'Gopalkrishnan sensitivity','manuscript_n':44109},
-                  {'population':'Gopalkrishnan main','manuscript_n':46859}]).to_csv(OUT/'manuscript_totals_to_verify.csv',index=False)
+                  {'population':'Gopalkrishnan main','manuscript_n':44717}]).to_csv(OUT/'manuscript_totals_to_verify.csv',index=False)
     s4 = s4_period_counts(); s4.to_csv(OUT/'s4_period_counts_long.csv', index=False)
     wide = s4.pivot_table(index=['cohort','stage_order','stage'], columns='period', values='n', aggfunc='sum', sort=False)
     wide = wide[[p for p in PERIODS+ERAS if p in wide.columns]].astype('Int64'); wide['total'] = wide.sum(axis=1)

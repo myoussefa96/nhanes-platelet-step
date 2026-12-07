@@ -60,6 +60,10 @@ def main():
         "alc_lifetime",
         "alc_category",
         "alc_ever2017",
+        "waist",
+        "bpsy",
+        "bpdi",
+        "bp_rx_told",
     ]
     missing = sorted(set(required) - set(d))
     if missing:
@@ -109,22 +113,23 @@ def main():
     grams = grams.mask(d.alc_freq.eq(0), 0)
     # Treat explicit no-alcohol responses as zero, not missing.
     grams = grams.mask(d.alc_year.eq(2) & d.alc_lifetime.eq(2) & grams.isna(), 0)
-    # 2017-2018 ALQ121 categorical frequency (approximate occasions/year).
-    # Midpoints of the CDC ALQ121 response intervals; these numeric
-    # midpoints are analytic assumptions, not NHANES-supplied values.
+    # 2017-2020 ALQ121 categorical frequency (occasions/year). Assumed rule: the
+    # upper end of each CDC response interval, which reproduced the published
+    # group sizes best in a search over plausible choices (2026-12-07); the
+    # paper does not state the mapping. Midpoints are a sensitivity analysis (Step 17c).
     freq2017 = d.alc_category.map(
         {
             0: 0,
             1: 365,
-            2: 286,
-            3: 182,
+            2: 312,
+            3: 208,
             4: 104,
             5: 52,
-            6: 30,
+            6: 36,
             7: 12,
-            8: 9,
-            9: 4.5,
-            10: 1.5,
+            8: 11,
+            9: 6,
+            10: 2,
         }
     )
     recent = d.year.eq(2017)
@@ -168,8 +173,16 @@ def main():
         ),
         ("age >=20 and known sex", d.RIDAGEYR.ge(20) & (male | female)),
     ]
+    # Inferred rule, not stated by Gopalkrishnan et al.: metabolic syndrome must be
+    # classifiable (their Table 1 reports metabolic syndrome and BMI for every
+    # participant; this rule reproduced the published group sizes best in a search over
+    # plausible choices, 2026-12-07). In practice: waist measured, and blood pressure
+    # known (both mean readings, or a high reading, or told to take medicine, BPQ040A).
+    high_bp = d.bpsy.ge(130) | d.bpdi.ge(85) | d.bp_rx_told.eq(1)
+    mets_classifiable = d.waist.notna() & (high_bp | (d.bpsy.notna() & d.bpdi.notna()))
     final_rules = [
         ("alcohol group known", d.alcohol_group.ne("unknown")),
+        ("metabolic syndrome classifiable", mets_classifiable),
         ("FIB-4 complete", d.high_fib4.notna()),
     ]
     # Strict: exclude positive and unknown; permissive: exclude positive only.
@@ -251,7 +264,7 @@ def main():
         )
     print("Published sensitivity totals: increased=2275, not_increased=39944")
     print(
-        "CDC ALQ and HEPC codes verified; ALQ121 midpoint and hepatitis missingness remain analytic choices."
+        "CDC ALQ and HEPC codes verified; ALQ121 upper ends, metabolic syndrome classifiability and hepatitis missingness remain analytic choices."
     )
 
 
