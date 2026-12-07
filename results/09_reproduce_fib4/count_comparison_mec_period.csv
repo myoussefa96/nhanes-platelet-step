@@ -1,8 +1,8 @@
 metric,alcohol,mets,period,estimate_published,ci_lower_published,ci_upper_published,unit,tolerance,status,source,estimate_reproduced,ci_lower_reproduced,ci_upper_reproduced,estimate_difference,ci_lower_difference,ci_upper_difference,absolute_difference,estimate_status,ci_boundary_distance,count_difference_pct
-count,all,all,1999-2018,42224.0,,,persons,,text_reported,Methods and Findings,43083.0,,,859.0,,,859.0,descriptive,,2.034388025767336
-count,none,no,1999-2018,7204.0,,,persons,,text_reported,Methods and Findings,7516.0,,,312.0,,,312.0,descriptive,,4.330927262631871
-count,nonheavy,no,1999-2018,17475.0,,,persons,,text_reported,Methods and Findings,17896.0,,,421.0,,,421.0,descriptive,,2.4091559370529327
-count,heavy,no,1999-2018,805.0,,,persons,,text_reported,Methods and Findings,808.0,,,3.0,,,3.0,descriptive,,0.37267080745341613
-count,none,yes,1999-2018,6818.0,,,persons,,text_reported,Methods and Findings,6970.0,,,152.0,,,152.0,descriptive,,2.229392783807568
-count,nonheavy,yes,1999-2018,9516.0,,,persons,,text_reported,Methods and Findings,9472.0,,,-44.0,,,44.0,descriptive,,-0.46237915090374104
-count,heavy,yes,1999-2018,406.0,,,persons,,text_reported,Methods and Findings,421.0,,,15.0,,,15.0,descriptive,,3.6945812807881775
+count,all,all,1999-2018,42224.0,,,persons,,text_reported,Methods and Findings,42005.0,,,-219.0,,,219.0,descriptive,,-0.5186623721106479
+count,none,no,1999-2018,7204.0,,,persons,,text_reported,Methods and Findings,7246.0,,,42.0,,,42.0,descriptive,,0.5830094392004442
+count,nonheavy,no,1999-2018,17475.0,,,persons,,text_reported,Methods and Findings,17518.0,,,43.0,,,43.0,descriptive,,0.24606580829756797
+count,heavy,no,1999-2018,805.0,,,persons,,text_reported,Methods and Findings,795.0,,,-10.0,,,10.0,descriptive,,-1.2422360248447204
+count,none,yes,1999-2018,6818.0,,,persons,,text_reported,Methods and Findings,6694.0,,,-124.0,,,124.0,descriptive,,-1.818715165737753
+count,nonheavy,yes,1999-2018,9516.0,,,persons,,text_reported,Methods and Findings,9338.0,,,-178.0,,,178.0,descriptive,,-1.8705338377469525
+count,heavy,yes,1999-2018,406.0,,,persons,,text_reported,Methods and Findings,414.0,,,8.0,,,8.0,descriptive,,1.9704433497536946

@@ -8,11 +8,11 @@ All adults (1999–2018),5,Platelet count available (> 0) = analytic sample,4882
 Lee et al. cohort (1999–2018),0,All NHANES participants 1999–2018,101316,calculated
 Lee et al. cohort (1999–2018),1,"MEC-examined, valid survey weight and design",96766,calculated
 Lee et al. cohort (1999–2018),2,"Age ≥ 20 years, sex recorded",52398,calculated
-Lee et al. cohort (1999–2018),3,"HBsAg negative, no current HCV infection",48088,calculated
-Lee et al. cohort (1999–2018),4,Alcohol group classifiable,44251,calculated
-Lee et al. cohort (1999–2018),5,Metabolic syndrome status classifiable,43430,calculated
-Lee et al. cohort (1999–2018),6,Smoking status known,43396,calculated
-Lee et al. cohort (1999–2018),7,"AST, ALT, platelets valid = analytic sample",43083,calculated
+Lee et al. cohort (1999–2018),3,Not hepatitis-positive (unknown status retained),51512,calculated
+Lee et al. cohort (1999–2018),4,Alcohol group classifiable,46733,calculated
+Lee et al. cohort (1999–2018),5,All five metabolic syndrome components measured,42263,calculated
+Lee et al. cohort (1999–2018),6,Smoking status known,42233,calculated
+Lee et al. cohort (1999–2018),7,"AST, ALT, platelets valid = analytic sample",42005,calculated
 Gopalkrishnan (1999–2018 sensitivity cohort),0,All NHANES participants 1999–2018,101316,calculated
 Gopalkrishnan (1999–2018 sensitivity cohort),1,"MEC-examined, valid survey weight and design",96766,calculated
 Gopalkrishnan (1999–2018 sensitivity cohort),2,"Age ≥ 20 years, sex recorded",52398,calculated
