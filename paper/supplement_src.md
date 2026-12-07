@@ -474,7 +474,7 @@ The boundary-based rescaling divides every FIB-4 from 2009 onward by 1.10627, so
 
 ## Table S12. Platelet percentiles near the FIB-4 threshold
 
-Ratio of survey-weighted platelet percentiles, 2009–2010 / 2007–2008 (95% CI), with the percentiles (×10⁹/L) below. Age × AST / √ALT is the part of FIB-4 that does not involve platelets (2007–2010 chemistry is unaffected by the 2017–2018 conversion); its top tenth is defined within each cycle and contained 78% of the adults reclassified by the boundary-based rescaling (Table S11). Variance of each log ratio is the sum of the jackknife variances of the two independent cycles; t on 32 df. The top tenth is defined with ≥ at the weighted 90th percentile; with >, one fewer person per cycle is included and the P5 ratio in the last row becomes 0.917, within its CI.
+Ratio of survey-weighted platelet percentiles, 2009–2010 / 2007–2008 (95% CI), with the percentiles (×10⁹/L) below. Age × AST / √ALT is the part of FIB-4 that does not involve platelets (2007–2010 chemistry is unaffected by the 2017–2018 conversion); its top tenth is defined within each cycle and contained 78% of the adults reclassified by the boundary-based rescaling (Table S11). Variance of each log ratio is the sum of the jackknife variances of the two independent cycles; t on 32 df. The top tenth is defined with ≥ at the weighted 90th percentile; with >, one fewer person per cycle is included and the P5 ratio in the last row becomes {{S12_STRICT_P5}}, within its CI.
 
 {{S12}}
 

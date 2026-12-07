@@ -42,13 +42,14 @@ if (!identical(as.integer(table(d$period)[periods]), as.integer(cc$n[match(perio
 wq <- function(x, w, p) { o <- order(x); x <- x[o]; cw <- cumsum(w[o])/sum(w); x[which(cw >= p)[1]] }
 probs <- c(0.05, 0.10, 0.25, 0.50)
 kpart <- d$RIDAGEYR*d$ast/sqrt(d$alt)   # measured chemistry; decile defined within cycle
-groups <- function(z, kz) {
-  w <- z$weight; top <- kz >= wq(kz, w, 0.90)
+groups <- function(z, kz, strict=FALSE) {
+  w <- z$weight; top <- if (strict) kz > wq(kz, w, 0.90) else kz >= wq(kz, w, 0.90)
   list(all_adults=rep(TRUE, nrow(z)), age_60plus=z$RIDAGEYR >= 60, age_70plus=z$RIDAGEYR >= 70,
        top_decile_k=top, top_decile_k_age_60plus=top & z$RIDAGEYR >= 60) }
+ratios <- function(strict) {
 fitC <- list()
 for (yr in c(2007, 2009)) {
-  ii <- which(d$year == yr); z <- d[ii, ]; G <- groups(z, kpart[ii])
+  ii <- which(d$year == yr); z <- d[ii, ]; G <- groups(z, kpart[ii], strict)
   des <- svydesign(ids=~psu, strata=~stratum, weights=~weight, data=z, nest=TRUE)
   rep <- as.svrepdesign(des, type='JKn', mse=TRUE)
   theta <- function(w, data) { w <- as.numeric(w)
@@ -63,7 +64,11 @@ C <- data.frame(group=sub('\\|.*', '', nm), percentile=sub('.*\\|', '', nm),
   platelets_2007_2008=exp(a$mean), platelets_2009_2010=exp(b$mean),
   ratio=exp(lr), ratio_ci_lower=exp(lr - q*se), ratio_ci_upper=exp(lr + q*se),
   n_2007_2008=rep(a$n, each=length(probs)), n_2009_2010=rep(b$n, each=length(probs)), df=a$df + b$df)
-write.csv(C, file.path(out, 'percentile_ratios.csv'), row.names=FALSE)
+C }
+write.csv(ratios(FALSE), file.path(out, 'percentile_ratios.csv'), row.names=FALSE)
+# Sensitivity: top tenth defined with > instead of >= at the weighted 90th percentile (top-tenth groups only)
+CS <- ratios(TRUE); CS <- CS[grepl('^top_decile', CS$group), ]
+write.csv(CS, file.path(out, 'percentile_ratios_top_tenth_strict.csv'), row.names=FALSE)
 
 # =========================================== B. AST and ALT at the boundary
 p <- d[d$year %in% c(2007, 2009), ]
@@ -188,6 +193,7 @@ write.csv(Dd, file.path(out, 'season_pregnancy_psu.csv'), row.names=FALSE)
 message('E done')
 
 writeLines(c('Step 19c: robustness of the 2007-2008 -> 2009-2010 platelet step. Code: scripts/19c_platelet_step_robustness.R (make step19).',
+  'percentile_ratios_top_tenth_strict.csv: as percentile_ratios.csv for the top-tenth groups, with the top tenth defined by > rather than >= the weighted 90th percentile.',
   'percentile_ratios.csv: weighted percentile (lower empirical quantile) ratios 2009-2010 / 2007-2008; log-ratio variance = sum of JKn variances of the two independent cycles; t on summed df. k = age x AST / sqrt(ALT), measured chemistry, top decile defined within each cycle with full-sample weights.',
   'ast_alt_boundary.csv: AST and ALT difference 2009-2010 minus 2007-2008 in the all-adult FIB-4 cohort (pregnant retained), unadjusted and adjusted for linear age and sex, WTMEC2YR, t on design df.',
   'platelet_free_component.csv: min(age,80) x AST / sqrt(ALT) by cycle, WTMEC2YR, svyquantile CIs; percent change 2007-08 -> 2009-10 on the log scale, cycles independent.',
