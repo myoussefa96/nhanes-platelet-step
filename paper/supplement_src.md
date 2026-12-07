@@ -39,7 +39,7 @@ Conventions. Periods and cycles use NHANES two-year cycles (for example, "2009" 
 
 ## Table S1. NHANES files used, with SHA-256 checksums
 
-All public NHANES data files read by the analysis code ({{S1_N}} files, plus the 2017–2018 elastography file `LUX_J`, SHA-256 e6d79981c74d822b8e619ef47f327b85767a48796d636288278e68e4a46ef848, used only for Table S18): the demographic, complete blood count and standard biochemistry files of each cycle (all analyses), the questionnaire, examination and laboratory files used to construct the covariates of the two worked examples and the other scores (alcohol, smoking, body measures, blood pressure, diabetes, lipids, glucose, fasting status, hepatitis B and C), and the 2017–March 2020 pre-pandemic files used for the Gopalkrishnan et al. main analysis. The covariate files were downloaded by a script that retrieves every file matching these topics, so some listed files (for example ankle–brachial index, arthritis body measures, household smokers) are read but contribute no variable to the results. Checksums were computed from the files as used. The last column states whether the checksum equals the one recorded when the file was downloaded (download manifest of the analysis, or the checksum list of the 2017–March 2020 download, or the project data manifest); {{S1_CHK}} files with a recorded checksum agree (mismatches: {{S1_MISM}}). All files were also checked against versions archived by the Internet Archive in 2021–2023; their data values were identical.
+All public NHANES data files read by the analysis code ({{S1_N}} files, plus the 2017–2018 elastography file `LUX_J`, SHA-256 e6d79981c74d822b8e619ef47f327b85767a48796d636288278e68e4a46ef848, used only for Table S18): the demographic, complete blood count and standard biochemistry files of each cycle (all analyses), the questionnaire, examination and laboratory files used to construct the covariates of the two reproductions and the other scores (alcohol, smoking, body measures, blood pressure, diabetes, lipids, glucose, fasting status, hepatitis B and C), and the 2017–March 2020 pre-pandemic files used for the Gopalkrishnan et al. main analysis. The covariate files were downloaded by a script that retrieves every file matching these topics, so some listed files (for example ankle–brachial index, arthritis body measures, household smokers) are read but contribute no variable to the results. Checksums were computed from the files as used. The last column states whether the checksum equals the one recorded when the file was downloaded (download manifest of the analysis, or the checksum list of the 2017–March 2020 download, or the project data manifest); {{S1_CHK}} files with a recorded checksum agree (mismatches: {{S1_MISM}}). All files were also checked against versions archived by the Internet Archive in 2021–2023; their data values were identical.
 
 \begingroup\scriptsize
 
@@ -58,20 +58,20 @@ Items are those cited in the main-text Methods, with the details given here. CBC
 
 | Period | Documented item | Source |
 |------------|------------------------------------------------------------|--------------------|
-| 1999–2006 | Beckman Coulter MAXM analyzer | CBC_E documentation (ref. 13) |
-| From 2007–2008 | Beckman Coulter HMX analyzer; "no basic changes in the principles" | CBC_E documentation (ref. 13) |
-| 2009–2010 | No change in laboratory methods or laboratory site reported | CBC_F documentation (ref. 10) |
-| 2009–2010, 2011–2012 | General text of CBC_F and CBC_G still names the MAXM, inconsistent with CBC_E and CBC_H | CBC_F, CBC_G documentation (refs. 10, 9) |
-| 2005–2006 to 2011–2012 | Trends in several CBC tests since 2005–2006 "indicating possible method issues"; weighted mean platelet count about 290,000/µL in 2005–2006 and 245,000/µL in 2011–2012; trend acknowledged by the manufacturer and under investigation. No later documentation reports the outcome | CBC_G analytic notes (ref. 9) |
-| Not dated | Lower hematocrit and red-cell counts attributed to a change from K2 to K3 EDTA tubes; no date given; not linked to platelets | CBC_G analytic notes (ref. 9) |
-| During 2012 | Beckman Coulter DxH 800 introduced; 2011–2012 therefore measured partly on the HMX and partly on the DxH; exact switch date not given | CBC_H analytic notes (ref. 14) |
-| 2007–2008 vs 2009–2010 | Laboratory procedure manuals: procedure sections identical apart from formatting and dates. Both name the Coulter HMX analyzer, S-CAL calibrator, 5C and Latron controls, EDTA tubes, specimen held on a rocker and run as soon as possible in the mobile examination center (room-temperature storage up to 24 h if the analyzer fails), and the same platelet reportable range, calibration limits and flag rules. Quality-control lot numbers change routinely in both; neither gives software versions | CBC procedure manuals 2007–2008 and 2009–2010 (refs. 15, 16) |
-| 2007–2008 onward | Manuals contradict themselves on tube type (K3 in the collection step, K2 in the supplies list); the K2 wording first appears in 2007–2008, and its implied direction (K3 → K2) is the reverse of the CBC_G note | CBC procedure manuals (refs. 15, 16) |
-| 2011–2012 | Procedure manual still describes the HMX, so the manuals may not record every change | 2011–2012 CBC procedure manual (ref. 17) |
-| All cycles | NHANES uses three MECs, each with its own analyzer; a change at one instrument need not appear as a documented method change | CBC_H analytic notes (ref. 14) |
-| Within 2001–2002 | Standard biochemistry analyzer changed from Hitachi 704 to Synchron LX20; AST and ALT not adjusted | L40_B documentation (ref. 19) |
-| 2008 | Standard biochemistry analyzer changed from Synchron LX20 to UniCel DxC800; AST and ALT not adjusted | BIOPRO_E documentation (ref. 20) |
-| 2017–2018 | Change in the standard biochemistry (AST, ALT) method; CDC crossover equations provided | BIOPRO_J documentation (ref. 18) |
+| 1999–2006 | Beckman Coulter MAXM analyzer | CBC_E documentation (ref. 12) |
+| From 2007–2008 | Beckman Coulter HMX analyzer; "no basic changes in the principles" | CBC_E documentation (ref. 12) |
+| 2009–2010 | No change in laboratory methods or laboratory site reported | CBC_F documentation (ref. 9) |
+| 2009–2010, 2011–2012 | General text of CBC_F and CBC_G still names the MAXM, inconsistent with CBC_E and CBC_H | CBC_F, CBC_G documentation (refs. 9, 8) |
+| 2005–2006 to 2011–2012 | Trends in several CBC tests since 2005–2006 "indicating possible method issues"; weighted mean platelet count about 290,000/µL in 2005–2006 and 245,000/µL in 2011–2012; trend acknowledged by the manufacturer and under investigation. No later documentation reports the outcome. The survey-weighted all-ages means in this analysis reproduce these figures ({{S2_MEANS}} ×10⁹/L) | CBC_G analytic notes (ref. 8) |
+| Not dated | Lower hematocrit and red-cell counts attributed to a change from K2 to K3 EDTA tubes; no date given; not linked to platelets | CBC_G analytic notes (ref. 8) |
+| During 2012 | Beckman Coulter DxH 800 introduced; 2011–2012 therefore measured partly on the HMX and partly on the DxH; exact switch date not given | CBC_H analytic notes (ref. 13) |
+| 2007–2008 vs 2009–2010 | Laboratory procedure manuals: procedure sections identical apart from formatting and dates. Both name the Coulter HMX analyzer, S-CAL calibrator, 5C and Latron controls, EDTA tubes, specimen held on a rocker and run as soon as possible in the mobile examination center (room-temperature storage up to 24 h if the analyzer fails), and the same platelet reportable range, calibration limits and flag rules. Quality-control lot numbers change routinely in both; neither gives software versions | CBC procedure manuals 2007–2008 and 2009–2010 (refs. 14, 15) |
+| 2007–2008 onward | Manuals contradict themselves on tube type (K3 in the collection step, K2 in the supplies list); the K2 wording first appears in 2007–2008, and its implied direction (K3 → K2) is the reverse of the CBC_G note | CBC procedure manuals (refs. 14, 15) |
+| 2011–2012 | Procedure manual still describes the HMX, so the manuals may not record every change | 2011–2012 CBC procedure manual (ref. 16) |
+| All cycles | NHANES uses three MECs, each with its own analyzer; a change at one instrument need not appear as a documented method change | CBC_H analytic notes (ref. 13) |
+| Within 2001–2002 | Standard biochemistry analyzer changed from Hitachi 704 to Synchron LX20; AST and ALT not adjusted | L40_B documentation (ref. 18) |
+| 2008 | Standard biochemistry analyzer changed from Synchron LX20 to UniCel DxC800; AST and ALT not adjusted | BIOPRO_E documentation (ref. 19) |
+| 2017–2018 | Change in the standard biochemistry (AST, ALT) method; CDC crossover equations provided | BIOPRO_J documentation (ref. 17) |
 
 \newpage
 \blandscape
@@ -278,7 +278,7 @@ Platelet count (`LBXPLTSI`, 10⁹/L) was analyzed as recorded. A few values code
 
 ### Statistical methods
 
-**Shape and location of the step (exploratory).** Constant, linear, step and linear-plus-step models were fitted to the 10 cycle-level values and compared by BIC. The fits used equal weights and ignored sampling variance, so this comparison is descriptive only; the random-effects model in Table S5C allows for sampling variance. The step-only model at 2009–2010 had the lowest BIC in all 16 series examined (mean and seven percentiles, in adults and children). The 16 series come from the same data and are not independent confirmations. The 2011–2012 CBC documentation (main-text ref. 9) described a decline between 2005–2006 and 2011–2012 but did not locate it. The 2009–2010 location was identified from these data, so its confidence interval is conditional on that choice.
+**Shape and location of the step (exploratory).** Constant, linear, step and linear-plus-step models were fitted to the 10 cycle-level values and compared by BIC. The fits used equal weights and ignored sampling variance, so this comparison is descriptive only; the random-effects model in Table S5C allows for sampling variance. The step-only model at 2009–2010 had the lowest BIC in all 16 series examined (mean and seven percentiles, in adults and children). The 16 series come from the same data and are not independent confirmations. The 2011–2012 CBC documentation (main-text ref. 8) described a decline between 2005–2006 and 2011–2012 but did not locate it. The 2009–2010 location was identified from these data, so its confidence interval is conditional on that choice.
 
 **The 2009 step against other boundaries.** The 2009 change is described alongside the range of the eight other adjacent-cycle changes, together with a random-effects model of cycle means (REML, Knapp–Hartung intervals) with a step term (Table S5C). Both are descriptive: the 2009 boundary was identified from these data, the other boundaries include the documented analyzer changes, and adjacent changes share a cycle. No test adjusted for the selection of the boundary was performed.
 
@@ -398,11 +398,11 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 
 \endgroup
 
-**Worked examples: selected sensitivity analyses (Table S8e).** The Lee et al. rows use converted 2017–2018 AST and ALT, or age capped at 80; the Gopalkrishnan et al. rows use eras ending in 2015–2018, as in the authors' supplement ({{GOP18_N_INC}} increased consumers and {{GOP18_N_OTH}} others; published {{GOP18_PUB_INC}} and {{GOP18_PUB_OTH}}). In that analysis the published values for other adults (1.5% to 2.7%) were not reproduced (ours {{GOP18_OTH_PREV}}).
+**Reproductions: selected sensitivity analyses (Table S8e).** The Lee et al. rows use converted 2017–2018 AST and ALT, or age capped at 80; the Gopalkrishnan et al. rows use eras ending in 2015–2018, as in the authors' supplement ({{GOP18_N_INC}} increased consumers and {{GOP18_N_OTH}} others; published {{GOP18_PUB_INC}} and {{GOP18_PUB_OTH}}). In that analysis the published values for other adults (1.5% to 2.7%) were not reproduced (ours {{GOP18_OTH_PREV}}).
 
 \begingroup\scriptsize
 
-**Table S8e.** Selected sensitivity analyses of the worked examples: change in FIB-4 > 2.67 prevalence (percentage points, 95% CI), boundary-based rescaling unless stated. Lee et al. rows use age as recorded.
+**Table S8e.** Selected sensitivity analyses of the reproductions: change in FIB-4 > 2.67 prevalence (percentage points, 95% CI), boundary-based rescaling unless stated. Lee et al. rows use age as recorded.
 
 | Analysis | Group | Change without rescaling | Rescaled change | Attenuation (share) |
 |---|---|---|---|---|
@@ -433,7 +433,7 @@ Expected signatures are approximate and several mechanisms could act together; t
 | Obesity, iron deficiency | Rise | Partly | Gradual | Less compatible: wrong direction |
 | Antiplatelet drugs, statins | Little change in count | Little | — | Less compatible |
 | 2009 H1N1 influenza | Short-lived fall | Yes | Transient | Less compatible: lower level persisted |
-| EDTA-dependent pseudothrombocytopenia | Fall in about 0.1% of people (ref. 30) | Yes | Clumping flags; WBC rise | Less compatible: too rare; WBC did not rise in adults |
+| EDTA-dependent pseudothrombocytopenia | Fall in about 0.1% of people (ref. 29) | Yes | Clumping flags; WBC rise | Less compatible: too rare; WBC did not rise in adults |
 | Specimen storage or delay | Fall with MPV rise | Yes | MPV rise | Less compatible: MPV change small and uncertain (+1.3%, CI includes zero) |
 | Change in tube or dilution | Small fall in all counts | Yes | RBC fall similar to platelets; hemoglobin may fall | Partly compatible: small RBC fall, hemoglobin change uncertain |
 | Change in platelet calibration or counting | Proportional fall, MPV little changed | Yes | Platelet-specific; concentrated at one boundary | Most compatible, but undocumented (hypothesis) |
@@ -590,7 +590,7 @@ Scripts are in `scripts/`; each writes only to its own `results/` folder, and `m
 
 ## Table S18. Liver stiffness in 2017–2018 by FIB-4 group
 
-Adults ≥ 20 years in the 2017–2018 FIB-4 analysis with a complete elastography exam (`LUAXSTAT` = 1: fasting ≥ 3 hours, ≥ 10 valid measurements, interquartile range/median < 30%). FIB-4 with age capped at 80. Groups: A, FIB-4 ≤ 2.67; B, 2.67 < FIB-4 ≤ 2.954, the band that the boundary-based rescaling (÷ 1.10627) moves below the threshold; C, FIB-4 > 2.954. 2-year examination weights; single-cycle design (df 15). Medians with survey quantile CIs; other rows % or mean (95% CI); percentages and adjusted margins have logit-scale intervals, which stay between 0% and 100%, and differences have symmetric intervals. Diabetes: told by a doctor (`DIQ010` = 1). Heavy alcohol: Lee et al. definition. Cut-offs: 9.7 kPa (advanced fibrosis) and 13.6 kPa (cirrhosis) in NAFLD (main-text ref. 23), and 8.0 kPa, a commonly used level below which advanced fibrosis is unlikely. Because B lies between A and C on FIB-4, some difference from C is expected; the comparison cannot establish which platelet scale is correct. This is an exploratory characterization: group B was older than group A (mean 71 against 47 years), so the age-adjusted margins partly rely on the model; the share with a complete exam differed between groups (first rows), which may introduce selection; and with AST and ALT as measured, group B had only {{S18_MEAS_B_N}} adults with complete exams and an adjusted prevalence of ≥ 9.7 kPa of {{S18_MEAS_B}}%. The intervals for group B are compatible with a clinically meaningful excess over group A.
+Adults ≥ 20 years in the 2017–2018 FIB-4 analysis with a complete elastography exam (`LUAXSTAT` = 1: fasting ≥ 3 hours, ≥ 10 valid measurements, interquartile range/median < 30%). FIB-4 with age capped at 80. Groups: A, FIB-4 ≤ 2.67; B, 2.67 < FIB-4 ≤ 2.954, the band that the boundary-based rescaling (÷ 1.10627) moves below the threshold; C, FIB-4 > 2.954. 2-year examination weights; single-cycle design (df 15). Medians with survey quantile CIs; other rows % or mean (95% CI); percentages and adjusted margins have logit-scale intervals, which stay between 0% and 100%, and differences have symmetric intervals. Diabetes: told by a doctor (`DIQ010` = 1). Heavy alcohol: Lee et al. definition. Cut-offs: 9.7 kPa (advanced fibrosis) and 13.6 kPa (cirrhosis) in NAFLD (main-text ref. 22), and 8.0 kPa, a commonly used level below which advanced fibrosis is unlikely. Because B lies between A and C on FIB-4, some difference from C is expected; the comparison cannot establish which platelet scale is correct. This is an exploratory characterization: group B was older than group A (mean 71 against 47 years), so the age-adjusted margins partly rely on the model; the share with a complete exam differed between groups (first rows), which may introduce selection; and with AST and ALT as measured, group B had only {{S18_MEAS_B_N}} adults with complete exams and an adjusted prevalence of ≥ 9.7 kPa of {{S18_MEAS_B}}%. The intervals for group B are compatible with a clinically meaningful excess over group A.
 
 **A. Chemistry-adjusted AST and ALT (main).**
 
@@ -630,23 +630,23 @@ Sections refer to the main manuscript unless marked "Suppl.".
 | Background/rationale | 2 | Scientific background and rationale | Introduction, paragraphs 1–2 |
 | Objectives | 3 | Specific objectives, including hypotheses | Introduction, paragraph 3 |
 | Study design | 4 | Key elements of design early in the paper | Methods: Data; Introduction, paragraph 3 (post hoc design) |
-| Setting | 5 | Setting, locations, periods of recruitment and data collection | Methods: Data; Worked example (2017–March 2020 files) |
-| Participants | 6 | Eligibility criteria and selection of participants | Methods: All adults; Worked example; Suppl. Tables S4 and S6 |
-| Variables | 7 | Outcomes, exposures, predictors, confounders, effect modifiers | Methods: Characterizing the step; Counterfactual rescaling; All adults; Worked example; Other scores |
+| Setting | 5 | Setting, locations, periods of recruitment and data collection | Methods: Data; Reproduction of Gopalkrishnan et al. (2017–March 2020 files) |
+| Participants | 6 | Eligibility criteria and selection of participants | Methods: All adults; Reproduction of Gopalkrishnan et al.; Suppl. Tables S4 and S6 |
+| Variables | 7 | Outcomes, exposures, predictors, confounders, effect modifiers | Methods: Characterizing the step; Counterfactual rescaling; All adults; Reproduction of Gopalkrishnan et al.; Other scores |
 | Data sources/measurement | 8 | Sources of data and measurement methods; comparability across groups | Methods: Data; Documented laboratory history; 2017–2018 chemistry adjustment; Suppl. Tables S1–S2 |
-| Bias | 9 | Efforts to address potential sources of bias | Methods: Counterfactual rescaling; 2017–2018 chemistry adjustment; Statistics; Suppl. methods: Statistical methods; Discussion, paragraph 7 (limitations) |
+| Bias | 9 | Efforts to address potential sources of bias | Methods: Counterfactual rescaling; 2017–2018 chemistry adjustment; Statistics; Suppl. methods: Statistical methods; Discussion, paragraph 5 (limitations) |
 | Study size | 10 | How the study size was arrived at | Results: Participants; Table 1; Suppl. Table S4 (all eligible participants; no sample-size calculation) |
-| Quantitative variables | 11 | Handling of quantitative variables; groupings chosen | Methods: All adults (age cap, age bands); Worked example (alcohol and FIB-4 thresholds); Other scores |
-| Statistical methods | 12 | (a) Methods incl. confounding control; (b) subgroups and interactions; (c) missing data; (d) sampling strategy; (e) sensitivity analyses | (a) Methods: Statistics; Characterizing the step; Suppl. methods: Statistical methods; (b) Methods: Characterizing the step; All adults (age bands); Worked example (ages 35–65); Suppl. Tables S5A, S5E, S8e, S13B; (c) complete-case: Methods (complete FIB-4 components), Suppl. Table S4 and S4B; (d) Methods: Statistics; Suppl. methods: Statistical methods (weights, strata, PSUs, replicate weights); (e) Methods: Counterfactual rescaling, 2017–2018 chemistry adjustment, All adults; Suppl. methods |
+| Quantitative variables | 11 | Handling of quantitative variables; groupings chosen | Methods: All adults (age cap, age bands); Reproduction of Gopalkrishnan et al. (alcohol and FIB-4 thresholds); Other scores |
+| Statistical methods | 12 | (a) Methods incl. confounding control; (b) subgroups and interactions; (c) missing data; (d) sampling strategy; (e) sensitivity analyses | (a) Methods: Statistics; Characterizing the step; Suppl. methods: Statistical methods; (b) Methods: Characterizing the step; All adults (age bands); Reproduction of Gopalkrishnan et al. (ages 35–65); Suppl. Tables S5A, S5E, S8e, S13B; (c) complete-case: Methods (complete FIB-4 components), Suppl. Table S4 and S4B; (d) Methods: Statistics; Suppl. methods: Statistical methods (weights, strata, PSUs, replicate weights); (e) Methods: Counterfactual rescaling, 2017–2018 chemistry adjustment, All adults; Suppl. methods |
 | Participants | 13 | (a) Numbers at each stage; (b) reasons for non-participation; (c) flow diagram | Results: Participants; Suppl. Table S4 (tabular flow) |
 | Descriptive data | 14 | (a) Characteristics of participants; (b) missing data per variable | Table 1; Suppl. Table S6; (b) Suppl. Table S4 (exclusions for missing data) |
 | Outcome data | 15 | Numbers of outcome events or summary measures | Results: FIB-4 > 2.67 in all adults; Table 1; Tables 3–4; Suppl. Tables S6C, S11 |
 | Main results | 16 | (a) Unadjusted and adjusted estimates with precision; (b) category boundaries; (c) absolute risk | Results; Tables 2–4; Figures 1–2; (b) Methods (thresholds, age bands); (c) changes reported in percentage points |
 | Other analyses | 17 | Subgroups, interactions, sensitivity analyses | Results (sensitivity analyses, other blood counts, other scores); Suppl. Tables S3, S5, S7–S8, S10–S15, S18 |
 | Key results | 18 | Summarize key results with reference to objectives | Discussion, paragraph 1 |
-| Limitations | 19 | Sources of bias or imprecision; direction and magnitude | Discussion, paragraph 7 (limitations) |
-| Interpretation | 20 | Cautious overall interpretation | Discussion, paragraphs 2–6 and 9; Suppl. Table S9 |
-| Generalizability | 21 | External validity | Discussion, paragraphs 6 and 8 |
+| Limitations | 19 | Sources of bias or imprecision; direction and magnitude | Discussion, paragraph 5 (limitations) |
+| Interpretation | 20 | Cautious overall interpretation | Discussion, paragraphs 2–4 and 6; Suppl. Table S9 |
+| Generalizability | 21 | External validity | Discussion, paragraphs 5 and 6 |
 | Funding | 22 | Funding source and role of funders | Declarations: Funding |
 
 \endgroup

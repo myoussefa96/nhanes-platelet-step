@@ -670,6 +670,8 @@ for g, lab in S12G:
                 [f"{ci(rr[q]['ratio'], rr[q]['ratio_ci_lower'], rr[q]['ratio_ci_upper'], 3)}; {f(rr[q]['platelets_2007_2008'], 0)} → {f(rr[q]['platelets_2009_2010'], 0)}" for q in ("P5", "P10", "P25", "P50")])
 ps = [r for r in rd(U / "19c_platelet_step_robustness/percentile_ratios_top_tenth_strict.csv") if r["group"] == "top_decile_k_age_60plus" and r["percentile"] == "P5"][0]
 T["S12_STRICT_P5"] = f"{float(ps['ratio']):.3f}"
+am = {r["year"]: r for r in rd(U / "02_platelet_means/platelet_summary_age1plus.csv")}
+T["S2_MEANS"] = f"{float(am['2005']['weighted_mean']):.1f} and {float(am['2011']['weighted_mean']):.1f}"
 T["S12"] = table(["Group (n 2007–2008 / 2009–2010)", "P5", "P10", "P25", "P50"], rows)
 
 # ---------------- Lee et al. values quoted in the text (Tables S6, S8b, S8e) ----------------
