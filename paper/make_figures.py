@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "paper/build/figures"; OUT.mkdir(parents=True, exist_ok=True)
-RAW, COR = "#f47230", "#257de0"; MEAS, CONV = "#3d3d3d", "#8a5cd1"
+RAW, COR = "#f47230", "#257de0"; MEAS, CONV = "#3d3d3d", "#8a5cd1"; E2014 = "#1f9e74"
 TXT, GRID = "#1f1f1f", "#e6e6e6"
 ADULT, CHILD = "#257de0", "#f47230"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#9c9c9c", "font.family": "Liberation Sans", "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "axes.titlesize": 9.5})
@@ -99,12 +99,16 @@ for chem, lab, c, ls in (("bridged", "2017–18 AST/ALT chemistry-adjusted", CON
     g = [r for r in rd(f"20b_primary_age_capped/grid_{chem}.csv")]
     x = [100*float(r["decline"]) for r in g]; e = [float(r["rescaled_change_pp"]) for r in g]
     lo = [float(r["rescaled_ci_lower"]) for r in g]; hi = [float(r["rescaled_ci_upper"]) for r in g]
-    ax.fill_between(x, lo, hi, color=c, alpha=0.13, lw=0); ax.plot(x, e, color=c, ls=ls, lw=2, label=lab)
+    ax.fill_between(x, lo, hi, color=c, alpha=0.13, lw=0); ax.plot(x, e, color=c, ls=ls, lw=2, label=lab + " (to 2015–18)")
+g = rd("20b_primary_age_capped/grid_to_2011_2014.csv")  # before the chemistry change: one curve
+x = [100*float(r["decline"]) for r in g]; e = [float(r["rescaled_change_pp"]) for r in g]
+lo = [float(r["rescaled_ci_lower"]) for r in g]; hi = [float(r["rescaled_ci_upper"]) for r in g]
+ax.fill_between(x, lo, hi, color=E2014, alpha=0.13, lw=0); ax.plot(x, e, color=E2014, ls="-.", lw=2, label="To 2011–14, before the chemistry change")
 for xv, txt in ((9.6, "observed 2009 fall (9.6%)"), (11.2, "full pre/post difference (11.2%)")):
     ax.axvline(xv, color="#9c9c9c", ls=":", lw=1); ax.text(xv - 0.12, 2.25, txt, ha="right", va="top", rotation=90, fontsize=7.5, color="#6b6b6b")
 ax.set_xlim(0, 13); ax.set_xticks(range(0, 14, 2))
 ax.set_xlabel("Assumed measurement-related platelet decline from 2009, %")
-ax.set_ylabel("Remaining change, 1999–2002 → 2015–2018\n(percentage points)"); ax.legend(frameon=False, loc="lower left", fontsize=8); ax.set_ylim(-0.3, 2.3)
+ax.set_ylabel("Remaining change from 1999–2002\n(percentage points)"); ax.legend(frameon=False, loc="lower left", fontsize=8); ax.set_ylim(-0.3, 2.3)
 ax.set_title("C  All adults: remaining rise by assumed decline", loc="left", fontsize=9.5)
 fig.tight_layout()
 for e in ("png", "pdf"): fig.savefig(OUT / f"figure2_fib4_all_adults.{e}", dpi=300)

@@ -210,6 +210,12 @@ for (ch in names(CH)) {
   g$chemistry <- ch
   write.csv(g, file.path(out, sprintf('grid_%s.csv', ch)), row.names=FALSE)
 }
+# Same grid for the 1999-2002 to 2011-2014 contrast (before the 2017-2018 chemistry change; both chemistries identical)
+g4 <- C$e2014$E
+g4 <- g4[grepl('^decline_', g4$scenario) & g4$chemistry == 'measured', ]
+g4$decline <- as.numeric(sub('decline_', '', g4$scenario))
+g4 <- g4[order(g4$decline), c('decline','raw_change_pp','rescaled_change_pp','rescaled_ci_lower','rescaled_ci_upper','attenuation_pp','share_pct','share_ci_lower','share_ci_upper')]
+write.csv(g4, file.path(out, 'grid_to_2011_2014.csv'), row.names=FALSE)
 write.csv(do.call(rbind, rowsD), file.path(out, 'decline_needed.csv'), row.names=FALSE)
 
 # ------------------------------------------------------------- E. multiplier uncertainty (as Step 20d)
@@ -237,6 +243,6 @@ writeLines(c('Step 20b: primary all-adult analysis with age capped at 80 in ever
   'A/B: Step 13 machinery (period JKn, joint scenario covariance, periods independent, t on summed df).',
   'C: two-year cycles, WTMEC2YR, JKn within cycle. D: decline point from a 0.005% grid; CI by inverting the paired share CI over a 0.1% grid.',
   'E: Step 20d method, 4,000 t(32) draws of log M, seed 20261206. F: crude prevalence within age bands, same design.',
-  'Files: period_prevalence (A), endpoint_impact (B), by_cycle (C), decline_needed and grid_<chemistry> (D), multiplier_uncertainty (E), age_band_changes (F).'),
+  'Files: period_prevalence (A), endpoint_impact (B), by_cycle (C), decline_needed, grid_<chemistry> and grid_to_2011_2014 (D), multiplier_uncertainty (E), age_band_changes (F).'),
   file.path(out, 'README_methods.txt'))
 message('PASS: wrote Step 20b outputs to ', out)
