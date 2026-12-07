@@ -54,7 +54,7 @@ for grp, lab, c, m, off in (("age20plus", "Adults", ADULT, "o", -0.12), ("age6to
     x = [i + off for i in range(len(rows))]
     ax.errorbar(x, est, yerr=[[e-l for e, l in zip(est, lo)], [h-e for e, h in zip(est, hi)]], fmt=m, color=c, ms=5, elinewidth=1.1, label=lab, markeredgecolor="white")
 ax.set_xticks(range(9), [f"{CYC[i]} → {CYC[i+1]}" for i in range(9)], rotation=60, ha="right", rotation_mode="anchor", fontsize=8)
-ax.set_ylabel("Change at boundary, % (age/sex adjusted)"); ax.legend(frameon=False, fontsize=8.5)
+ax.set_ylabel("Change at boundary, % (age/sex adjusted)"); ax.legend(frameon=False, fontsize=8.5, loc="lower right")
 ax.set_title("B  Change at each cycle boundary", loc="left", fontsize=9.5)
 ax = axs[2]; base(ax)
 for grp, lab, c, m in (("age20plus", "Adults ≥20", ADULT, "o"), ("age6to19", "Children 6–19", CHILD, "s")):
@@ -90,10 +90,10 @@ def by_cycle(ax, rows, key, scen_lab, title, ylim, measured=None):
     ax.set_title(title, loc="left", fontsize=9.5)
 SL = (("none", "No rescaling", RAW, "o", "-", -0.08), ("boundary_86", "Boundary-based rescaling (×1.106 from 2009)", COR, "s", "--", 0.08))
 by_cycle(axs[0], rd("20b_primary_age_capped/by_cycle.csv"), lambda r, s, ch: r["scenario"] == s and r["chemistry"] == ch, SL,
-         "A  All adults ≥20, by cycle (age capped at 80)", (0, 4.6))
+         "A  All adults ≥20, by cycle (age capped at 80)", (0, 5.2))
 ser = {"none": "none", "boundary_86": "ref"}
 by_cycle(axs[1], rd("20e_ages_35_65/by_cycle.csv"), lambda r, s, ch: r["series"] == f"{ch}_{ser[s]}", SL,
-         "B  Adults aged 35–65, by cycle", (0, 4.6))
+         "B  Adults aged 35–65, by cycle", (0, 5.2))
 ax = axs[2]; base(ax); ax.axhline(0, color="#6b6b6b", lw=0.8)
 for chem, lab, c, ls in (("bridged", "2017–18 AST/ALT chemistry-adjusted", CONV, "-"), ("measured", "AST/ALT as measured", MEAS, "--")):
     g = [r for r in rd(f"20b_primary_age_capped/grid_{chem}.csv")]
@@ -108,7 +108,7 @@ for xv, txt in ((9.6, "observed 2009 fall (9.6%)"), (11.2, "full pre/post differ
     ax.axvline(xv, color="#9c9c9c", ls=":", lw=1); ax.text(xv - 0.12, 2.25, txt, ha="right", va="top", rotation=90, fontsize=7.5, color="#6b6b6b")
 ax.set_xlim(0, 13); ax.set_xticks(range(0, 14, 2))
 ax.set_xlabel("Assumed measurement-related platelet decline from 2009, %")
-ax.set_ylabel("Remaining change from 1999–2002\n(percentage points)"); ax.legend(frameon=False, loc="lower left", fontsize=8); ax.set_ylim(-0.3, 2.3)
+ax.set_ylabel("Remaining change from 1999–2002\n(percentage points)"); ax.legend(frameon=False, loc="lower left", fontsize=8, handlelength=3.5); ax.set_ylim(-0.3, 2.3)
 ax.set_title("C  All adults: remaining rise by assumed decline", loc="left", fontsize=9.5)
 fig.tight_layout()
 for e in ("png", "pdf"): fig.savefig(OUT / f"figure2_fib4_all_adults.{e}", dpi=300)
