@@ -389,7 +389,7 @@
 "APRI_gt1","2007-2010","bridged","adult_age_specific",0.748519509075307,10959
 "APRI_gt1","2007-2010","bridged","percentile_age20plus",0.742091498999824,10959
 "APRI_gt1","2007-2010","bridged","child_cycle_specific",0.742091498999824,10959
-"APRI_gt1","2011-2014","measured","none",1.44402376402698,10199
+"APRI_gt1","2011-2014","measured","none",1.43872103177563,10199
 "APRI_gt1","2011-2014","measured","boundary_86",1.16530059545829,10199
 "APRI_gt1","2011-2014","measured","adult_fraction_25",1.36258639309551,10199
 "APRI_gt1","2011-2014","measured","adult_fraction_50",1.27135398901652,10199
@@ -404,7 +404,7 @@
 "APRI_gt1","2011-2014","measured","adult_age_specific",1.12288006330056,10199
 "APRI_gt1","2011-2014","measured","percentile_age20plus",1.09406085524115,10199
 "APRI_gt1","2011-2014","measured","child_cycle_specific",1.08792026499303,10199
-"APRI_gt1","2011-2014","bridged","none",1.44402376402698,10199
+"APRI_gt1","2011-2014","bridged","none",1.43872103177563,10199
 "APRI_gt1","2011-2014","bridged","boundary_86",1.16530059545829,10199
 "APRI_gt1","2011-2014","bridged","adult_fraction_25",1.36258639309551,10199
 "APRI_gt1","2011-2014","bridged","adult_fraction_50",1.27135398901652,10199
@@ -509,13 +509,13 @@
 "APRI_gt05","2003-2006","bridged","adult_age_specific",3.61173279714642,8827
 "APRI_gt05","2003-2006","bridged","percentile_age20plus",3.61173279714642,8827
 "APRI_gt05","2003-2006","bridged","child_cycle_specific",3.61173279714642,8827
-"APRI_gt05","2007-2010","measured","none",4.92069994890496,10959
+"APRI_gt05","2007-2010","measured","none",4.91621816774426,10959
 "APRI_gt05","2007-2010","measured","boundary_86",3.98628083902986,10959
 "APRI_gt05","2007-2010","measured","adult_fraction_25",4.6567477222811,10959
 "APRI_gt05","2007-2010","measured","adult_fraction_50",4.37204006825514,10959
 "APRI_gt05","2007-2010","measured","adult_fraction_75",4.05740214176818,10959
 "APRI_gt05","2007-2010","measured","adult_fraction_100",3.91389244275906,10959
-"APRI_gt05","2007-2010","measured","fixed_5pct",4.41358366506245,10959
+"APRI_gt05","2007-2010","measured","fixed_5pct",4.40917552159623,10959
 "APRI_gt05","2007-2010","measured","fixed_8pct",4.09381167314905,10959
 "APRI_gt05","2007-2010","measured","fixed_15pct",3.56707183420318,10959
 "APRI_gt05","2007-2010","measured","child_full",3.94617235736971,10959
@@ -524,13 +524,13 @@
 "APRI_gt05","2007-2010","measured","adult_age_specific",3.88123522765348,10959
 "APRI_gt05","2007-2010","measured","percentile_age20plus",3.85703283446442,10959
 "APRI_gt05","2007-2010","measured","child_cycle_specific",3.94176356566813,10959
-"APRI_gt05","2007-2010","bridged","none",4.92069994890496,10959
+"APRI_gt05","2007-2010","bridged","none",4.91621816774426,10959
 "APRI_gt05","2007-2010","bridged","boundary_86",3.98628083902986,10959
 "APRI_gt05","2007-2010","bridged","adult_fraction_25",4.6567477222811,10959
 "APRI_gt05","2007-2010","bridged","adult_fraction_50",4.37204006825514,10959
 "APRI_gt05","2007-2010","bridged","adult_fraction_75",4.05740214176818,10959
 "APRI_gt05","2007-2010","bridged","adult_fraction_100",3.91389244275906,10959
-"APRI_gt05","2007-2010","bridged","fixed_5pct",4.41358366506245,10959
+"APRI_gt05","2007-2010","bridged","fixed_5pct",4.40917552159623,10959
 "APRI_gt05","2007-2010","bridged","fixed_8pct",4.09381167314905,10959
 "APRI_gt05","2007-2010","bridged","fixed_15pct",3.56707183420318,10959
 "APRI_gt05","2007-2010","bridged","child_full",3.94617235736971,10959
@@ -539,7 +539,7 @@
 "APRI_gt05","2007-2010","bridged","adult_age_specific",3.88123522765348,10959
 "APRI_gt05","2007-2010","bridged","percentile_age20plus",3.85703283446442,10959
 "APRI_gt05","2007-2010","bridged","child_cycle_specific",3.94176356566813,10959
-"APRI_gt05","2011-2014","measured","none",5.80767424945777,10199
+"APRI_gt05","2011-2014","measured","none",5.78666948797099,10199
 "APRI_gt05","2011-2014","measured","boundary_86",4.29625681214962,10199
 "APRI_gt05","2011-2014","measured","adult_fraction_25",5.32469025220461,10199
 "APRI_gt05","2011-2014","measured","adult_fraction_50",4.94650702004391,10199
@@ -554,7 +554,7 @@
 "APRI_gt05","2011-2014","measured","adult_age_specific",4.13060533492054,10199
 "APRI_gt05","2011-2014","measured","percentile_age20plus",3.93929019733113,10199
 "APRI_gt05","2011-2014","measured","child_cycle_specific",3.97719214450529,10199
-"APRI_gt05","2011-2014","bridged","none",5.80767424945777,10199
+"APRI_gt05","2011-2014","bridged","none",5.78666948797099,10199
 "APRI_gt05","2011-2014","bridged","boundary_86",4.29625681214962,10199
 "APRI_gt05","2011-2014","bridged","adult_fraction_25",5.32469025220461,10199
 "APRI_gt05","2011-2014","bridged","adult_fraction_50",4.94650702004391,10199
@@ -569,7 +569,7 @@
 "APRI_gt05","2011-2014","bridged","adult_age_specific",4.13060533492054,10199
 "APRI_gt05","2011-2014","bridged","percentile_age20plus",3.93929019733113,10199
 "APRI_gt05","2011-2014","bridged","child_cycle_specific",3.97719214450529,10199
-"APRI_gt05","2015-2018","measured","none",5.58695917358829,10022
+"APRI_gt05","2015-2018","measured","none",5.54956694702998,10022
 "APRI_gt05","2015-2018","measured","boundary_86",4.10822643185525,10022
 "APRI_gt05","2015-2018","measured","adult_fraction_25",4.90738623039291,10022
 "APRI_gt05","2015-2018","measured","adult_fraction_50",4.66176464066159,10022
@@ -584,7 +584,7 @@
 "APRI_gt05","2015-2018","measured","adult_age_specific",3.91326716010409,10022
 "APRI_gt05","2015-2018","measured","percentile_age20plus",3.85876284710713,10022
 "APRI_gt05","2015-2018","measured","child_cycle_specific",4.02502615576274,10022
-"APRI_gt05","2015-2018","bridged","none",6.30372060906931,10022
+"APRI_gt05","2015-2018","bridged","none",6.266328382511,10022
 "APRI_gt05","2015-2018","bridged","boundary_86",4.81136016085457,10022
 "APRI_gt05","2015-2018","bridged","adult_fraction_25",5.77665477667558,10022
 "APRI_gt05","2015-2018","bridged","adult_fraction_50",5.43774864778906,10022

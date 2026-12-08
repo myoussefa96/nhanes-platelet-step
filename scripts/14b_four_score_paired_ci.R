@@ -77,8 +77,10 @@ for(chem in c('measured','bridged')) {
     forns <- 7.811-3.131*log(plt)+0.781*log(ggt)+
              3.467*log(d$RIDAGEYR)-0.014*d$cholesterol
     values <- list(FIB4_high=as.numeric(fib>2.67),FIB4_low=as.numeric(fib<1.3),
-      APRI_gt1=as.numeric(apri>1),APRI_gt05=as.numeric(apri>0.5),
-      APRI_gt07=as.numeric(apri>0.7),NFS_gt0676=as.numeric(nfs>0.676),
+      # APRI > t compared exactly as 100*AST > 40*t*platelets: (AST/40)*100/plt can land a
+      # floating-point hair above t when APRI equals t exactly (e.g. AST 11, platelets 55).
+      APRI_gt1=as.numeric(100*ast>40*plt),APRI_gt05=as.numeric(100*ast>20*plt),
+      APRI_gt07=as.numeric(100*ast>28*plt),NFS_gt0676=as.numeric(nfs>0.676),
       Forns_gt69=as.numeric(forns>6.9))
     for(nm in names(values)) {
       key <- paste(nm,chem,s,sep='|||'); y[[key]] <- values[[nm]]
