@@ -62,6 +62,10 @@ if (anyNA(d$era)) stop('Unexpected period values')
 # WTMEC4YR/5 for 1999-2002 and WTMEC2YR/10 for 2003-2018.
 # Constant scaling does not change means/quantiles but documents pooled weights.
 d$pooled_weight <- d$weight/n_pool
+# Gopalkrishnan eras differ in length (3, 4 and 3 cycles) and each era's weights sum to its own
+# population, so the pooled (Overall) column weights each era by its share of the 10 cycles.
+era_cycles <- if (cohort == 'gop') c('1999-2004'=3,'2005-2012'=4,'2013-2018'=3) else NULL
+if (!is.null(era_cycles)) d$pooled_weight <- d$weight*era_cycles[as.character(d$era)]/10
 # Strata/PSU identifiers must be cycle-specific across the pooled survey.
 d$survey_stratum <- interaction(d$year,d$stratum,drop=TRUE)
 d$survey_psu <- interaction(d$survey_stratum,d$psu,drop=TRUE)
@@ -153,7 +157,7 @@ for (p in periods) {
   # a single period's population total needs the weight itself, so rescale its sum.
   # This affects population totals only, not the survey-weighted estimates.
   # a two-year column (weight = WTMEC2YR/2) needs twice the factor of a four-year period
-  pop_factor <- if (p == 'Overall') 1 else if (p %in% two_year) 2*n_pool else n_pool
+  pop_factor <- if (p == 'Overall') 1 else if (!is.null(era_cycles)) 10/era_cycles[[p]] else if (p %in% two_year) 2*n_pool else n_pool
   pop_millions <- sum(weights(des),na.rm=TRUE) * pop_factor / 1e6
   k <- k+1L
   result[[k]] <- data.frame(characteristic='Weighted population (millions)',period=p,
