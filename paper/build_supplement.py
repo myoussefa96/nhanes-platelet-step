@@ -382,7 +382,7 @@ LBQ = {"inc_raw": "Increased alcohol use: change without rescaling", "inc_res": 
        "oth_raw": "Other adults: change without rescaling", "oth_res": "Other adults: rescaled change", "oth_att": "Other adults: attenuation", "diff_att": "Difference in attenuation"}
 for r in rd(U / "17c_gopalkrishnan_sensitivity/alq121_mapping.csv"):
     rows.append([{"midpoint": "Midpoints", "lower": "Lower ends", "upper": "Upper ends (main)"}[r["mapping"]], LBQ[r["quantity"]],
-                 ci(r["estimate_pp"], r["ci_lower"], r["ci_upper"]), f"{int(r['n_increased_last_era']):,} / {r['cases_increased_last_era']}"])
+                 ci(r["estimate_pp"], r["ci_lower"], r["ci_upper"]), f"{int(r['n_increased_last_era']):,} / {r['cases_increased_last_era']}" if r["quantity"] == "inc_raw" else ""])
 T["S8F"] = table(["Occasions per year assigned", "Quantity", "Percentage points (95% CI)", "Increased consumers in 2013–March 2020, n / cases"], rows)
 
 
@@ -524,7 +524,7 @@ def e(item, scen, chem="measured"):
     r["first_prev_pp"], r["last_prev_pp"] = pv[first], pv[last]
     return r
 ITEMS = [("identity", "Age as recorded, 4 age bands"), ("p5", "Age capped at 80 in every cycle (main-text analysis)"),
-         ("p15a", "5-year age bands"), ("p15b", "Regression standardization (spline in age)"),
+         ("p15a", "5-year age bands (20–24 to 75–79, ≥ 80)"), ("p15b", "Regression standardization (spline in age)"),
          ("p16", "Endpoint 2011–2014 (before chemistry change)"), ("p16b", "2011–2014 → 2015–2018"),
          ("p2c_crude", "Single boundary 2007–08 → 2009–10, crude"), ("p2c_std", "Single boundary 2007–08 → 2009–10, age-standardized")]
 rows = []
@@ -763,6 +763,5 @@ missing = sorted(set(re.findall(r"\{\{(\w+)\}\}", src)) - set(T))
 assert not missing, missing
 out = re.sub(r"\{\{(\w+)\}\}", lambda mm: T[mm.group(1)], src)
 import re as _re
-out = _re.sub(r"−0\.(0+)(?![0-9])", r"0.\1", out)
 open(OUTDIR / "supplement.md", "w").write(out)
 print("files", T["S1_N"], "checked", T["S1_CHK"], "mismatch", T["S1_MISM"])
