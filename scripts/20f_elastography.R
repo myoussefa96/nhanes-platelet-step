@@ -75,8 +75,9 @@ for (chem in c('bridged','measured')) {
     for (v in c('lsm8','lsm97','lsm136','female','diabetes','heavy')) { m <- svymean(as.formula(paste0('~', v)), sd)
       b <- 100*logit_ci(coef(m), SE(m), dfE); addA(chem, g, paste0('pct_', v), 100*coef(m), b[1], b[2], nn) }
     for (v in c('lsm8','lsm97','lsm136')) addA(chem, g, paste0('count_', v), sum(e[[v]][ing & e$complete]), NA, NA, nn)  # unweighted
-    for (v in c('RIDAGEYR','BMXBMI','platelets','astB')) { m <- svymean(as.formula(paste0('~', v)), sd, na.rm=TRUE)
-      addA(chem, g, paste0('mean_', v), coef(m), coef(m) - qE*SE(m), coef(m) + qE*SE(m), nn) }
+    astv <- if (chem == 'bridged') 'astB' else 'ast'  # AST on the panel's own chemistry scale
+    for (v in c('RIDAGEYR','BMXBMI','platelets',astv)) { m <- svymean(as.formula(paste0('~', v)), sd, na.rm=TRUE)
+      addA(chem, g, paste0('mean_', if (v == astv) 'ast' else v), coef(m), coef(m) - qE*SE(m), coef(m) + qE*SE(m), nn) }
   }
 }
 # adjusted margins of LSM >= 9.7 (and >= 8.0) by group, age spline + sex, paired JKn contrasts

@@ -479,7 +479,7 @@ el = rd(U / "20f_elastography/by_group.csv")
 EL = [("pct_with_complete_exam", "Complete exam, % of group", 1), ("median_lsm_kpa", "Liver stiffness, median, kPa", 1), ("pct_lsm8", "Stiffness ≥ 8.0 kPa, %", 1),
       ("pct_lsm97", "Stiffness ≥ 9.7 kPa, %", 1), ("pct_lsm136", "Stiffness ≥ 13.6 kPa, %", 1), ("median_cap_dbm", "CAP, median, dB/m", 0),
       ("mean_RIDAGEYR", "Age, mean, years", 1), ("pct_female", "Female, %", 1), ("mean_BMXBMI", "BMI, mean, kg/m²", 1), ("pct_diabetes", "Diabetes, %", 1),
-      ("pct_heavy", "Heavy alcohol use, %", 1), ("mean_platelets", "Platelets, mean, ×10⁹/L", 0), ("mean_astB", "AST, mean, U/L", 1)]
+      ("pct_heavy", "Heavy alcohol use, %", 1), ("mean_platelets", "Platelets, mean, ×10⁹/L", 0), ("mean_ast", "AST, mean, U/L", 1)]
 def elt(chem):
     rows = [["n (complete exams / group)"] + [f"{[x for x in el if x['chemistry'] == chem and x['group'] == g and x['measure'] == 'median_lsm_kpa'][0]['n']} / {[x for x in el if x['chemistry'] == chem and x['group'] == g and x['measure'] == 'pct_with_complete_exam'][0]['n']}" for g in "ABC"]]
     for k, lab, dd in EL:
