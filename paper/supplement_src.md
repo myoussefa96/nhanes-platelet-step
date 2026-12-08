@@ -536,7 +536,7 @@ The boundary-based multiplier is exp(−b), where b is the adult age- and sex-ad
 
 \endgroup
 
-**Table S15 (continued). Uncertainty of the chemistry crossover equations.** All adults, chemistry-adjusted, 1999–2002 to 2015–2018, age capped at 80. The four published coefficients (AST slope 1.018, 95% CI 1.003 to 1.034, intercept 3.762, 3.409 to 4.115; ALT slope 1.013, 1.002 to 1.024, intercept 2.688, 2.443 to 2.934) were drawn independently from normal distributions matching their CIs (2,000 draws), which ignores their correlation and so is conservative for each coefficient pair; the variance over draws was added to the conditional variance. Percentage points.
+**Table S15 (continued). Uncertainty of the chemistry crossover equations.** All adults, chemistry-adjusted, 1999–2002 to 2015–2018, age capped at 80. The four published coefficients (AST slope 1.018, 95% CI 1.003 to 1.034, intercept 3.762, 3.409 to 4.115; ALT slope 1.013, 1.002 to 1.024, intercept 2.688, 2.443 to 2.934) were drawn independently from normal distributions matching their CIs (2,000 draws), which ignores their correlation because it is not published; the effect of this on the FIB-4 contrast is not known; the variance over draws was added to the conditional variance. Percentage points.
 
 {{S15B}}
 
