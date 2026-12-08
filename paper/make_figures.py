@@ -108,7 +108,7 @@ for xv, txt in ((9.6, "observed 2009 fall (9.6%)"), (11.2, "full pre/post differ
     ax.axvline(xv, color="#9c9c9c", ls=":", lw=1); ax.text(xv - 0.12, 2.25, txt, ha="right", va="top", rotation=90, fontsize=7.5, color="#6b6b6b")
 ax.set_xlim(0, 13); ax.set_xticks(range(0, 14, 2))
 ax.set_xlabel("Assumed measurement-related platelet decline from 2009, %")
-ax.set_ylabel("Remaining change from 1999–2002\n(percentage points)"); ax.legend(frameon=False, loc="lower left", fontsize=8, handlelength=3.5); ax.set_ylim(-0.3, 2.3)
+ax.set_ylabel("Remaining change from 1999–2002\n(percentage points)"); ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.95, loc="lower left", fontsize=8, handlelength=3.5); ax.set_ylim(-0.3, 2.3)
 ax.set_title("C  All adults: remaining rise by assumed decline", loc="left", fontsize=9.5)
 fig.tight_layout()
 for e in ("png", "pdf"): fig.savefig(OUT / f"figure2_fib4_all_adults.{e}", dpi=300)
