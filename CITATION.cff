@@ -7,6 +7,7 @@ authors:
     given-names: M. Youssef
     orcid: "https://orcid.org/0009-0005-5012-5463"
 license: MIT
+doi: 10.5281/zenodo.25025036
 repository-code: "https://github.com/myoussefa96/nhanes-platelet-step"
 abstract: >-
   Analysis code for the paper "Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010".
