@@ -7,12 +7,14 @@
 """Explicit candidate cohort for the Lee et al. reproduction; approval required.
 Lee et al. state "without viral hepatitis" and the NCEP ATP III cut-offs but not how untested participants
 or missing metabolic-syndrome components were handled. Two rules were therefore chosen because they
-reproduce the published group sizes in a search over plausible choices (2026-12-07): exclude only
+fitted the published group sizes clearly better than every alternative in a search over plausible choices
+(2026-12-07): exclude only
 confirmed hepatitis (HBsAg positive or HCV positive), keeping participants without a result; and classify
-metabolic syndrome only when all five components are measured. Five further rules are assumed because the
-best-fitting combination in that search used them, though not every close fit did: unknown smoking status counted
-as non-smoker; drinkers with no quantity per occasion counted as non-heavy; blood pressure from the first available
-reading; a missing medicine answer counted as untreated; blood pressure classifiable from either reading. With them
+metabolic syndrome only when all five components are measured. Three further rules are assumed because the
+best-fitting combination in that search used them, though they fitted only slightly better: unknown smoking status
+counted as non-smoker; drinkers with no quantity per occasion counted as non-heavy; blood pressure from the first
+available reading. Two are fixed coding choices that were not searched: a missing medicine answer counted as
+untreated; blood pressure classifiable from either reading. With them
 the cohort is 42,225 (published 42,224). None of the seven rules is stated by the authors."""
 import argparse
 from pathlib import Path

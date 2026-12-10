@@ -114,8 +114,8 @@ def main():
     # Treat explicit no-alcohol responses as zero, not missing.
     grams = grams.mask(d.alc_year.eq(2) & d.alc_lifetime.eq(2) & grams.isna(), 0)
     # 2017-2020 ALQ121 categorical frequency (occasions/year). Assumed rule: the
-    # upper end of each CDC response interval, which reproduced the published
-    # group sizes best in a search over plausible choices (2026-12-07); the
+    # upper end of each CDC response interval, used by the closest fits to the
+    # published Table 1 in searches over plausible choices (2026-12-07); the
     # paper does not state the mapping. Midpoints are a sensitivity analysis (Step 17c).
     freq2017 = d.alc_category.map(
         {
@@ -175,7 +175,7 @@ def main():
     ]
     # Inferred rule, not stated by Gopalkrishnan et al.: metabolic syndrome must be
     # classifiable (their Table 1 reports metabolic syndrome and BMI for every
-    # participant; this rule reproduced the published group sizes best in a search over
+    # participant; this rule gave the closest fit across all 80 published Table 1 counts in a search over
     # plausible choices, 2026-12-07). In practice: waist measured, and blood pressure
     # known (both mean readings, or a high reading, or told to take medicine, BPQ040A).
     high_bp = d.bpsy.ge(130) | d.bpdi.ge(85) | d.bp_rx_told.eq(1)
