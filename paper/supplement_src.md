@@ -9,7 +9,7 @@ header-includes:
   - \renewcommand{\arraystretch}{1.1}
 ---
 
-All tables were produced from the analysis result files that will be released with the code (see the Data Transparency Statement in the main article).
+All tables were produced from the analysis result files that are released with the code (see the Data Transparency Statement in the main article).
 
 **Contents**
 
@@ -32,7 +32,7 @@ All tables were produced from the analysis result files that will be released wi
 - Table S18. Liver stiffness in 2017–2018 by FIB-4 group
 - STROBE checklist
 
-Conventions. A value printed as −0.0 or −0.00 lies just below zero. Periods and cycles use NHANES two-year cycles (for example, "2009" or "2009–2010" is the cycle 2009–2010). All percentages and percentage-point changes are survey-weighted, with 95% confidence intervals using t on design degrees of freedom unless stated. "Boundary-based rescaling" (a counterfactual scenario, not a validated calibration) means platelet counts from 2009–2010 onward multiplied by 1.10627; "100% of the pre/post difference" means ×1.12583. "Attenuation" is the change without rescaling minus the rescaled change. "Converted" 2017–2018 AST and ALT are the main text's "chemistry-adjusted" values. The main-text all-adult analysis uses age capped at 80 in every cycle (Tables S13–S15 and main-text Table 3); Tables S7a, S8a and S10 also show age as recorded. Reference numbers refer to the main-text reference list. All values were taken from the analysis result files without re-estimation.
+Conventions. A value printed as −0.0 or −0.00 lies just below zero. Periods and cycles use NHANES two-year cycles (for example, "2009" or "2009–2010" is the cycle 2009–2010). All percentages and percentage-point changes are survey-weighted, with 95% confidence intervals using t on design degrees of freedom unless stated. "Boundary-based rescaling" (a counterfactual scenario, not a validated calibration) means platelet counts from 2009–2010 onward multiplied by 1.10627; "100% of the pre/post difference" means ×1.12583. "Attenuation" is the change without rescaling minus the rescaled change. "Converted" 2017–2018 AST and ALT are the main text's "chemistry-adjusted" values. The main-text all-adult analysis uses age capped at 80 in every cycle (Tables S13–S15 and main-text Table 3); Tables S7a, S8a and S10 also show age as recorded. Reference numbers refer to the main-text reference list.
 
 \newpage
 \blandscape
@@ -274,7 +274,7 @@ Survey-weighted; age and BMI mean (SD), laboratory values and FIB-4 median (Q1�
 
 ### Data handling
 
-Platelet count (`LBXPLTSI`, 10⁹/L) was analyzed as recorded. A few values coded 999.9 or 1000, at most one per cycle, were retained. Whether these values are measurement limits is unresolved; their effect is negligible. In the modified NFS, self-reported diabetes or borderline diabetes was defined as `DIQ010` = 1 or 3. In main-text Table 1, self-reported diabetes is `DIQ010` = 1. Gopalkrishnan et al.: two rules are not stated in their report and were inferred, because in searches over up to 175 million combinations of plausible choices they gave the closest fit across all 80 counts in the published Table 1 (cohort {{GOP_N}}, published 44,628). They may be what the authors did, but neither is stated. The closest fit on group sizes alone used a different blood-pressure medicine question (`BPQ020`), and the closest fits also excluded pregnant and missing-BMI participants in the 2017–March 2020 files only, which were not applied here. First, participants whose metabolic syndrome could not be classified were excluded: no waist circumference, or blood pressure unknown (no complete readings, no reading ≥ 130/85 mm Hg and not told to take blood-pressure medicine, `BPQ040A`). Blood pressure is the mean of the available auscultatory readings (`BPXSY1–4`, `BPXDI1–4`), with a diastolic reading of 0 treated as missing; in 2017–2018 these come from `BPX_J`, not the oscillometric `BPXO_J`, and in the 2017–March 2020 files from the oscillometric readings. The authors report metabolic syndrome and BMI for every participant in their Table 1, which is consistent with this rule. Second, from 2017–2018 the alcohol frequency question (`ALQ121`) has categorical answers, which were converted to occasions per year with the upper end of each range (every day 365; nearly every day 312; 3–4 times a week 208; 2 times a week 104; once a week 52; 2–3 times a month 36; once a month 12; 7–11 times a year 11; 3–6 times a year 6; 1–2 times a year 2). These are not NHANES values; they determine who counts as an increased consumer in the last era. Midpoints and lower ends of each category were tested as alternatives (Table S8e, continued).
+Platelet count (`LBXPLTSI`, 10⁹/L) was analyzed as recorded. A few values coded 999.9 or 1000, at most one per cycle, were retained. Whether these values are measurement limits is unresolved; their effect is negligible. In the modified NFS, self-reported diabetes or borderline diabetes was defined as `DIQ010` = 1 or 3. In main-text Table 1, self-reported diabetes is `DIQ010` = 1. Gopalkrishnan et al.: two rules are not stated in their report and were inferred, because in searches over up to 175 million combinations of plausible choices they gave the closest fit across all 80 counts in the published Table 1 (cohort {{GOP_N}}, published 44,628). The closest fit on group sizes alone used a different blood-pressure medicine question (`BPQ020`), and the closest fits also excluded pregnant and missing-BMI participants in the 2017–March 2020 files only, which were not applied here. First, participants whose metabolic syndrome could not be classified were excluded: no waist circumference, or blood pressure unknown (no complete readings, no reading ≥ 130/85 mm Hg and not told to take blood-pressure medicine, `BPQ040A`). Blood pressure is the mean of the available auscultatory readings (`BPXSY1–4`, `BPXDI1–4`), with a diastolic reading of 0 treated as missing; in 2017–2018 these come from `BPX_J`, not the oscillometric `BPXO_J`, and in the 2017–March 2020 files from the oscillometric readings. The authors report metabolic syndrome and BMI for every participant in their Table 1, which is consistent with this rule. Second, from 2017–2018 the alcohol frequency question (`ALQ121`) has categorical answers, which were converted to occasions per year with the upper end of each range (every day 365; nearly every day 312; 3–4 times a week 208; 2 times a week 104; once a week 52; 2–3 times a month 36; once a month 12; 7–11 times a year 11; 3–6 times a year 6; 1–2 times a year 2). These are not NHANES values; they determine who counts as an increased consumer in the last era. Midpoints and lower ends of each category were tested as alternatives (Table S8e, continued).
 
 ### Statistical methods
 
@@ -409,7 +409,7 @@ Using the 95% confidence limits of the 100% multiplier changed the rescaled rise
 {{S8E_LEE}}
 {{S8E_GOP}}
 
-Shares are given only when the change without rescaling excluded zero; values above 100% indicate a rescaled change below zero. —, not shown. With 100% of the pre/post difference (×1.126), attenuation in the Lee et al. main analysis were {{LEE_100}}.
+Shares are given only when the change without rescaling excluded zero; values above 100% indicate a rescaled change below zero. —, not shown. With 100% of the pre/post difference (×1.126), attenuations in the Lee et al. main analysis were {{LEE_100}}.
 
 \endgroup
 
@@ -536,7 +536,7 @@ The boundary-based multiplier is exp(−b), where b is the adult age- and sex-ad
 
 \endgroup
 
-**Table S15 (continued). Uncertainty of the chemistry crossover equations.** All adults, chemistry-adjusted, 1999–2002 to 2015–2018, age capped at 80. The four published coefficients (AST slope 1.018, 95% CI 1.003 to 1.034, intercept 3.762, 3.409 to 4.115; ALT slope 1.013, 1.002 to 1.024, intercept 2.688, 2.443 to 2.934) were drawn independently from normal distributions matching their CIs (2,000 draws), which ignores their correlation because it is not published; the effect of this on the FIB-4 contrast is not known; the variance over draws was added to the conditional variance. Percentage points.
+**Table S15 (continued). Uncertainty of the chemistry crossover equations.** All adults, chemistry-adjusted, 1999–2002 to 2015–2018, age capped at 80. The four published coefficients (AST slope 1.018, 95% CI 1.003 to 1.034, intercept 3.762, 3.409 to 4.115; ALT slope 1.013, 1.002 to 1.024, intercept 2.688, 2.443 to 2.934) were drawn independently from normal distributions matching their CIs (2,000 draws). Their correlation is not published, so the draws ignore it; its effect on the FIB-4 contrast is not known. The variance over draws was added to the conditional variance. Percentage points.
 
 {{S15B}}
 
@@ -629,7 +629,7 @@ Sections refer to the main manuscript unless marked "Suppl.".
 | Title and abstract | 1 | (a) Study design in title or abstract; (b) informative, balanced summary | Title; Abstract, Methods ("serial cross-sectional study", NHANES cycles 1999–2018) |
 | Background/rationale | 2 | Scientific background and rationale | Introduction, paragraphs 1–2 |
 | Objectives | 3 | Specific objectives, including hypotheses | Introduction, paragraph 3 |
-| Study design | 4 | Key elements of design early in the paper | Methods: Data; Introduction, paragraph 3 (post hoc design) |
+| Study design | 4 | Key elements of design early in the paper | Methods: Data; Declarations: Preregistration (post hoc design) |
 | Setting | 5 | Setting, locations, periods of recruitment and data collection | Methods: Data; Reproduction of Gopalkrishnan et al. (2017–March 2020 files) |
 | Participants | 6 | Eligibility criteria and selection of participants | Methods: All adults; Reproduction of Gopalkrishnan et al.; Suppl. Tables S4 and S6 |
 | Variables | 7 | Outcomes, exposures, predictors, confounders, effect modifiers | Methods: Characterizing the step; Counterfactual rescaling; All adults; Reproduction of Gopalkrishnan et al.; Other scores |
