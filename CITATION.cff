@@ -10,7 +10,7 @@ license: MIT
 doi: 10.5281/zenodo.25025036
 repository-code: "https://github.com/myoussefa96/nhanes-platelet-step"
 abstract: >-
-  Analysis code for the paper "Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010".
+  Analysis code for the paper "The rise in high Fibrosis-4 prevalence among American adults is sensitive to a 2009–2010 fall in survey platelet counts".
 keywords:
   - NHANES
   - platelet count
@@ -18,7 +18,7 @@ keywords:
   - survey analysis
 preferred-citation:
   type: article
-  title: "Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010"
+  title: "The rise in high Fibrosis-4 prevalence among American adults is sensitive to a 2009–2010 fall in survey platelet counts"
   authors:
     - family-names: Abdelhamid
       given-names: M. Youssef

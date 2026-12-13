@@ -1,5 +1,5 @@
 ---
-title: "Supplementary material for: Sensitivity of historical NHANES fibrosis-score trends to a platelet count discontinuity in 2009–2010"
+title: "Supplementary material for: The rise in high Fibrosis-4 prevalence among American adults is sensitive to a 2009–2010 fall in survey platelet counts"
 author: "M. Youssef Abdelhamid"
 header-includes:
   - \usepackage{pdflscape}
