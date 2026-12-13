@@ -7,7 +7,6 @@ authors:
     given-names: M. Youssef
     orcid: "https://orcid.org/0009-0005-5012-5463"
 license: MIT
-doi: 10.5281/zenodo.25025036
 repository-code: "https://github.com/myoussefa96/nhanes-platelet-step"
 abstract: >-
   Analysis code for the paper "The rise in high Fibrosis-4 prevalence among American adults is sensitive to a 2009–2010 fall in survey platelet counts".

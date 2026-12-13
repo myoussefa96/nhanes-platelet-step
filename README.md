@@ -1,7 +1,5 @@
 # NHANES platelet step
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025036.svg)](https://doi.org/10.5281/zenodo.25025036)
-
 Analysis code for the paper *The rise in high Fibrosis-4 prevalence among American adults is sensitive to a 2009–2010 fall in survey platelet counts*.
 
 Mean platelet counts in NHANES fell by about 10% between the 2007–2008 and 2009–2010 cycles, by a similar amount in adults and children, without change in adult AST or ALT and without explanation in the survey documentation. FIB-4 and related fibrosis scores treat a lower platelet count as worse liver disease, so a shift in measured platelets changes the estimated prevalence of high scores. This repository characterizes the step and estimates how sensitive trends in high FIB-4 are to hypothetical rescaling of platelet counts from 2009 onward. It also approximately reproduces two published NHANES trend analyses (Gopalkrishnan et al., the worked example in the paper; and Lee et al., in the supplement).
