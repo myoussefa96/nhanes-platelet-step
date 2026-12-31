@@ -1,6 +1,6 @@
 # Rerun the analysis pipeline.
 #
-#   make            run steps 02-16 in order (raw data must already be in nhanes_data/raw)
+#   make            run steps 02-25 in order (raw data must already be in nhanes_data/raw)
 #   make step16     rerun one step; assumes earlier steps' results are current,
 #                   but rebuilds missing participant-level files (git-ignored) first
 #   make download   fetch the raw CDC files (network)
@@ -37,10 +37,11 @@ download:
 check:
 	git status --short results
 
-# Supplement (paper/build/supplement.md) and Figures 1-2 (paper/build/figures/): read results/ only
+# Main manuscript, supplement and Figures 1-2 (paper/build/): read results/ only
 paper:
 	$(PY) paper/build_supplement.py
 	$(PY) paper/make_figures.py
+	$(PY) paper/compile_pdfs.py
 
 # --- participant-level files (git-ignored): built only when missing or out of date
 
