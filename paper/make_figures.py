@@ -18,7 +18,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "paper/build/figures"; 
 RAW, COR = "#f47230", "#257de0"; MEAS, CONV = "#3d3d3d", "#8a5cd1"; E2014 = "#1f9e74"
 TXT, GRID = "#1f1f1f", "#e6e6e6"
 ADULT, CHILD = "#257de0", "#f47230"
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#9c9c9c", "font.family": "Liberation Sans", "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "axes.titlesize": 9.5})
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#9c9c9c", "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"], "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "axes.titlesize": 9.5})
 def base(ax):
     ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     for s in ("top", "right"): ax.spines[s].set_visible(False)

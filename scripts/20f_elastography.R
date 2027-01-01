@@ -52,8 +52,9 @@ grp <- function(f) factor(ifelse(f <= 2.67, 'A', ifelse(f <= up, 'B', 'C')), lev
 e$gB <- grp(e$fibB); e$gM <- grp(e$fibM)
 e$complete <- !is.na(e$LUAXSTAT) & e$LUAXSTAT == 1 & is.finite(e$LUXSMED)
 e$lsm8 <- as.numeric(e$LUXSMED >= 8); e$lsm97 <- as.numeric(e$LUXSMED >= 9.7); e$lsm136 <- as.numeric(e$LUXSMED >= 13.6)
-e$female <- as.numeric(e$RIAGENDR == 2); e$diabetes <- as.numeric(!is.na(e$DIQ010) & e$DIQ010 == 1)
-e$heavy <- as.numeric(e$alcohol == 'heavy')
+e$female <- as.numeric(e$RIAGENDR == 2)
+e$diabetes <- ifelse(e$DIQ010 %in% c(1, 2, 3), as.numeric(e$DIQ010 == 1), NA_real_)
+e$heavy <- ifelse(e$alcohol %in% c('none', 'nonheavy', 'heavy'), as.numeric(e$alcohol == 'heavy'), NA_real_)
 desE <- svydesign(ids=~SDMVPSU, strata=~SDMVSTRA, weights=~WTMEC2YR, data=e, nest=TRUE)
 dfE <- design_df(e$SDMVSTRA, e$SDMVPSU); qE <- qt975(dfE)
 rowsA <- list()
@@ -72,8 +73,8 @@ for (chem in c('bridged','measured')) {
     addA(chem, g, 'median_lsm_kpa', coef(q), ci[1], ci[2], nn)
     q <- svyquantile(~LUXCAPM, sd, 0.5, ci=TRUE, df=dfE, na.rm=TRUE); ci <- confint(q)
     addA(chem, g, 'median_cap_dbm', coef(q), ci[1], ci[2], nn)
-    for (v in c('lsm8','lsm97','lsm136','female','diabetes','heavy')) { m <- svymean(as.formula(paste0('~', v)), sd)
-      b <- 100*logit_ci(coef(m), SE(m), dfE); addA(chem, g, paste0('pct_', v), 100*coef(m), b[1], b[2], nn) }
+    for (v in c('lsm8','lsm97','lsm136','female','diabetes','heavy')) { m <- svymean(as.formula(paste0('~', v)), sd, na.rm=TRUE)
+      b <- 100*logit_ci(coef(m), SE(m), dfE); addA(chem, g, paste0('pct_', v), 100*coef(m), b[1], b[2], sum(!is.na(e[[v]][ing & e$complete]))) }
     for (v in c('lsm8','lsm97','lsm136')) addA(chem, g, paste0('count_', v), sum(e[[v]][ing & e$complete]), NA, NA, nn)  # unweighted
     astv <- if (chem == 'bridged') 'astB' else 'ast'  # AST on the panel's own chemistry scale
     for (v in c('RIDAGEYR','BMXBMI','platelets',astv)) { m <- svymean(as.formula(paste0('~', v)), sd, na.rm=TRUE)
